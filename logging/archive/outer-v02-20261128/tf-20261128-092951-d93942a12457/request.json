@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "CHK-02",
+  "session_id": "3b3df89f-7483-4cab-9a3b-4d0bb3aa2b1e",
+  "request_id": "679b5f3c-5a46-4a20-9b18-6394476e0d5e",
+  "requested_at": "2026-11-28T09:29:51.656345+08:00",
+  "inputs": {
+    "query": "请检查以下候选并说明异常，不要把非法符号替换成其他元素：Xx 5 wt.%，Ti 95 wt.%。"
+  }
+}

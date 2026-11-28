@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "REQ-11",
+  "session_id": "306b3607-9d01-4fa4-84e2-f76db7ffe8d4",
+  "request_id": "71982f81-5206-4fcd-9efd-800721df335a",
+  "requested_at": "2026-11-28T09:29:03.846068+08:00",
+  "inputs": {
+    "query": "设计2种必须处于固溶＋时效态的钛合金，不能用铸态候选替代，并给出验证计划。"
+  }
+}

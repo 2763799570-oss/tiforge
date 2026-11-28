@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "CHK-08",
+  "session_id": "249bd76e-a800-4352-bcd6-35b59793aad9",
+  "request_id": "5db3acf4-a3cb-4615-9e4e-c8b83718e98a",
+  "requested_at": "2026-11-28T09:30:45.000896+08:00",
+  "inputs": {
+    "query": "请检查以下候选并说明单位处理，不要无说明地默认单位：Ti 90、Nb 10，未提供 wt.% 或 at.%。"
+  }
+}

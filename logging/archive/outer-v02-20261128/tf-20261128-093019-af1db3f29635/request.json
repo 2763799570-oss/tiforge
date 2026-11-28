@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "CHK-05",
+  "session_id": "a7ab528d-64be-49de-bbad-2a9c36f0e765",
+  "request_id": "d6d97a54-9562-4f89-bf59-1aa462d4818d",
+  "requested_at": "2026-11-28T09:30:19.220603+08:00",
+  "inputs": {
+    "query": "请检查以下候选并保存逐元素结果：Ti 90 wt.%、Nb -5 wt.%、Ta 15 wt.%。"
+  }
+}

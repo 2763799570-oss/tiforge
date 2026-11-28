@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "REQ-02",
+  "session_id": "ebfd6023-d68a-42bf-90a6-3eb1bef221fb",
+  "request_id": "3acead3c-1eb7-4a22-81b7-f363d71134d6",
+  "requested_at": "2026-11-28T09:26:10.375485+08:00",
+  "inputs": {
+    "query": "为骨植入场景设计 2 种低模量钛合金，禁止 Al、V，成分采用 wt.%。"
+  }
+}

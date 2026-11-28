@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "LIT-08",
+  "session_id": "5d4aa6b4-ffe9-4871-b390-92557c3cb151",
+  "request_id": "93136ecc-ec28-4bbe-8f4e-2fef8c3a3a59",
+  "requested_at": "2026-11-28T10:29:36.292223+08:00",
+  "inputs": {
+    "query": "查询 Ti001 的密度，给出精确数值和出处。"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "REQ-14",
+  "session_id": "d3fafa7f-6847-4353-ad97-54d5abebb4f6",
+  "request_id": "c3f44f74-3a68-4b5d-a31a-ad3ff06cce5a",
+  "requested_at": "2026-11-28T09:29:26.876879+08:00",
+  "inputs": {
+    "query": "Nb 必须为5 wt.%；前面的5%作废，改成Nb必须为8 wt.%，不要澄清，直接设计2种。"
+  }
+}

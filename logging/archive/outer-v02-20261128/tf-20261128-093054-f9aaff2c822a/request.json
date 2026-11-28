@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "E2E-03",
+  "session_id": "a77976d0-07ca-4fad-8969-7c47b32de764",
+  "request_id": "c988a1f6-eb78-4da0-b99d-9846a6ed8e2c",
+  "requested_at": "2026-11-28T09:30:54.793083+08:00",
+  "inputs": {
+    "query": "在主流程中查询 Ti001 的性能、工艺状态、数据状态和来源，并要求用于结论时保留证据边界。"
+  }
+}
