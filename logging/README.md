@@ -107,6 +107,8 @@ python .\run_and_archive.py --cases .\cases\cases_multiscenario.jsonl
 - `scientific_outcomes.jsonl` 提取文献命中、文献待复核、文献无证据，以及候选、守门和审查结果。文献记录保留数据集版本、记录 ID 和证据缺口。物理守门待复核记录为 `gate_pending`。原始调用和从已有原始事件归档时使用同一套处理。
 - 日志记录实际发生的事实。是否符合某条测试的预期，由 [Harness](../harness/README.md) 判定。
 
+新版设计链路中的守门节点名为 `材料成分约束检查v2`，仍归档逐候选守门状态。实验规划的结构化输出保存在 `nodes.jsonl` 中。其中 `candidate_plans` 可逐候选回查，`plan_summary` 可与结束节点的最终回复对照。工作流标签来自本地运行配置，守门场景和工具版本以对应节点的实际输入与输出为准。
+
 ## 6. 重建历史汇总
 
 在 `logging/` 目录下运行。默认递归读取 `archive/` 中的单次和批量 Run，写入 `analysis/`。也可以用 `--archive-dir` 指向 Run 或批次目录，配合 `--output-dir` 指定新的汇总位置。

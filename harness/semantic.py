@@ -38,7 +38,7 @@ def leaves(value, path):
 
 
 def design_subjects(nodes):
-    from .core.evaluate import DESIGN, GATE, LITERATURE, REVIEW, by_candidate
+    from .core.evaluate import DESIGN, GATE, GATE_V2, LITERATURE, REVIEW, by_candidate
 
     candidates = by_candidate(node_fields(nodes, DESIGN).get("candidate_list"))
     if not candidates:
@@ -51,7 +51,8 @@ def design_subjects(nodes):
     for index, row in enumerate(records):
         if isinstance(row, dict):
             facts.update(leaves(row, f"literature/{index}"))
-    checks = node_fields(nodes, GATE).get("physical_checks") or []
+    gate_name = GATE_V2 if any(node.get("node_name") == GATE_V2 for node in nodes) else GATE
+    checks = node_fields(nodes, gate_name).get("physical_checks") or []
     cases = {}
     for cid, candidate in candidates.items():
         claims = {key: candidate[key] for key in ("design_rationale", "expected_phase", "validation_plan")

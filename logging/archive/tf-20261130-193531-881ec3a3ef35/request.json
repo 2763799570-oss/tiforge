@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v11",
+  "harness_version": "v01",
+  "case_id": "smoke-alloy",
+  "session_id": "536748ba-8baf-4983-aacb-da23e20d55ca",
+  "request_id": "e64eea07-f132-4d19-82fd-d8d1d349397f",
+  "requested_at": "2026-11-30T19:35:31.931704+08:00",
+  "inputs": {
+    "query": "设计一种生物医用低模量β钛合金。允许使用Ti、Nb、Zr、Ta、Sn、Mo，禁止使用V、Al、Ni。Ta允许使用但尽量减少。采用wt.%，生成两个候选方案。"
+  }
+}

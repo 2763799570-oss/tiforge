@@ -76,6 +76,15 @@ class V08ArchiveTest(unittest.TestCase):
         outcome, = load_jsonl(run / "scientific_outcomes.jsonl")
         self.assertEqual(outcome["outcome_type"], "gate_pending")
 
+    def test_renamed_guard_is_archived(self):
+        run, _ = self.archive(
+            "needs_review", node_name="材料成分约束检查v2", version="0.4.5",
+            candidate_decisions=[{"candidate_id": "C01", "status": "needs_review"}],
+        )
+        outcome, = load_jsonl(run / "scientific_outcomes.jsonl")
+        self.assertEqual(outcome["outcome_type"], "gate_pending")
+        self.assertEqual(outcome["candidate_id"], "C01")
+
     def test_no_evidence_is_a_scientific_outcome(self):
         run, manifest = self.archive(
             "no_evidence", records=[], missing_evidence=["未找到 Ti999"], isSuccess=True

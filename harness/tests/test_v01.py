@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from harness.core.evaluate import GATE_V2, PLANNING
 from harness.engine.v01 import DESIGN, FORMAT_REPLY, GATE, LITERATURE, REVIEW, compare, evaluate
 
 
@@ -52,6 +53,66 @@ class DevelopmentHarnessTest(unittest.TestCase):
         result = self.evaluate_run()
         self.assertEqual(result["status"], "pass")
         self.assertEqual(result["evidence"]["gate_states"], {"C01": "needs_review"})
+
+    def test_planning_handoff_output_and_reply(self):
+        scenario = "low-modulus-beta-preview"
+        budget = {"calphad_calls": 0}
+        self.expected["planning"] = {"gate_scenario": scenario, **budget}
+        self.nodes[GATE_V2] = self.nodes.pop(GATE)
+        self.nodes[GATE_V2]["inputs"] = {"scenario_id": scenario}
+        gate = self.nodes[GATE_V2]["outputs"]["userFields"]
+        gate["scenario_id"] = scenario
+        requirements = {
+            "scenario_id": "biomedical",
+            "design_objectives": ["降低弹性模量"],
+            "performance_constraints": [],
+            "process_scope": ["文献核对"],
+            "requested_validation_level": "文献核对和人工复核",
+            "budget": budget,
+        }
+        self.nodes["研究需求解析"]["outputs"].update(requirements)
+        limitations = ["待核对文献原文"]
+        self.nodes[REVIEW]["outputs"]["overall_limitations"] = limitations
+        summary = "C01 先核对文献。"
+        plan = {
+            "candidate_id": "C01", "planning_status": "needs_review", "reason": "缺少证据",
+            "steps": [{"action": "核对文献", "purpose": "补证", "prerequisites": "文献原文",
+                       "expected_output": "核对记录"}],
+        }
+        self.nodes[PLANNING] = {
+            "inputs": {
+                **requirements,
+                "candidate_list": self.nodes[DESIGN]["outputs"]["candidate_list"],
+                "candidate_decisions": gate["candidate_decisions"],
+                "physical_checks": gate["physical_checks"],
+                "candidate_reviews": self.nodes[REVIEW]["outputs"]["candidate_reviews"],
+                "overall_limitations": limitations,
+            },
+            "outputs": {"plan_summary": summary, "candidate_plans": [plan]},
+        }
+        self.nodes[FORMAT_REPLY]["inputs"]["plan_summary"] = summary
+        self.nodes["结束"]["outputs"]["responseContent"] += "\n" + summary
+        self.assertEqual(self.evaluate_run()["status"], "pass")
+
+        inputs = self.nodes[PLANNING]["inputs"]
+        inputs["requested_validation_level"] = "实物实验"
+        del inputs["overall_limitations"]
+        findings = self.evaluate_run()["findings"]
+        self.assertEqual([(row["code"], row["detail"].split()[0]) for row in findings], [
+            ("planning_handoff", "requested_validation_level"),
+            ("planning_handoff", "overall_limitations"),
+        ])
+        inputs.update(requirements, overall_limitations=limitations)
+
+        self.nodes["结束"]["outputs"]["responseContent"] = "C01｜物理守门：待复核"
+        self.nodes[PLANNING]["outputs"]["candidate_plans"] = [plan, plan]
+        self.nodes[PLANNING]["inputs"]["budget"] = {"calphad_calls": 1}
+        self.nodes[GATE_V2]["inputs"]["scenario_id"] = "pspp-general-reference"
+        result = self.evaluate_run()
+        self.assertEqual(result["status"], "fail")
+        self.assertEqual({row["code"] for row in result["findings"]},
+                         {"planning_output", "planning_reply", "planning_budget",
+                          "planning_gate_scenario", "planning_handoff"})
 
     def test_reference_check_is_kept_as_evidence_without_changing_the_result(self):
         fields = self.nodes[GATE]["outputs"]["userFields"]

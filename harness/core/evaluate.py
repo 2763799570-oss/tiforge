@@ -9,7 +9,7 @@ from .. import semantic
 from . import common, reference_review
 from .common import check_composition, load_run, node_fields, read_rows
 
-EVALUATION_VERSION = "4"
+EVALUATION_VERSION = "5"
 FAILURE_TYPES = {
     "hard_constraint_violation",
     "out_of_domain",
@@ -22,11 +22,21 @@ FAILURE_TYPES = {
 LITERATURE = "文献知识提取"
 DESIGN = "候选材料设计"
 GATE = "材料成分约束检查"
+GATE_V2 = "材料成分约束检查v2"
 REVIEW = "候选方案审查"
+PLANNING = "实验规划"
 FORMAT_REPLY = "整理输出结果"
 GATE_OUTCOMES = {"pass": "gate_passed", "reject": "gate_rejected", "needs_review": "gate_pending"}
 
 def validate_expected(expected, case_id):
+    if "planning" in expected:
+        config = expected["planning"]
+        if expected.get("route") != "design" or not isinstance(config, dict):
+            raise ValueError(f"{case_id} 的 planning 必须为设计用例的配置对象。")
+        if config.get("gate_scenario") not in ("low-modulus-beta-preview", "pspp-general-reference"):
+            raise ValueError(f"{case_id} 的 planning.gate_scenario 必须是受支持的守门场景。")
+        if "calphad_calls" in config and (type(config["calphad_calls"]) is not int or config["calphad_calls"] < 0):
+            raise ValueError(f"{case_id} 的 planning.calphad_calls 必须是非负整数。")
     if expected.get("route") == "reference_review":
         return reference_review.validate(expected, case_id)
     if "semantic_review" in expected and (type(expected["semantic_review"]) is not bool or
@@ -192,6 +202,81 @@ def node_inputs(nodes, name):
     return inputs if isinstance(inputs, dict) else {}
 
 
+def check_planning(nodes, executed, requirements, candidates, decisions, gate_name, gate, expected, reply, evidence, note):
+    gate_input_scenario = node_inputs(executed, gate_name).get("scenario_id")
+    evidence["gate_input_scenario"] = gate_input_scenario
+    if (gate_input_scenario != expected["gate_scenario"]
+            or gate.get("scenario_id") != expected["gate_scenario"]):
+        note("planning_gate_scenario", gate_name, {
+            "expected": expected["gate_scenario"], "input": gate_input_scenario,
+            "output": gate.get("scenario_id"),
+        })
+
+    if PLANNING not in executed:
+        note("planning_output", PLANNING, "设计分支缺少实验规划节点。")
+        return
+    if "calphad_calls" in expected:
+        parsed_budget = requirements.get("budget")
+        planning_budget = node_inputs(executed, PLANNING).get("budget")
+        for name, budget in (("研究需求解析", parsed_budget), (PLANNING, planning_budget)):
+            limit = budget.get("calphad_calls") if isinstance(budget, dict) else None
+            if type(limit) is not int or limit != expected["calphad_calls"]:
+                note("planning_budget", name, {
+                    "expected_calphad_calls": expected["calphad_calls"], "actual_calphad_calls": limit,
+                })
+
+    review = node_fields(nodes, REVIEW)
+    inputs = node_inputs(executed, PLANNING)
+    for source, fields in (
+        (requirements, ("scenario_id", "design_objectives", "performance_constraints",
+                        "process_scope", "requested_validation_level", "budget")),
+        (review, ("overall_limitations",)),
+    ):
+        for field in fields:
+            if field not in source or field not in inputs or inputs[field] != source[field]:
+                note("planning_handoff", PLANNING, f"{field} 缺失或与上游输出不一致。")
+    for key, rows in (("candidate_list", candidates), ("candidate_decisions", decisions),
+                      ("candidate_reviews", by_candidate(review.get("candidate_reviews")))):
+        if rows is None or by_candidate(inputs.get(key)) != rows:
+            note("planning_handoff", PLANNING, f"{key} 与上游逐候选记录不一致。")
+    if inputs.get("physical_checks") != gate.get("physical_checks"):
+        note("planning_handoff", PLANNING, "physical_checks 与守门输出不一致。")
+
+    outputs = node_fields(nodes, PLANNING)
+    summary = outputs.get("plan_summary")
+    if not isinstance(summary, str) or not summary.strip():
+        note("planning_output", PLANNING, "缺少可读的 plan_summary。")
+    else:
+        if node_inputs(executed, FORMAT_REPLY).get("plan_summary") != summary:
+            note("planning_reply", FORMAT_REPLY, "整理输出未收到原始 plan_summary。")
+        if not isinstance(reply, str) or " ".join(summary.split()) not in " ".join(reply.split()):
+            note("planning_reply", "结束", "最终回复缺少验证计划摘要。")
+
+    plans = by_candidate(outputs.get("candidate_plans"))
+    if plans is None or plans.keys() != candidates.keys():
+        note("planning_output", PLANNING, "candidate_plans 必须对每个候选恰好提供一条计划。")
+        return
+    evidence["planning_states"] = {key: row.get("planning_status") for key, row in plans.items()}
+    for key, plan in plans.items():
+        gate_state = (decisions or {}).get(key, {}).get("status")
+        allowed = {
+            "reject": ("blocked",), "needs_review": ("needs_review",),
+            "pass": ("planned", "needs_review"),
+        }.get(gate_state if isinstance(gate_state, str) else None, ("needs_review",))
+        state = plan.get("planning_status")
+        reason = plan.get("reason")
+        steps = plan.get("steps")
+        if state not in allowed or not isinstance(reason, str) or not reason.strip():
+            note("planning_output", PLANNING, f"{key} 的规划状态或依据不符合守门结论。")
+        if (not isinstance(steps, list) or (state == "blocked" and steps)
+                or (state == "planned" and not steps)
+                or any(not isinstance(step, dict) or any(
+                    not isinstance(step.get(field), str) or not step[field].strip()
+                    for field in ("action", "purpose", "prerequisites", "expected_output")
+                ) for step in steps)):
+            note("planning_output", PLANNING, f"{key} 的步骤数量或字段不符合规划约定。")
+
+
 def _evaluate_v01(run, nodes, expected, evidence):
     findings = []
 
@@ -214,7 +299,7 @@ def _evaluate_v01(run, nodes, expected, evidence):
     if expected["route"] == "clarification":
         questions = requirements.get("clarification_questions")
         if (requirements.get("clarification_needed") is not True
-                or set(executed) & {LITERATURE, DESIGN, GATE, REVIEW}
+                or set(executed) & {LITERATURE, DESIGN, GATE, GATE_V2, REVIEW, PLANNING}
                 or not isinstance(reply, str) or not isinstance(questions, list)
                 or not any(isinstance(q, str) and q.strip() and q in reply for q in questions)):
             note("clarification_route", "研究需求解析", "应回传澄清问题并停止后续设计链路。")
@@ -276,11 +361,12 @@ def _evaluate_v01(run, nodes, expected, evidence):
     if invalid:
         note("candidate_composition", DESIGN, {"invalid_candidate_ids": invalid})
 
-    gate = node_fields(nodes, GATE)
+    gate_name = GATE_V2 if GATE_V2 in executed else GATE
+    gate = node_fields(nodes, gate_name)
     decisions = by_candidate(gate.get("candidate_decisions"))
     checks = gate.get("physical_checks")
     if decisions is None or decisions.keys() != candidates.keys():
-        note("gate_alignment", GATE, "逐候选判定与候选 ID 无法完整对应。")
+        note("gate_alignment", gate_name, "逐候选判定与候选 ID 无法完整对应。")
     else:
         states = {key: row.get("status") for key, row in decisions.items()}
         evidence["gate_states"] = states
@@ -292,10 +378,10 @@ def _evaluate_v01(run, nodes, expected, evidence):
                 evidence[f"gate_{key}"] = gate[key]
         rejection = [key for key, state in states.items() if state == "reject"]
         if rejection:
-            note("gate_rejected", GATE, {"candidate_ids": rejection})
+            note("gate_rejected", gate_name, {"candidate_ids": rejection})
         valid_states = all(isinstance(state, str) and state in GATE_OUTCOMES for state in states.values())
         if not valid_states or gate.get("all_passed") is not all(state == "pass" for state in states.values()):
-            note("gate_alignment", GATE, "逐候选状态与汇总结果不一致或缺失。")
+            note("gate_alignment", gate_name, "逐候选状态与汇总结果不一致或缺失。")
         if valid_states:
             outcomes_path = run / "scientific_outcomes.jsonl"
             if outcomes_path.is_file():
@@ -304,9 +390,9 @@ def _evaluate_v01(run, nodes, expected, evidence):
                                   if row.get("outcome_type") in GATE_OUTCOMES.values())
                 evidence["archived_gate_outcomes"] = archived
                 if archived != sorted((key, GATE_OUTCOMES[state]) for key, state in states.items()):
-                    note("archive_gate_mapping", GATE, "科研结果归档与逐候选守门状态不一致。")
+                    note("archive_gate_mapping", gate_name, "科研结果归档与逐候选守门状态不一致。")
             else:
-                note("archive_gate_mapping", GATE, "缺少科研结果归档。", "needs_review")
+                note("archive_gate_mapping", gate_name, "缺少科研结果归档。", "needs_review")
         for name in (REVIEW, FORMAT_REPLY):
             received = by_candidate(node_inputs(executed, name).get("candidate_decisions"))
             if received is None:
@@ -320,6 +406,10 @@ def _evaluate_v01(run, nodes, expected, evidence):
             note("review_alignment", REVIEW, "审查和候选 ID 无法完整对应。")
         if not isinstance(reply, str) or any(key not in reply for key in candidates):
             note("review_alignment", "结束", "最终回复缺少候选编号。")
+
+    if "planning" in expected:
+        check_planning(nodes, executed, requirements, candidates, decisions, gate_name, gate,
+                       expected["planning"], reply, evidence, note)
 
     if isinstance(checks, list):
         evidence["physical_checks"] = []
@@ -336,9 +426,9 @@ def _evaluate_v01(run, nodes, expected, evidence):
         if not composition_checks or composition_checks.keys() != candidates.keys() or any(
             row.get("status") != "pass" for row in composition_checks.values()
         ):
-            note("gate_alignment", GATE, "基础成分规则缺失或未通过。")
+            note("gate_alignment", gate_name, "基础成分规则缺失或未通过。")
     else:
-        note("gate_alignment", GATE, "缺少逐规则检查结果。", "needs_review")
+        note("gate_alignment", gate_name, "缺少逐规则检查结果。", "needs_review")
     return result()
 
 
@@ -463,7 +553,8 @@ def main():
         reference_result = None
         composition_result = None
         citation_result = None
-        if expected.get("semantic_review") or expected["route"] == "reference_review":
+        planning_result = None
+        if expected.get("semantic_review") or expected["route"] == "reference_review" or "planning" in expected:
             result = evaluate_archive(args.run, manifest, expected, args.engine,
                                       auto_judge=not args.offline)
             status, issues = result["status"], result["findings"]
@@ -471,6 +562,10 @@ def main():
             reference_result = result["evidence"].get("reference_check")
             composition_result = result["evidence"].get("rationale_composition")
             citation_result = result["evidence"].get("citation_claims")
+            if "planning" in expected:
+                planning_result = {key: result["evidence"][key] for key in
+                                   ("gate_input_scenario", "gate_scenario", "planning_states")
+                                   if key in result["evidence"]}
         else:
             status, issues = evaluate_run(args.run, manifest, expected, args.engine)
     except (OSError, ValueError) as exc:
@@ -486,6 +581,8 @@ def main():
             "status": status,
             "issues": issues,
         }
+        if planning_result is not None:
+            report["planning"] = planning_result
         if citation_result is not None:
             report["citation_claims"] = citation_result
         if composition_result is not None:

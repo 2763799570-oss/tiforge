@@ -1,0 +1,29 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v11",
+  "harness_version": "v01",
+  "case_id": "low-modulus-planning",
+  "session_id": "d0618e6d-d419-4fc4-9943-d4cc078923f9",
+  "request_id": "a25e443b-62f5-45f4-b92a-717e3d2f8100",
+  "requested_at": "2026-11-30T19:46:47.663635+08:00",
+  "input_file": "request.json",
+  "run_id": "tf-20261130-194647-9381f8570fee",
+  "archived_at": "2026-11-30T19:49:48.401800+08:00",
+  "source_file": "raw_events.jsonl",
+  "event_count": 0,
+  "node_count": 0,
+  "workflow_status": "failed",
+  "capture_error": {
+    "kind": "http_error",
+    "http_status": 500
+  },
+  "raw_events_file": "raw_events.jsonl",
+  "normalized_run_file": "runs.jsonl",
+  "normalized_node_file": "nodes.jsonl",
+  "normalized_event_file": "events.jsonl",
+  "diagnostic_status": "failed",
+  "failure_count": 1,
+  "scientific_outcome_count": 0
+}

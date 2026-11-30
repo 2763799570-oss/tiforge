@@ -66,6 +66,23 @@ python -m harness v00 --cases '<历史用例文件.jsonl>' --baseline '<基线�
 
 `--candidate` 为候选归档。`--target-case` 指向本次改动对应的用例，v01 的 `--target-finding` 取自基线中该用例状态为 `fail` 的发现项。`--change` 记录 v00 的改动说明。v01 输出 `decision`，候选有失败时为 `reject`，有待复核时为 `needs_review`，全部通过时为 `ready_for_full_regression`。v00 使用 `accept` 表示通过对照。
 
+### 实验规划回归
+
+新版设计分支依次执行候选方案审查、实验规划和整理输出结果。实验规划输出 `plan_summary` 和 `candidate_plans`。每条候选计划含 `candidate_id`、`planning_status`、`reason` 和 `steps`，步骤含 `action`、`purpose`、`prerequisites` 和 `expected_output`。
+
+规划用例通过 `expected.planning` 启用专项检查。必填的 `gate_scenario` 可取 `low-modulus-beta-preview` 或 `pspp-general-reference`，须与守门的实际输入及输出一致。可选的非负整数 `calphad_calls` 核对需求解析与规划节点收到的预算。评测另核对需求解析、候选设计、物理守门和审查传给规划的输入、方案覆盖、守门到规划的状态映射、阻断项无执行步骤，以及摘要是否进入最终回复。计划中的自然语言步骤是否超出预算范围，仍需核对步骤内容。历史用例可继续沿用原判据。
+
+从仓库根目录运行专项用例。运行前确认调用地址对应当前实际部署，`--workflow-version` 使用已核对的部署标签。
+
+```powershell
+python -B -m harness v01 --cases harness/cases/planning.jsonl --run-all --workflow-version '<实际部署标签>'
+python -B -m harness v01 --cases harness/cases/planning.jsonl --baseline '<批次归档目录>' --offline
+```
+
+专项套件包含 `low-modulus-planning` 和 `general-reference-planning`，可用 `--run-case` 单独运行。出现 `planning_gate_scenario` 时，检查智果守门参数映射。低模量任务的 `task_type=low_modulus` 应映射到 `low-modulus-beta-preview`，常规任务映射到 `pspp-general-reference`。出现 `planning_reply` 时，在「整理输出结果」中将实验规划输出绑定到字符串输入 `plan_summary`，并在设计分支将该文本追加到 `reply`。
+
+报告在 `evidence` 中保存 `gate_input_scenario`、`gate_scenario` 和 `planning_states`。这份专项用例聚焦规划结构，另有需要时用默认套件独立核对设计与引用。
+
 ### 评价配置与报告
 
 v01 的默认套件和自定义设计用例均自动执行结构检查、设计理由检查和文献引用检查。评价命令会先读取归档中的 `semantic_review.json`，缺少时从本次归档提取评价材料，调用独立模型并将结果写回该次归档。后续复评会核对材料指纹并复用判定。更改用例判据、待评材料或希望重新调用模型时，先另存旧判定文件。

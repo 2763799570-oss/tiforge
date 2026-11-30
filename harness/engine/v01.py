@@ -21,6 +21,11 @@ PROPOSALS = {
     "gate_alignment": "按候选 ID 核对候选设计和物理守门之间的接线。",
     "archive_gate_mapping": "核对科研结果归档的守门三态映射。",
     "review_alignment": "用冻结的守门回包复测审查节点，保持逐候选引用一致。",
+    "planning_gate_scenario": "核对需求场景到物理守门场景的映射。",
+    "planning_budget": "核对需求解析与实验规划之间的预算传递。",
+    "planning_handoff": "核对候选设计、守门和审查到实验规划的字段绑定。",
+    "planning_output": "检查实验规划的逐候选输出及状态映射。",
+    "planning_reply": "核对实验规划摘要到最终回复的传递。",
     "clarification_route": "核对澄清判断到最终回复的输出路径。",
 }
 

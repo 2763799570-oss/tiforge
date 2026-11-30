@@ -156,9 +156,8 @@ def process_archive(archive_path):
         "候选材料设计"
     )
 
-    checker_node = find_node(
-        nodes,
-        "材料成分约束检查"
+    checker_node = find_node(nodes, "材料成分约束检查v2") or find_node(
+        nodes, "材料成分约束检查"
     )
 
     review_node = find_node(
