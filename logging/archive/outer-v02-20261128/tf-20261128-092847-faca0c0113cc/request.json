@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "REQ-09",
+  "session_id": "d3feba7e-8be5-4e6c-82ad-47517c60df81",
+  "request_id": "81fe5903-8888-4fa2-baed-1f69f3ba7826",
+  "requested_at": "2026-11-28T09:28:47.717944+08:00",
+  "inputs": {
+    "query": "设计2种钛合金，Nb 为5～10 wt.%，禁止 V，Ti 余量。"
+  }
+}

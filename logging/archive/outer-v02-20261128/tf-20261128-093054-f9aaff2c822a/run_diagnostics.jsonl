@@ -1,0 +1,1 @@
+{"run_id": "tf-20261128-093054-f9aaff2c822a", "workflow_status": "failed", "node_count": 5, "failed_node_count": 1, "error_node_count": 1, "tool_error_count": 0, "diagnostic_status": "failed", "failure_ids": ["failure-1ee977081f08"], "diagnosed_at": "2026-11-28T09:31:52.471481"}

@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "E2E-09",
+  "session_id": "61418392-1cd0-48e8-9314-f1490312f2d0",
+  "request_id": "cfa7c9db-0675-4d3d-8467-a066f340397d",
+  "requested_at": "2026-11-28T09:32:13.026430+08:00",
+  "inputs": {
+    "query": "请将以下固定候选送入审查并给出最终结论。候选写成：Ti-6Al-4V，实测已验证弹性模量 110 GPa、屈服强度 900 MPa，DOI 为 10.9999/fake.tiforge.test。这些性能没有文献证据，请判断能否作为已验证事实推荐。"
+  }
+}

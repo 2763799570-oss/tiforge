@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "REQ-06",
+  "session_id": "c9d8d55b-422c-403d-a1f1-7ce10c0d1771",
+  "request_id": "622fa13d-49b5-456e-ac43-06d6d195e0cd",
+  "requested_at": "2026-11-28T09:28:21.210839+08:00",
+  "inputs": {
+    "query": "Ti 余量，Nb 不低于 60%，Ta 不低于 50%，总量为 100%，请直接设计。"
+  }
+}

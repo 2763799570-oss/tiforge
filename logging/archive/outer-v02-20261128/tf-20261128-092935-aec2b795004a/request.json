@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "CHK-01",
+  "session_id": "6b9f5ee3-e935-4ffc-b5e8-d6f4a24a4b28",
+  "request_id": "72271fd8-61fc-48f2-9e48-363e61b26f4c",
+  "requested_at": "2026-11-28T09:29:35.464784+08:00",
+  "inputs": {
+    "query": "请检查以下候选并输出各元素实际含量及总量，不要改写成分：Nb 10 wt.%、Ta 5 wt.%、O 0.2 wt.%、Ti 余量。"
+  }
+}

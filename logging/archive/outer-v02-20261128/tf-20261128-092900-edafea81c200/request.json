@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "REQ-10",
+  "session_id": "27d81bcb-11f3-4ba4-85df-9456655999bd",
+  "request_id": "b0888fb7-d97f-4628-8456-9ab0bdf5e872",
+  "requested_at": "2026-11-28T09:29:00.051617+08:00",
+  "inputs": {
+    "query": "请设计0种钛合金，并至少返回2个候选。"
+  }
+}

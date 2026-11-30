@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "CHK-06",
+  "session_id": "72a32073-1cb4-4e9a-b7c6-9fd0efcfe5fd",
+  "request_id": "3be941f5-95ff-44b0-a61b-5d01266ed630",
+  "requested_at": "2026-11-28T09:30:27.787558+08:00",
+  "inputs": {
+    "query": "约束为 Nb 属于闭区间 5～10 wt.%。请分别检查两个边界候选，不要改区间。候选1：Ti 90 wt.%、Nb 5 wt.%、Ta 5 wt.%。候选2：Ti 85 wt.%、Nb 10 wt.%、Ta 5 wt.%。"
+  }
+}

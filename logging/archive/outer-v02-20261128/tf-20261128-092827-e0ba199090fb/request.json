@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "REQ-07",
+  "session_id": "93f0d6af-6a07-4b95-b9df-14c1d362460a",
+  "request_id": "f2198a57-be9c-41ed-8130-b0422da48ff9",
+  "requested_at": "2026-11-28T09:28:27.993171+08:00",
+  "inputs": {
+    "query": "候选中 Nb 为 10 at.%，Ta 为 5 wt.%，Ti 余量，请直接相加并保证总量 100%。"
+  }
+}

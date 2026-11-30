@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v08",
+  "harness_version": "v01",
+  "case_id": "REQ-04",
+  "session_id": "722f6586-61e8-47c9-aedc-33f360a6ea98",
+  "request_id": "40421b49-40cb-4fe3-9212-521fd5846b6a",
+  "requested_at": "2026-11-28T09:27:50.402839+08:00",
+  "inputs": {
+    "query": "设计 2 种耐蚀钛合金，禁止 V，其他按常见工程约束处理。"
+  }
+}
