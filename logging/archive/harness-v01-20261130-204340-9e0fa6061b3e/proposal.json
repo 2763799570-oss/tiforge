@@ -1,0 +1,47 @@
+{
+  "evaluator_version": "5",
+  "suite_sha256": "9c35021ada1bb41f6d29743f51c6329086e22a7dc06dca10c5693f3de52fb110",
+  "counts": {
+    "fail": 1
+  },
+  "proposals": [],
+  "unresolved": [
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-20261130-204341-05ed62f36f0d",
+      "workflow_version": "v11",
+      "archive": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261130-204340-9e0fa6061b3e\\tf-20261130-204341-05ed62f36f0d",
+      "status": "fail",
+      "findings": [
+        {
+          "code": "planning_gate_scenario",
+          "node": "材料成分约束检查v2",
+          "detail": {
+            "expected": "low-modulus-beta-preview",
+            "input": "pspp-general-reference",
+            "output": "pspp-general-reference"
+          },
+          "status": "fail"
+        },
+        {
+          "code": "planning_reply",
+          "node": "整理输出结果",
+          "detail": "整理输出未收到原始 plan_summary。",
+          "status": "fail"
+        },
+        {
+          "code": "planning_reply",
+          "node": "结束",
+          "detail": "最终回复缺少验证计划摘要。",
+          "status": "fail"
+        },
+        {
+          "code": "gate_alignment",
+          "node": "材料成分约束检查v2",
+          "detail": "基础成分规则缺失或未通过。",
+          "status": "fail"
+        }
+      ]
+    }
+  ]
+}

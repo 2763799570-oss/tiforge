@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 import re
+from uuid import uuid4
 
 from .agentarts import build_agent_report
 from .common import read_object
@@ -59,6 +60,45 @@ def require_evidence(store, run_id, node_id, proposal):
         raise ValueError("提案未引用目标运行中的完整空查询证据。")
 
 
+def load_baseline(directory, version, dsl):
+    raw = dsl.read_bytes()
+    baseline = read_object(directory / f"{version}.json")
+    source = snapshot_export(raw, dsl.name, version)
+    if baseline.get("source", {}).get("sha256") != source["source"]["sha256"]:
+        raise ValueError("原始 DSL 与已保存的基线文件哈希不一致。")
+    if baseline.get("definition") != source["definition"]:
+        raise ValueError("原始 DSL 与基线配置快照不一致。")
+    records, workflow = load_export(raw)
+    return baseline, records, workflow
+
+
+def prepare_candidate(baseline, records, new):
+    filename = f"workflow-{new}.jsonl"
+    payload = "".join(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n" for row in records).encode("utf-8")
+    return filename, payload, compare(baseline, snapshot_export(payload, filename, new))
+
+
+def publish_candidate(destination, filename, payload, review):
+    if destination.exists():
+        raise ValueError(f"候选目录已存在：{destination}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    staging = destination.parent / f".candidate-{uuid4().hex}"
+    staging.mkdir()
+    try:
+        (staging / filename).write_bytes(payload)
+        (staging / "review.json").write_text(
+            json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
+        )
+        staging.rename(destination)
+    finally:
+        if staging.is_dir():
+            (staging / filename).unlink(missing_ok=True)
+            (staging / "review.json").unlink(missing_ok=True)
+            staging.rmdir()
+    return {"status": "pending_import", "candidate": destination.name,
+            "dsl": str((destination / filename).resolve()), "review": str((destination / "review.json").resolve())}
+
+
 def generate(args):
     old, new = version_name(args.baseline), version_name(args.candidate)
     if old.casefold() == new.casefold():
@@ -66,14 +106,7 @@ def generate(args):
     destination = args.directory / "candidates" / new
     if destination.exists():
         raise ValueError(f"候选目录已存在：{destination}")
-    raw = args.dsl.read_bytes()
-    baseline = read_object(args.directory / f"{old}.json")
-    source = snapshot_export(raw, args.dsl.name, old)
-    if baseline.get("source", {}).get("sha256") != source["source"]["sha256"]:
-        raise ValueError("原始 DSL 与已保存的基线文件哈希不一致。")
-    if baseline.get("definition") != source["definition"]:
-        raise ValueError("原始 DSL 与基线配置快照不一致。")
-    records, workflow = load_export(raw)
+    baseline, records, workflow = load_baseline(args.directory, old, args.dsl)
     targets = [node for node in workflow["dsl"]["nodes"] if node["name"] == TARGET_NAME and node["type"] == "LLM"]
     if len(targets) != 1:
         raise ValueError("无法唯一定位研究需求解析 LLM 节点。")
@@ -94,10 +127,7 @@ def generate(args):
         raise ValueError("提案超出允许编辑的节点和字段。")
     require_evidence(store, args.run_id, node_id, proposal)
     target["configs"]["system_prompt"] = apply_edits(lines, selected, proposal.get("prompt_edits"))
-    filename = f"workflow-{new}.jsonl"
-    payload = "".join(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n" for row in records).encode("utf-8")
-    planned = snapshot_export(payload, filename, new)
-    diff = compare(baseline, planned)
+    filename, payload, diff = prepare_candidate(baseline, records, new)
     change = diff["node_changes"].get(node_id, {})
     if (set(diff["node_changes"]) != {node_id} or diff["workflow_changes"]
             or set(change.get("prompts", {})) != {"system_prompt"}
@@ -105,11 +135,10 @@ def generate(args):
         raise ValueError("候选 DSL 改动超出了系统提示词。")
 
     review = {"stage": "pending_import", "proposal": report, "diff": diff}
-    destination.mkdir(parents=True, exist_ok=False)
-    (destination / filename).write_bytes(payload)
-    (destination / "review.json").write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {"status": "pending_import", "candidate": new, "dsl": str((destination / filename).resolve()),
-            "review": str((destination / "review.json").resolve())}
+    batch = getattr(args, "batch", None)
+    if batch is not None:
+        review["baseline_batch"] = batch.name
+    return publish_candidate(destination, filename, payload, review)
 
 
 def run(args, parser):

@@ -1,0 +1,83 @@
+{
+  "status": "pending_import",
+  "workflow_version": "v11",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261130-204340-9e0fa6061b3e",
+  "evidence": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261130-204340-9e0fa6061b3e\\evidence.json",
+  "proposals": [
+    {
+      "finding": "gate_alignment",
+      "change": "按候选 ID 核对候选设计和物理守门之间的接线。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-20261130-204341-05ed62f36f0d"
+        }
+      ]
+    },
+    {
+      "finding": "planning_gate_scenario",
+      "change": "核对需求场景到物理守门场景的映射。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-20261130-204341-05ed62f36f0d"
+        }
+      ]
+    },
+    {
+      "finding": "planning_reply",
+      "change": "核对实验规划摘要到最终回复的传递。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-20261130-204341-05ed62f36f0d"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-20261130-204341-05ed62f36f0d",
+      "code": "planning_gate_scenario",
+      "node": "材料成分约束检查v2",
+      "detail": {
+        "expected": "low-modulus-beta-preview",
+        "input": "pspp-general-reference",
+        "output": "pspp-general-reference"
+      },
+      "status": "fail"
+    },
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-20261130-204341-05ed62f36f0d",
+      "code": "planning_reply",
+      "node": "整理输出结果",
+      "detail": "整理输出未收到原始 plan_summary。",
+      "status": "fail"
+    },
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-20261130-204341-05ed62f36f0d",
+      "code": "planning_reply",
+      "node": "结束",
+      "detail": "最终回复缺少验证计划摘要。",
+      "status": "fail"
+    },
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-20261130-204341-05ed62f36f0d",
+      "code": "gate_alignment",
+      "node": "材料成分约束检查v2",
+      "detail": "基础成分规则缺失或未通过。",
+      "status": "fail"
+    }
+  ],
+  "candidate": "v11-outer-7c1437a5",
+  "dsl": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v11-outer-7c1437a5\\workflow-v11-outer-7c1437a5.jsonl",
+  "review": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v11-outer-7c1437a5\\review.json",
+  "covered_findings": [
+    "planning_gate_scenario",
+    "planning_reply"
+  ]
+}

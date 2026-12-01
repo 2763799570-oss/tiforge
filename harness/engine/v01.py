@@ -9,8 +9,11 @@ import subprocess
 import sys
 from uuid import uuid4
 
-from ..core.common import load_batch
+from ..core.common import load_batch, write_json
 from ..core.evaluate import DESIGN, FORMAT_REPLY, GATE, LITERATURE, REVIEW, evaluate_archive as evaluate, load_cases
+
+
+REPORT_NAME = "harness-report.json"
 
 
 PROPOSALS = {
@@ -47,6 +50,12 @@ def audit(cases, directory, *, auto_judge=False):
         "proposals": [{"finding": code, "change": PROPOSALS[code], "evidence": evidence}
                       for code, evidence in sorted(proposals.items(), key=lambda item: (-len(item[1]), item[0]))],
     }
+
+
+def save_report(archive, report, cases):
+    path = archive / REPORT_NAME
+    write_json(path, report | {"archive_directory": str(archive.resolve()), "case_definitions": cases})
+    return path
 
 
 def compare(baseline, candidate, target_case, target_finding):
@@ -142,6 +151,7 @@ def run(args, parser):
         report = audit(cases, archive, auto_judge=not args.offline)
         if run_live:
             report["archive_directory"] = str(archive)
+            report["report_file"] = str(save_report(archive, report, cases))
         if args.candidate:
             candidate = audit(cases, args.candidate, auto_judge=not args.offline)
             report = compare(report, candidate, args.target_case, args.target_finding)

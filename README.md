@@ -7,6 +7,17 @@ TiForge 包含 Runtime 日志工具和 Harness 外环两个模块。
 | [logging/](logging/README.md) | 调用已部署的 Runtime，采集、归档并诊断运行。              |
 | [harness/](harness/README.md) | 配对评测基线与候选运行，输出改进裁决。 |
 
+## 外环两步运行
+
+从仓库根目录执行。第一条归档运行日志和问题，第二条读取最近的批次并导出提案及支持的候选 DSL。
+
+```powershell
+python -m harness v01 --cases harness/cases/planning.jsonl --run-all
+python -m harness outer-propose
+```
+
+每一步的输入、输出文件及用途见 [Harness 两步运行](harness/README.md#外环两步运行)。
+
 ## 当前设计链路
 
 需求解析后，设计分支依次执行文献提取、候选设计、物理守门、候选审查、实验规划和结果整理。澄清分支直接返回澄清问题。实验规划回归用例和运行命令见 [Harness README](harness/README.md#实验规划回归)。

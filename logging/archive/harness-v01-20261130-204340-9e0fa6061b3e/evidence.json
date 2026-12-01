@@ -1,0 +1,213 @@
+{
+  "schema": "tiforge-evidence-v1",
+  "runs": [
+    {
+      "run_id": "tf-20261130-204341-05ed62f36f0d",
+      "case_id": "low-modulus-planning",
+      "workflow_version": "v11",
+      "archived_at": "2026-11-30T20:46:46.832426+08:00",
+      "workflow_status": "succeeded",
+      "diagnostic_status": "normal",
+      "capture_incomplete": false,
+      "configuration_snapshot_available": false,
+      "nodes": [
+        {
+          "node_id": "node_start",
+          "node_name": "开始"
+        },
+        {
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析"
+        },
+        {
+          "node_id": "node_1795156325217",
+          "node_name": "判断"
+        },
+        {
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取"
+        },
+        {
+          "node_id": "node_llm",
+          "node_name": "候选材料设计"
+        },
+        {
+          "node_id": "node_1795423115147",
+          "node_name": "材料成分约束检查v2"
+        },
+        {
+          "node_id": "node_1794399203044",
+          "node_name": "候选方案审查"
+        },
+        {
+          "node_id": "node_1795923867846",
+          "node_name": "实验规划"
+        },
+        {
+          "node_id": "node_1795157280936",
+          "node_name": "整理输出结果"
+        },
+        {
+          "node_id": "node_end",
+          "node_name": "结束"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev-2bb983198c610599bd14d30f33a5226760ca457127414e2f1790c5a84cf462d4",
+          "node_id": "node_start",
+          "node_name": "开始",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-61d7dc69c772ddb755f31fd1a23640e7869ac970f798779a06416c4e3d6b4432",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-350f025d291443949d0c178254503d85989d30365f569a2181b376888e3be5e0",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "inputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-5931e55c86c58a845b409803c4cbfd5029cb113742bbdd4c05028ca6f2202d06",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "outputs.literature_query",
+          "value": "nonempty"
+        },
+        {
+          "evidence_id": "ev-2f895662a6316bf6b68203cf3ce6636369f525dc01b3d3d2e5b665fdfd445299",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "outputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-247136740dc4508748f7a9b606d80030e334721c97c4e8b1dc30e02c26f4de94",
+          "node_id": "node_1795156325217",
+          "node_name": "判断",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-e34821888d3e4eb8d58ef95b30bb292d65f7600237e528179531f7ea9b650c52",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-9d3c3edf26710d05f4f67e941e4def92bba84fe6ec1aa2ccb0b1be5470814781",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "inputs.literature_query",
+          "value": "nonempty"
+        },
+        {
+          "evidence_id": "ev-e0cf4834d1e566ab10d41f936e8eaa2c4cf84121b2fd5fbdf1129e726ef1a6ba",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "outputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-7ca2910a428cde47daaa9446163e8796f79688187128bc99384abc22eba536d7",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "outputs.status",
+          "value": "needs_review"
+        },
+        {
+          "evidence_id": "ev-8725a0b4f96475dd52a2cb71a9288d143623defb3e40cd976b4f6ff08f44690d",
+          "node_id": "node_llm",
+          "node_name": "候选材料设计",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-e40e2c2ece95d36bd95dac0b5480af0de7e2c8c7f9efae3753ee4e2c9d653766",
+          "node_id": "node_llm",
+          "node_name": "候选材料设计",
+          "field": "inputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-e1ff8ee54be81f539f0061a964e70ee63611aaa7ffed8dac45b74583fbcd7c34",
+          "node_id": "node_1795423115147",
+          "node_name": "材料成分约束检查v2",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-abe41aa76feebeb658e8043193edfe0256c064bce4ebdc98feca43cafbee7bfd",
+          "node_id": "node_1795423115147",
+          "node_name": "材料成分约束检查v2",
+          "field": "inputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-d8cf2bbde3af6bb52e050636235fac6d98edf8876e8afc9f82983e1a60d09325",
+          "node_id": "node_1795423115147",
+          "node_name": "材料成分约束检查v2",
+          "field": "outputs.all_passed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-1743984a8cdf1676a8d82e094b79bd7e182fcbe4cd3ed446eef517d915d3f6aa",
+          "node_id": "node_1795423115147",
+          "node_name": "材料成分约束检查v2",
+          "field": "outputs.status",
+          "value": "needs_review"
+        },
+        {
+          "evidence_id": "ev-66c5b65e7ba8a633f413874fcdc589eff1473146fd2816d3a0d3a5b151b08d22",
+          "node_id": "node_1794399203044",
+          "node_name": "候选方案审查",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-170550aa5d3d4a89f8f32ae7df1b6a4e88cd4c48c2e3e53cbc04cb241b7bb5c2",
+          "node_id": "node_1794399203044",
+          "node_name": "候选方案审查",
+          "field": "inputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-575d3b07bb7331deadf19ab0c70c93b510aaa16d310d1cefdc505b3e8a276803",
+          "node_id": "node_1794399203044",
+          "node_name": "候选方案审查",
+          "field": "inputs.all_passed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-0022ae3a585811caf8ab5ae139faa8850d1c7d7000faacf624a809516bc47fae",
+          "node_id": "node_1795923867846",
+          "node_name": "实验规划",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-626c83c00f7bc2f71042b626751d2c746e27e37e41682931aff79a5b694883c2",
+          "node_id": "node_1795157280936",
+          "node_name": "整理输出结果",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-34ccc188a89c5c5137512d52e915c5ca87dd001d08bdc85dfb36e3668b3a6c3c",
+          "node_id": "node_end",
+          "node_name": "结束",
+          "field": "status",
+          "value": "succeeded"
+        }
+      ]
+    }
+  ]
+}

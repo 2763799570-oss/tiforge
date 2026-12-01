@@ -2,20 +2,46 @@
 
 Harness 读取 [logging 归档](../logging/README.md)，检查内环工作流的执行结果，比较版本，并根据归档证据提出改动。设计用例也可以启用独立模型评价，逐个检查候选的设计理由和文献引用。
 
-## 代码位置
+## 外环两步运行
 
-| 位置                                                                | 职责                                                 |
-| ------------------------------------------------------------------- | ---------------------------------------------------- |
-| `__main__.py`、`evaluate.py`、`evidence.py`                   | Harness 主命令、单次归档评价和证据导出的入口         |
-| `engine/v00.py`、`engine/v01.py`                                | 按 Harness 版本编排采集、评价或版本比较              |
-| `core/common.py`、`core/evaluate.py`                            | 读取用例和归档，执行结构、路由及异常分支检查         |
-| `semantic.py`、`core/reference_review.py`                       | 整理语义评价材料、调用评价模型、核对引文和结构化主张 |
-| `core/propose.py`、`core/agentarts.py`、`core/model_agent.py` | 离线和智能体提案、证据核验及 MaaS 调用               |
-| `core/evidence.py`、`core/evidence_mcp.py`、`deploy/`         | 脱敏证据快照、只读 MCP 和部署文件                    |
-| `core/snapshot.py`、`core/candidate.py`                         | 保存及比较工作流配置，生成待导入的候选 DSL           |
-| `cases/`、`tests/`                                              | 默认用例与 Harness 单元测试                          |
+在 TiForge 仓库根目录依次执行。两条命令会自动选择输出目录。
 
-## 用例文件
+```powershell
+python -m harness v01 --cases harness/cases/planning.jsonl --run-all
+python -m harness outer-propose
+```
+
+### 第一步：运行用例并归档问题
+
+- 输入：`harness/cases/planning.jsonl` 提供用例输入和评测判据。Runtime 调用使用 `logging/config/runtime.local.json` 或 `AGENTARTS_API_URL`、`AGENTARTS_API_KEY`，版本标签默认取 `config.json` 中的 `workflow_version`。只测低模量用例时，将 `--run-all` 换成 `--run-case low-modulus-planning`。
+- 输出：在 `logging/archive/<批次>/` 保存 `harness-report.json` 和各用例的 `tf-*/` 日志。终端的 `archive_directory` 显示批次位置。报告保存实际使用的用例判据、评测结论和 `findings`。用例结果为 `fail` 时，可以继续第二步。
+
+### 第二步：导出提案和候选 DSL
+
+- 输入：自动选取最近一份包含 `harness-report.json` 的 v01 批次，读取报告和对应的运行日志。生成候选 DSL 还需要智果原始导出，使用 `harness/snapshots/exports/<工作流版本>/<原始文件名>.jsonl`。版本取自本次归档。已有快照时核对原始文件哈希，首次处理仅有一份原始导出的版本时自动登记快照。
+- 输出：在同一批次保存 `outer-proposal.json` 和脱敏证据。命中自动修复规则并生成候选时，终端和提案文件均显示 `pending_import`，并给出 `dsl` 与 `review` 的路径。若显示 `needs_review`，查看提案文件中的 `findings` 和 `generation_error`。`no_changes` 表示本批次没有需要处理的问题。
+
+守门场景错配和规划摘要断链使用内置 DSL 修复规则。受支持的空查询问题调用 MaaS 提案员，读取项目根目录的 `maas.local.json` 或 `TIFORGE_MAAS_API_KEY`。审核候选后，在智果导入、发布和部署，再用第一步复跑同一套用例。导入同一工作流 ID 会覆盖智果中的现有配置。
+
+## 外环产物的固定路径
+
+以下路径均相对于 TiForge 仓库根目录。
+
+| 路径 | 文件用途 |
+| --- | --- |
+| `harness/cases/planning.jsonl` | 实验规划专项用例，包含输入和固定验收条件 |
+| `logging/archive/<批次>/tf-*/` | 单次运行归档。`request.json` 记录实际输入，`manifest.json` 记录运行元数据，`raw_events.jsonl` 保存原始事件，`nodes.jsonl` 保存节点输入输出。同目录还包含诊断、科研结果和按需生成的语义判定 |
+| `logging/archive/<批次>/harness-report.json` | 第一步的问题报告，供第二步选取用例并生成提案 |
+| `logging/archive/<批次>/outer-proposal.json` | 第二步的提案，包含问题、建议、候选文件路径或生成失败原因 |
+| `logging/archive/<批次>/evidence.json` | 第二步使用的脱敏证据。已有同名文件且对应另一组选定运行时，本次写入 `outer-evidence.json` |
+| `harness/snapshots/exports/<工作流版本>/<原始文件名>.jsonl` | 从智果导出的原始 DSL，作为候选修改的底稿 |
+| `harness/snapshots/<工作流版本>.json` | 工作流配置快照，记录原始文件哈希及用于对比的节点配置 |
+| `harness/snapshots/candidates/<候选版本>/workflow-<候选版本>.jsonl` | 待导入智果的候选 DSL |
+| `harness/snapshots/candidates/<候选版本>/review.json` | 审查记录，包含候选改动及相对基线的配置差异 |
+
+## 单步运行与参考
+
+### 用例文件
 
 每行一个 JSON 对象。设计用例模板如下，候选数量、元素清单和语义开关按用例要求填写。
 
@@ -33,9 +59,9 @@ Harness 读取 [logging 归档](../logging/README.md)，检查内环工作流的
 | `candidate_count`  | 设计用例要求的候选数，填写正整数                                                                                                              |
 | `allowed_elements` | 设计用例允许的元素，填写非空字符串数组                                                                                                        |
 | `literature`       | 设计用例可选的文献约束。`status` 为预期工具状态，`record_id` 为指定记录，`source_doi` 与记录 ID 配合核对返回的 DOI 及该记录的待复核标记 |
-| `semantic_review`  | 设计用例可选的布尔开关。v01 默认开启，显式填 `false` 时仅执行原有检查                                                        |
+| `semantic_review`  | 设计用例可选的布尔开关。v01 默认开启，显式填 `false` 时仅执行原有检查                                                                       |
 
-## 运行、复评和对比
+### 运行、复评和对比
 
 ```powershell
 python -m harness v01 --cases '<用例文件.jsonl>' --run-case '<用例ID>' --workflow-version '<实际部署版本>'
@@ -66,7 +92,7 @@ python -m harness v00 --cases '<历史用例文件.jsonl>' --baseline '<基线�
 
 `--candidate` 为候选归档。`--target-case` 指向本次改动对应的用例，v01 的 `--target-finding` 取自基线中该用例状态为 `fail` 的发现项。`--change` 记录 v00 的改动说明。v01 输出 `decision`，候选有失败时为 `reject`，有待复核时为 `needs_review`，全部通过时为 `ready_for_full_regression`。v00 使用 `accept` 表示通过对照。
 
-### 实验规划回归
+#### 实验规划回归
 
 新版设计分支依次执行候选方案审查、实验规划和整理输出结果。实验规划输出 `plan_summary` 和 `candidate_plans`。每条候选计划含 `candidate_id`、`planning_status`、`reason` 和 `steps`，步骤含 `action`、`purpose`、`prerequisites` 和 `expected_output`。
 
@@ -83,7 +109,7 @@ python -B -m harness v01 --cases harness/cases/planning.jsonl --baseline '<批�
 
 报告在 `evidence` 中保存 `gate_input_scenario`、`gate_scenario` 和 `planning_states`。这份专项用例聚焦规划结构，另有需要时用默认套件独立核对设计与引用。
 
-### 评价配置与报告
+#### 评价配置与报告
 
 v01 的默认套件和自定义设计用例均自动执行结构检查、设计理由检查和文献引用检查。评价命令会先读取归档中的 `semantic_review.json`，缺少时从本次归档提取评价材料，调用独立模型并将结果写回该次归档。后续复评会核对材料指纹并复用判定。更改用例判据、待评材料或希望重新调用模型时，先另存旧判定文件。
 
@@ -105,7 +131,7 @@ v01 的默认套件和自定义设计用例均自动执行结构检查、设计�
 
 用例也可将 `expected.route` 设为 `reference_review`，由同一评价命令检查限定范围。`scope` 取 `literature`（文献回包）或 `answer`（最终回答），`criterion` 填本用例固定的文字判据。可选的 `reference_fields` 包含来源 `record_id` 和至少一个要精确核对的字段，可用 `null` 表示来源明确缺失的数值。`allow_empty_records` 仅适用于文献回包，`require_review_summary` 仅适用于最终回答。
 
-### 异常处理用例
+#### 异常处理用例
 
 `expected.route` 填 `failure_handling`，`checks` 填非空检查数组。`workflow_status` 默认 `succeeded`，需要检查工作流是否按规定停止时可设为 `failed`。
 
@@ -119,12 +145,23 @@ v01 的默认套件和自定义设计用例均自动执行结构检查、设计�
 | `equals`        | 要逐项匹配的预期键值                                                                                                                                            |
 | `required_text` | 要求有非空文字内容的字段名数组                                                                                                                                  |
 
-## 提案、配置快照与候选 DSL
+### 指定历史批次并导出提案
+
+使用 `--batch` 复用历史归档。旧批次没有问题报告时，可用 `--cases` 指定当时使用的用例集。
 
 ```powershell
-python -m harness propose '<归档根目录或批次目录>' --cases '<用例文件.jsonl>' --output '<新提案文件.json>'
-python -m harness.evidence --run-id '<运行ID>' --output '<新证据快照.json>'
-python -m harness propose --model-agent --case '<用例ID>' --workflow-version '<工作流版本>' --run-id '<运行ID>' --evidence '<证据快照.json>'
+python -m harness outer-propose --batch 'logging/archive/<基线批次目录名>' --cases '<原用例文件.jsonl>'
+```
+
+### 单独生成提案、导出证据和管理 DSL
+
+单步提案通过 `--output` 保存到基线批次。证据 MCP 的共享快照默认使用 `logging/archive/harness-evidence.json`。跨运行汇总写入 `logging/analysis/`，冒烟临时输出写入 `logging/scratch/`。直接调用 logging 产生的单次运行位于 `logging/archive/tf-*/`。
+
+```powershell
+$batch = 'logging/archive/<基线批次目录名>'
+python -m harness propose $batch --cases '<用例文件.jsonl>' --output "$batch/proposal.json"
+python -m harness.evidence --archives $batch --cases '<用例文件.jsonl>' --run-id '<运行ID>' --output "$batch/evidence.json"
+python -m harness propose --model-agent --cases '<用例文件.jsonl>' --case '<用例ID>' --workflow-version '<工作流版本>' --run-id '<运行ID>' --evidence "$batch/evidence.json" --output "$batch/proposal-model-agent.json"
 ```
 
 离线 `propose` 可接收多个归档目录，默认扫描 `logging/archive/`，按版本和问题归组。当前离线规则处理 `EMPTY_QUERY`，没有可验证根因的记录进入 `unresolved`。`--output` 指定要新建的结果文件。证据导出的 `--run-id` 可重复，取自报告中的单次运行 ID。`--archives` 和 `--cases` 可为证据导出指定其他归档根目录和用例文件。
@@ -134,16 +171,33 @@ python -m harness propose --model-agent --case '<用例ID>' --workflow-version '
 从智果导出版本 JSONL 后，在本地保存和比较工作流配置。配置差异用于核对部署内容，回归结果来自实际运行归档。
 
 ```powershell
-python -m harness snapshot save '<基线版本标签>' '<基线原始导出.jsonl>'
-python -m harness candidate '<基线版本标签>' '<新候选版本标签>' '<基线原始导出.jsonl>' --case '<用例ID>' --run-id '<基线运行ID>' --evidence '<证据快照.json>'
-# 在智果导入、发布并部署后，导出实际部署的候选
-python -m harness snapshot save '<候选版本标签>' '<候选实际部署后的导出.jsonl>'
+$baselineDsl = 'harness/snapshots/exports/<基线版本标签>/<基线原始文件名>.jsonl'
+python -m harness snapshot save '<基线版本标签>' $baselineDsl
+python -m harness candidate '<基线版本标签>' '<新候选版本标签>' $baselineDsl --case '<用例ID>' --run-id '<基线运行ID>' --evidence "$batch/evidence.json"
+# 在智果导入、发布并部署后，把实际导出放入对应版本目录
+python -m harness snapshot save '<候选版本标签>' 'harness/snapshots/exports/<候选版本标签>/<候选实际部署导出文件名>.jsonl'
 python -m harness snapshot diff '<基线版本标签>' '<候选版本标签>'
 ```
 
 版本标签对应控制台核对过的实际部署。同名快照和候选目录受覆盖保护。`--directory` 可为 `snapshot` 和 `candidate` 指定快照根目录，默认为 `harness/snapshots/`。快照的 `source` 保留源文件名、哈希和平台版本信息，`definition_sha256` 是归一化配置指纹。差异按节点输出 `node_changes`（提示词、绑定及其他节点配置）和 `workflow_changes`（工作流级配置）。
 
-`candidate` 的三个位置参数依次为已保存的基线标签、新候选标签和与基线哈希一致的原始 DSL。用例、基线运行 ID 和证据快照必须对应。当前自动生成仅覆盖受支持的空查询提示词规则。输出状态 `pending_import` 表示本地候选已生成。`dsl` 指向 `workflow-<新候选版本标签>.jsonl`，`review` 指向同目录的 `review.json`，其中有提案和差异。导入同一工作流 ID 会覆盖智果中的现有配置，导入、发布和部署分别在控制台操作。部署后重新导出实际版本并登记快照，再用相同用例验证。
+`candidate` 的三个位置参数依次为已保存的基线标签、新候选标签和与基线哈希一致的原始 DSL。用例、基线运行 ID 和证据快照必须对应。单独调用 `candidate` 时，自动生成覆盖受支持的空查询提示词规则。输出状态 `pending_import` 表示本地候选已生成。`dsl` 指向 `workflow-<新候选版本标签>.jsonl`，`review` 指向同目录的 `review.json`，其中有提案和差异。导入同一工作流 ID 会覆盖智果中的现有配置，导入、发布和部署分别在控制台操作。部署后重新导出实际版本并登记快照，再用相同用例验证。
+
+
+### 代码位置
+
+| 位置                                                                | 职责                                                 |
+| ------------------------------------------------------------------- | ---------------------------------------------------- |
+| `__main__.py`、`evaluate.py`、`evidence.py`                   | Harness 主命令、单次归档评价和证据导出的入口         |
+| `engine/v00.py`、`engine/v01.py`                                | 按 Harness 版本编排采集、评价或版本比较              |
+| `core/common.py`、`core/evaluate.py`                            | 读取用例和归档，执行结构、路由及异常分支检查         |
+| `semantic.py`、`core/reference_review.py`                       | 整理语义评价材料、调用评价模型、核对引文和结构化主张 |
+| `core/propose.py`、`core/agentarts.py`、`core/model_agent.py` | 离线和智能体提案、证据核验及 MaaS 调用               |
+| `core/evidence.py`、`core/evidence_mcp.py`、`deploy/`         | 脱敏证据快照、只读 MCP 和部署文件                    |
+| `core/snapshot.py`、`core/candidate.py`                         | 保存及比较工作流配置，生成待导入的候选 DSL           |
+| `cases/`、`tests/`                                              | 默认用例与 Harness 单元测试                          |
+
+### 运行单元测试
 
 ```powershell
 python -B -m unittest discover -s harness/tests

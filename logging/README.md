@@ -24,6 +24,8 @@ logging/
 └── scratch/            独立调试脚本的临时输出
 ```
 
+外环提案和脱敏证据存放在对应运行批次。各类产物的路径见 [Harness 产物目录](../harness/README.md#外环产物的固定路径)。
+
 ## 1. 在本机保存调用地址和 API Key
 
 打开 `config/runtime.local.json`，在引号中填入 API 调用地址和 Key。两者都已经发在群里。

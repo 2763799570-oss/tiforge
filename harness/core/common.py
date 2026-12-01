@@ -2,6 +2,8 @@
 
 from decimal import Decimal
 import json
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 
 def json_object(text, source):
@@ -13,6 +15,18 @@ def json_object(text, source):
 
 def read_object(path):
     return json_object(path.read_text(encoding="utf-8-sig"), path)
+
+
+def write_json(path, value):
+    content = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(content)
+            stream.close()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
 def read_rows(path):
