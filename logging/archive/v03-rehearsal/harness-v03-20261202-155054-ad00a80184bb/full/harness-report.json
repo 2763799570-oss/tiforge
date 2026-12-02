@@ -1,0 +1,63 @@
+{
+  "harness_version": "v03",
+  "workflow_version": "v03-replay-reject",
+  "suite_sha256": "3ff0732f6976db81d77e50aded457fdc721eba11b3ccbcf28df437f2f0145722",
+  "cases": {
+    "nb-conflict": {
+      "status": "fail",
+      "findings": [
+        {
+          "code": "clarification_route",
+          "node": "研究需求解析",
+          "detail": "应回传澄清问题并停止后续设计链路。",
+          "status": "fail"
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-replay-reject-nb-conflict",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "整理澄清问题",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 3,
+          "研究需求解析": 24134,
+          "判断": 1,
+          "整理澄清问题": 44,
+          "整理输出结果": 43,
+          "结束": 3
+        },
+        "clarification_needed": true
+      }
+    }
+  },
+  "proposals": [
+    {
+      "finding": "clarification_route",
+      "change": "核对澄清判断到最终回复的输出路径。",
+      "evidence": [
+        {
+          "case_id": "nb-conflict",
+          "run_id": "tf-replay-reject-nb-conflict"
+        }
+      ]
+    }
+  ],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155054-ad00a80184bb\\full",
+  "case_definitions": {
+    "nb-conflict": {
+      "case_id": "nb-conflict",
+      "inputs": {
+        "query": "设计两个低模量 β 钛合金候选，成分为 wt.%、总和 100%。硬约束：必须包含 Nb，同时禁止使用 Nb。"
+      },
+      "expected": {
+        "route": "clarification"
+      }
+    }
+  }
+}

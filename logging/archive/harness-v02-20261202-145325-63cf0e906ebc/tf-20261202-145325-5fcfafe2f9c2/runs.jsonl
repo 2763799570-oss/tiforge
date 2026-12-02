@@ -1,0 +1,1 @@
+{"run_id": "tf-20261202-145325-5fcfafe2f9c2", "start_time": 1796194406567, "end_time": null, "duration_ms": null, "status": "failed", "node_count": 7, "event_count": 35, "created_at": "2026-12-02T15:03:07.739476", "capture_error": {"kind": "request_error", "exception_type": "ConnectionError"}}

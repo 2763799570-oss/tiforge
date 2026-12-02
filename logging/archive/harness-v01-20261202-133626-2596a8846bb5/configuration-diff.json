@@ -1,0 +1,167 @@
+{
+  "baseline": {
+    "version": "v11",
+    "definition_sha256": "1d0fe1ac4092752af684ceaf8c62e00279df55849b68dd6eaef497a2fb639301",
+    "source": {
+      "dsl_schema": "V2.0",
+      "file": "workflow_TiForge_候选设计与筛选_20261130211549.jsonl",
+      "platform_metadata": {
+        "deploy_wf_version": 1796042576837,
+        "last_version_id": "1796042603138",
+        "published_at": 1796042603222,
+        "status": "published",
+        "updated_at": 1796042576837
+      },
+      "sha256": "26b8f03b2ef0a91d3ad0aee459847fd5d052ec697339223096628cb19113c1d3"
+    }
+  },
+  "candidate": {
+    "version": "v13",
+    "definition_sha256": "8e474a04a25c2a57ce439c248e7f66814b092b16b57920f36195358db14662ab",
+    "source": {
+      "file": "workflow-v13.jsonl",
+      "sha256": "fed098778331646cec53acc8413b22b52c2e84c284581de1eb9af9f679e61d1b",
+      "dsl_schema": "V2.0",
+      "platform_metadata": {
+        "status": "published",
+        "last_version_id": "1796042603138",
+        "deploy_wf_version": 1796042576837,
+        "published_at": 1796042603222,
+        "updated_at": 1796042576837
+      }
+    }
+  },
+  "node_changes": {
+    "node_1794213327708": {
+      "change": "modified",
+      "name": "研究需求解析",
+      "prompts": {
+        "system_prompt": [
+          "--- baseline/system_prompt",
+          "+++ candidate/system_prompt",
+          "@@ -339,6 +339,7 @@",
+          " ### unparsed_requirements 处理",
+          " ",
+          " 1. 只记录无法可靠解析的用户原始要求。",
+          "+   low-modulus-beta-preview 和 pspp-general-reference 是已知的物理守门场景标识。明确的场景标识由工作流根据 task_type 路由，不写入 unparsed_requirements。其他确实无法解析的要求仍应保留。",
+          " 2. 不得把所有缺失信息都放入 unparsed_requirements。",
+          " 3. 非关键未解析内容应保留，但允许继续初步设计。",
+          " 4. 只有影响明确硬约束或候选生成必要条件时，才要求澄清。"
+        ]
+      },
+      "inputs": {},
+      "other_diff": []
+    },
+    "node_1795157280936": {
+      "change": "modified",
+      "name": "整理输出结果",
+      "prompts": {},
+      "inputs": {
+        "plan_summary": {
+          "before": null,
+          "after": {
+            "name": "plan_summary",
+            "type": "string",
+            "description": "实验规划的简短摘要，说明候选下一步优先验证什么，以及有哪些条件需要补充或确认。",
+            "required": false,
+            "source": "user",
+            "reflection": false,
+            "value": {
+              "type": "ref",
+              "content": {
+                "ref_node_id": "node_1795923867846",
+                "ref_var_name": "plan_summary",
+                "source": "user"
+              },
+              "hint": ""
+            }
+          }
+        }
+      },
+      "other_diff": [
+        "--- baseline/node",
+        "+++ candidate/node",
+        "@@ -1,6 +1,6 @@",
+        " {",
+        "   \"configs\": {",
+        "-    \"code\": \"def main(args: dict) -> dict:\\n    candidates = args.get(\\\"candidate_list\\\") or []\\n    clarification = (args.get(\\\"reply_text\\\") or \\\"\\\").strip()\\n    if not candidates and clarification:\\n        return {\\\"reply\\\": clarification}\\n\\n    decisions = {\\n        row[\\\"candidate_id\\\"]: row\\n        for row in (args.get(\\\"candidate_decisions\\\") or [])\\n    }\\n    reviews = {\\n        row[\\\"candidate_id\\\"]: row\\n        for row in (args.get(\\\"candidate_reviews\\\") or [])\\n    }\\n    labels = {\\\"pass\\\": \\\"通过\\\", \\\"reject\\\": \\\"拒绝\\\", \\\"needs_review\\\": \\\"待复核\\\"}\\n\\n    checks_by_candidate = {}\\n    for check in args.get(\\\"physical_checks\\\") or []:\\n        if check[\\\"rule_id\\\"] in (\\\"DATA_COVERAGE\\\", \\\"NOVELTY\\\"):\\n            checks_by_candidate.setdefault(check[\\\"candidate_id\\\"], []).append(check)\\n\\n    sections = [(args.get(\\\"validation_summary\\\") or \\\"\\\").strip()]\\n    for candidate in candidates:\\n        candidate_id = candidate[\\\"candidate_id\\\"]\\n        decision = decisions.get(candidate_id, {})\\n        review = reviews.get(candidate_id, {})\\n        state = labels.get(decision.get(\\\"status\\\"), \\\"判定缺失，待复核\\\")\\n        lines = [\\n            f\\\"{candidate_id}｜物理守门：{state}\\\",\\n            f\\\"配方（wt.%）：{candidate['composition_wt_pct']}\\\",\\n        ]\\n\\n        if decision.get(\\\"status\\\") != \\\"pass\\\" and decision.get(\\\"reason\\\"):\\n            lines.append(f\\\"守门原因：{decision['reason']}\\\")\\n\\n        for check in checks_by_candidate.get(candidate_id, []):\\n            if check.get(\\\"status\\\") != \\\"pass\\\" and check.get(\\\"reason\\\"):\\n                label = \\\"数据覆盖\\\" if check[\\\"rule_id\\\"] == \\\"DATA_COVERAGE\\\" else \\\"新颖性\\\"\\n                lines.append(f\\\"{label}：{check['reason']}\\\")\\n\\n        for claim in review.get(\\\"unsupported_claims\\\") or []:\\n            lines.append(f\\\"证据问题：{claim}\\\")\\n\\n        if review.get(\\\"review_conclusion\\\"):\\n            lines.append(f\\\"审查结论：{review['review_conclusion']}\\\")\\n\\n        sections.append(\\\"\\\\n\\\".join(lines))\\n\\n    review_summary = (args.get(\\\"review_summary\\\") or \\\"\\\").strip()\\n    if review_summary:\\n        sections.append(\\\"审查说明：\\\" + review_summary)\\n\\n    return {\\\"reply\\\": \\\"\\\\n\\\\n\\\".join(section for section in sections if section)\\n            or \\\"本次没有可展示的候选结果。\\\"}\",",
+        "+    \"code\": \"def main(args: dict) -> dict:\\n    candidates = args.get(\\\"candidate_list\\\") or []\\n    clarification = (args.get(\\\"reply_text\\\") or \\\"\\\").strip()\\n    if not candidates and clarification:\\n        return {\\\"reply\\\": clarification}\\n\\n    decisions = {\\n        row[\\\"candidate_id\\\"]: row\\n        for row in (args.get(\\\"candidate_decisions\\\") or [])\\n    }\\n    reviews = {\\n        row[\\\"candidate_id\\\"]: row\\n        for row in (args.get(\\\"candidate_reviews\\\") or [])\\n    }\\n    labels = {\\\"pass\\\": \\\"通过\\\", \\\"reject\\\": \\\"拒绝\\\", \\\"needs_review\\\": \\\"待复核\\\"}\\n\\n    checks_by_candidate = {}\\n    for check in args.get(\\\"physical_checks\\\") or []:\\n        if check[\\\"rule_id\\\"] in (\\\"DATA_COVERAGE\\\", \\\"NOVELTY\\\"):\\n            checks_by_candidate.setdefault(check[\\\"candidate_id\\\"], []).append(check)\\n\\n    sections = [(args.get(\\\"validation_summary\\\") or \\\"\\\").strip()]\\n    for candidate in candidates:\\n        candidate_id = candidate[\\\"candidate_id\\\"]\\n        decision = decisions.get(candidate_id, {})\\n        review = reviews.get(candidate_id, {})\\n        state = labels.get(decision.get(\\\"status\\\"), \\\"判定缺失，待复核\\\")\\n        lines = [\\n            f\\\"{candidate_id}｜物理守门：{state}\\\",\\n            f\\\"配方（wt.%）：{candidate['composition_wt_pct']}\\\",\\n        ]\\n\\n        if decision.get(\\\"status\\\") != \\\"pass\\\" and decision.get(\\\"reason\\\"):\\n            lines.append(f\\\"守门原因：{decision['reason']}\\\")\\n\\n        for check in checks_by_candidate.get(candidate_id, []):\\n            if check.get(\\\"status\\\") != \\\"pass\\\" and check.get(\\\"reason\\\"):\\n                label = \\\"数据覆盖\\\" if check[\\\"rule_id\\\"] == \\\"DATA_COVERAGE\\\" else \\\"新颖性\\\"\\n                lines.append(f\\\"{label}：{check['reason']}\\\")\\n\\n        for claim in review.get(\\\"unsupported_claims\\\") or []:\\n            lines.append(f\\\"证据问题：{claim}\\\")\\n\\n        if review.get(\\\"review_conclusion\\\"):\\n            lines.append(f\\\"审查结论：{review['review_conclusion']}\\\")\\n\\n        sections.append(\\\"\\\\n\\\".join(lines))\\n\\n    review_summary = (args.get(\\\"review_summary\\\") or \\\"\\\").strip()\\n    if review_summary:\\n        sections.append(\\\"审查说明：\\\" + review_summary)\\n\\n    plan_summary = (args.get(\\\"plan_summary\\\") or \\\"\\\").strip()\\n    if candidates and plan_summary:\\n        sections.append(\\\"验证计划：\\\" + plan_summary)\\n\\n    return {\\\"reply\\\": \\\"\\\\n\\\\n\\\".join(section for section in sections if section)\\n            or \\\"本次没有可展示的候选结果。\\\"}\",",
+        "     \"exec_env\": \"local\",",
+        "     \"isDefaultName\": false",
+        "   },"
+      ]
+    },
+    "node_1795423115147": {
+      "change": "modified",
+      "name": "材料成分约束检查v2",
+      "prompts": {},
+      "inputs": {
+        "scenario_id": {
+          "before": {
+            "description": "",
+            "name": "scenario_id",
+            "reflection": false,
+            "required": true,
+            "source": "user",
+            "type": "string",
+            "value": {
+              "content": "pspp-general-reference",
+              "hint": "",
+              "type": "literal"
+            }
+          },
+          "after": {
+            "name": "scenario_id",
+            "type": "string",
+            "description": "",
+            "required": true,
+            "source": "user",
+            "reflection": false,
+            "value": {
+              "type": "ref",
+              "content": {
+                "ref_node_id": "node_outer_gate_scenario",
+                "ref_var_name": "scenario_id",
+                "source": "user"
+              },
+              "hint": ""
+            }
+          }
+        }
+      },
+      "other_diff": []
+    },
+    "node_outer_gate_scenario": {
+      "change": "added",
+      "name": "选择物理守门场景"
+    }
+  },
+  "workflow_changes": {
+    "edges": [
+      "--- baseline/edges",
+      "+++ candidate/edges",
+      "@@ -49,6 +49,11 @@",
+      "   {",
+      "     \"exception_branch\": false,",
+      "     \"source\": \"node_llm\",",
+      "+    \"target\": \"node_outer_gate_scenario\"",
+      "+  },",
+      "+  {",
+      "+    \"exception_branch\": false,",
+      "+    \"source\": \"node_outer_gate_scenario\",",
+      "     \"target\": \"node_1795423115147\"",
+      "   },",
+      "   {"
+    ]
+  },
+  "configuration_sources": {
+    "baseline": {
+      "kind": "registered_snapshot",
+      "path": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\v11.json"
+    },
+    "candidate": {
+      "kind": "local_candidate",
+      "path": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v13\\workflow-v13.jsonl"
+    }
+  }
+}

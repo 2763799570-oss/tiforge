@@ -1,6 +1,6 @@
 {
   "stage": "pending_import",
-  "baseline_batch": "harness-v01-20261130-204340-9e0fa6061b3e",
+  "baseline_batch": "harness-v03-20261202-155051-54e90f597538",
   "changes": [
     {
       "finding": "planning_gate_scenario",
@@ -19,6 +19,7 @@
       "change": "绑定实验规划 plan_summary 并追加至设计分支 reply。"
     }
   ],
+  "unapplied_findings": {},
   "diff": {
     "baseline": {
       "version": "v11",
@@ -37,10 +38,10 @@
       }
     },
     "candidate": {
-      "version": "v11-outer-7c1437a5",
+      "version": "v03-replay-pass",
       "definition_sha256": "8e474a04a25c2a57ce439c248e7f66814b092b16b57920f36195358db14662ab",
       "source": {
-        "file": "workflow-v11-outer-7c1437a5.jsonl",
+        "file": "workflow-v03-replay-pass.jsonl",
         "sha256": "fed098778331646cec53acc8413b22b52c2e84c284581de1eb9af9f679e61d1b",
         "dsl_schema": "V2.0",
         "platform_metadata": {

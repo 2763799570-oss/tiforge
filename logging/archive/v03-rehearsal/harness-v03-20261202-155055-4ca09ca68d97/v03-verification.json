@@ -1,0 +1,35 @@
+{
+  "baseline_archive": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-517f8fe08c96",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155055-4ca09ca68d97",
+  "baseline_version": "v11",
+  "candidate_version": "v03-replay-reject",
+  "replay": true,
+  "replay_source": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\fixtures-8496bd96\\baseline",
+  "verification_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155055-4ca09ca68d97\\v03-verification.json",
+  "decision": "rolled_back",
+  "stages": {
+    "rollback": {
+      "status": "pass",
+      "cases": [
+        "low-modulus-planning",
+        "nb-conflict"
+      ],
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155055-4ca09ca68d97\\rollback\\harness-report.json"
+    }
+  },
+  "blockers": [],
+  "deployment_note": null,
+  "configuration_diff": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155055-4ca09ca68d97\\configuration-diff.json",
+  "rejected_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155054-ad00a80184bb\\v03-verification.json",
+  "environment_changes": [],
+  "version_decision": {
+    "action": "rolled_back",
+    "reason": "Offline restore of v11 after rejecting candidate.",
+    "baseline_version": "v11",
+    "candidate_version": "v03-replay-reject",
+    "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155055-4ca09ca68d97\\v03-verification.json",
+    "from_version": "v11",
+    "accepted_version": "v11",
+    "version_state": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-517f8fe08c96\\v03-version-state.json"
+  }
+}

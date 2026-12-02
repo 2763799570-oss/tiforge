@@ -1,0 +1,14 @@
+{
+  "accepted_version": "v03-replay-pass",
+  "history": [
+    {
+      "action": "approved",
+      "reason": "Offline positive rehearsal.",
+      "baseline_version": "v11",
+      "candidate_version": "v03-replay-pass",
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-2c9b5b8d3e06\\v03-verification.json",
+      "from_version": "v11",
+      "accepted_version": "v03-replay-pass"
+    }
+  ]
+}

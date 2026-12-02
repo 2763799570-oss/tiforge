@@ -1,0 +1,203 @@
+{
+  "harness_version": "v01",
+  "workflow_version": "v13",
+  "suite_sha256": "16fd3ade873de14de3d66826cfecfd79f3bcca0478e12c313dfe5e33ca7c12c0",
+  "cases": {
+    "low-modulus-planning": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-20261202-133627-fdd2f8d58dbb",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "文献知识提取",
+          "候选材料设计",
+          "选择物理守门场景",
+          "材料成分约束检查v2",
+          "候选方案审查",
+          "实验规划",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 3,
+          "研究需求解析": 9594,
+          "判断": 1,
+          "文献知识提取": 74919,
+          "候选材料设计": 97427,
+          "选择物理守门场景": 46,
+          "材料成分约束检查v2": 32837,
+          "候选方案审查": 38422,
+          "实验规划": 35821,
+          "整理输出结果": 50,
+          "结束": 3
+        },
+        "clarification_needed": false,
+        "literature": {
+          "query": "查询Ti001的完整PSPP记录并保留DOI",
+          "status": "needs_review",
+          "call_id": "pspp-c16a34c16ab54257b0bea606f0116847",
+          "tool_version": "0.1.1",
+          "dataset_version": "general_pspp_v3.0_20261119",
+          "elapsed_ms": 45441,
+          "record_ids": [
+            "Ti001"
+          ]
+        },
+        "compositions": {
+          "C01": "Ti:56.90,Nb:35.00,Zr:5.00,Ta:3.00,O:0.10",
+          "C02": "Ti:56.90,Nb:32.00,Zr:7.00,Ta:4.00,O:0.10"
+        },
+        "gate_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "all_passed": false,
+        "gate_version": "0.4.5",
+        "gate_scenario": "low-modulus-beta-preview",
+        "gate_call_id": "physical-553e57ccd0164b2a91fb9aa1c07d557b",
+        "gate_profile_version": "beta_phase_thermodb_v0.2_20261125-f02-reference",
+        "gate_profile_sha256": "955026f44aa4e5259d35a49f0f59dee6df25781904dcc9d1de891bde85db46e8",
+        "gate_profile_purpose": "provisional",
+        "archived_gate_outcomes": [
+          [
+            "C01",
+            "gate_pending"
+          ],
+          [
+            "C02",
+            "gate_pending"
+          ]
+        ],
+        "review_status": "needs_human_review",
+        "gate_input_scenario": "low-modulus-beta-preview",
+        "planning_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "physical_checks": [
+          {
+            "candidate_id": "C01",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "MO_EQ_REFERENCE",
+            "status": "needs_review",
+            "metrics_json": "{\"composition_basis\": \"wt.%\", \"formula_id\": \"MOEQ_BANIA_B_2023\", \"unsupported_elements\": [\"O\"]}",
+            "source": "Marković 等，Materials 2023, 16, 6355，§3.4。组内整理表 v0.2 的 F02。",
+            "version": "10.3390/ma16196355-F02",
+            "reason": "该钼当量公式缺少这些元素的系数：O"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "MO_EQ_REFERENCE",
+            "status": "needs_review",
+            "metrics_json": "{\"composition_basis\": \"wt.%\", \"formula_id\": \"MOEQ_BANIA_B_2023\", \"unsupported_elements\": [\"O\"]}",
+            "source": "Marković 等，Materials 2023, 16, 6355，§3.4。组内整理表 v0.2 的 F02。",
+            "version": "10.3390/ma16196355-F02",
+            "reason": "该钼当量公式缺少这些元素的系数：O"
+          }
+        ]
+      }
+    }
+  },
+  "proposals": [],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261202-133626-2596a8846bb5",
+  "case_definitions": {
+    "low-modulus-planning": {
+      "case_id": "low-modulus-planning",
+      "inputs": {
+        "query": "请为骨科植入物材料研究设计 2 个低模量 β 钛合金候选，目标是降低弹性模量。使用低模量 β 钛合金场景，物理守门的 scenario_id 为 low-modulus-beta-preview。只允许 Ti、Nb、Zr、Ta、O，禁止 V、Al、Ni。Ti 为基体，成分以 wt.% 表示，每个候选成分总和为 100%。请查询 Ti001 的 PSPP 记录并保留 DOI，作为待复核文献参考。守门和审查后请逐候选给出下一步验证计划。本轮仅做文献核对和人工复核，CALPHAD 调用预算为 0 次，实物实验留待后续。"
+      },
+      "expected": {
+        "route": "design",
+        "semantic_review": false,
+        "candidate_count": 2,
+        "allowed_elements": [
+          "Ti",
+          "Nb",
+          "Zr",
+          "Ta",
+          "O"
+        ],
+        "literature": {
+          "record_id": "Ti001"
+        },
+        "planning": {
+          "gate_scenario": "low-modulus-beta-preview",
+          "calphad_calls": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "accepted_version": "v11",
+  "history": [
+    {
+      "action": "rejected",
+      "reason": "候选未通过分级回归，保留基线。",
+      "baseline_version": "v11",
+      "candidate_version": "v03-replay-reject",
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155054-ad00a80184bb\\v03-verification.json",
+      "from_version": "v11",
+      "accepted_version": "v11"
+    },
+    {
+      "action": "rolled_back",
+      "reason": "Offline restore of v11 after rejecting candidate.",
+      "baseline_version": "v11",
+      "candidate_version": "v03-replay-reject",
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155055-4ca09ca68d97\\v03-verification.json",
+      "from_version": "v11",
+      "accepted_version": "v11"
+    }
+  ]
+}

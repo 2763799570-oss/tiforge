@@ -63,14 +63,33 @@ def verified_baseline(version, snapshots):
     return source
 
 
-def export_batch(batch, case_file=None, snapshots=DIRECTORY):
+def export_batch(batch, case_file=None, snapshots=DIRECTORY, *, candidate_version=None,
+                 case_ids=None, baseline_source=None, baseline_snapshot=None, allow_model=True):
     report, cases = load_report(batch, case_file)
     runs, version = load_batch(batch, cases)
+    if candidate_version is not None:
+        candidate_version = version_name(candidate_version)
+        if candidate_version.casefold() == version.casefold():
+            raise ValueError("候选版本名必须与基线不同。")
+    else:
+        batch_id = sha256(batch.name.encode()).hexdigest()[:8]
+        candidate_version = version_name(f"{version[:55]}-{batch_id}")
     suite_sha256 = sha256(json.dumps(cases, sort_keys=True).encode("utf-8")).hexdigest()
     if (report["workflow_version"] != version or report["suite_sha256"] != suite_sha256
             or report["cases"].keys() != runs.keys()
             or any(report["cases"][key]["evidence"]["run_id"] != run.name for key, (run, _) in runs.items())):
         raise ValueError("问题报告与当前批次归档不一致。")
+
+    proposals = report["proposals"]
+    if case_ids is not None:
+        if not case_ids or not set(case_ids) <= runs.keys():
+            raise ValueError("目标用例不在问题报告的已归档用例中。")
+        runs = {key: runs[key] for key in case_ids}
+        cases = {key: cases[key] for key in case_ids}
+        proposals = [
+            row | {"evidence": [item for item in row["evidence"] if item["case_id"] in runs]}
+            for row in proposals if any(item["case_id"] in runs for item in row["evidence"])
+        ]
 
     evidence_path = batch / "evidence.json"
     evidence = {"schema": SCHEMA, "runs": [export_run(run, manifest) for run, manifest in runs.values()]}
@@ -86,8 +105,8 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY):
 
     failures = [
         {"case_id": key, "run_id": runs[key][0].name, **finding}
-        for key, result in report["cases"].items()
-        for finding in result["findings"]
+        for key in runs
+        for finding in report["cases"][key]["findings"]
         if finding["status"] in {"fail", "needs_review"}
     ]
     output = batch / "outer-proposal.json"
@@ -96,7 +115,7 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY):
         "workflow_version": version,
         "archive_directory": str(batch),
         "evidence": str(evidence_path),
-        "proposals": report["proposals"],
+        "proposals": proposals,
         "findings": failures,
     }
     planning = verified_planning_findings(failures, cases, runs)
@@ -107,12 +126,12 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY):
          and (locate_query_failure(run) or {}).get("root") == "empty_generated_query"),
         None,
     )
-    if planning or query_run:
+    if planning or (query_run and allow_model):
         try:
             args = argparse.Namespace(
                 directory=snapshots, batch=batch, baseline=version, evidence=evidence_path,
-                candidate=f"{version[:48]}-outer-{sha256(batch.name.encode()).hexdigest()[:8]}",
-                dsl=verified_baseline(version, snapshots),
+                candidate=candidate_version,
+                dsl=baseline_source or verified_baseline(version, snapshots), baseline_snapshot=baseline_snapshot,
             )
             review_path = snapshots / "candidates" / args.candidate / "review.json"
             if review_path.is_file():
@@ -122,15 +141,23 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY):
                     raise ValueError("候选目录与本批次不匹配或文件不完整。")
                 generated = {"status": "pending_import", "candidate": args.candidate,
                              "dsl": str(dsl_path), "review": str(review_path)}
-            elif planning:
-                generated = planning_candidate.generate(args, planning)
+                if "changes" in review:
+                    generated["covered_findings"] = [row["finding"] for row in review["changes"]]
+                    generated["unapplied_findings"] = review.get("unapplied_findings", {})
             else:
-                args.case, args.run_id = query_run, runs[query_run][0].name
-                generated = candidate.generate(args)
+                if (snapshots / f"{candidate_version}.json").exists():
+                    raise ValueError(f"候选版本 {candidate_version} 已登记，请选择另一个版本名。")
+                if planning:
+                    generated = planning_candidate.generate(args, planning)
+                else:
+                    args.case, args.run_id = query_run, runs[query_run][0].name
+                    generated = candidate.generate(args)
             package.update(generated)
-            package["covered_findings"] = sorted(planning or {"literature_lookup"})
+            package.setdefault("covered_findings", sorted(planning or {"literature_lookup"}))
         except (KeyError, OSError, TypeError, ValueError) as exc:
             package["generation_error"] = str(exc)
+    elif query_run:
+        package["generation_error"] = "离线回放仅执行确定性 DSL 修复。"
     elif failures:
         package["generation_error"] = "本次问题没有匹配的自动 DSL 修改规则，请查看 findings。"
     write_json(output, package)
@@ -162,7 +189,7 @@ def verified_planning_findings(failures, cases, runs):
 def run(args, parser):
     try:
         batch = args.batch.resolve() if args.batch else latest_batch(ARCHIVE)
-        report = export_batch(batch, args.cases)
+        report = export_batch(batch, args.cases, candidate_version=args.candidate_version)
     except (KeyError, OSError, TypeError, ValueError) as exc:
         parser.exit(2, f"无法导出外环提案：{exc}\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
@@ -172,4 +199,5 @@ def run(args, parser):
 def configure(parser):
     parser.add_argument("--batch", type=Path, help="指定基线批次，默认使用最近完成的 v01 批次")
     parser.add_argument("--cases", type=Path, help="仅供未保存问题报告的旧批次指定原用例文件")
+    parser.add_argument("--candidate-version", help="指定候选版本名，用于候选目录和 DSL 文件名")
     parser.set_defaults(run=run)

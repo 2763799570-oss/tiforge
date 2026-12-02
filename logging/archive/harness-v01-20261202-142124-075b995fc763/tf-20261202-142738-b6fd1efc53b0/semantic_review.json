@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "3573cae6fc3ee84b7465efe335494029267bd95f9489ff69516b2795f71ea98c",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "pass",
+      "reason": "候选的关键推断与给定前提自洽：成分 Ti 92.5 + Al 5 + Fe 2.5 = 100 wt.%，仅含允许元素 Ti/Al/V/Fe（V 含量为 0），不含 Ta/Nb，Ti 为基体；候选明确声明无价格与性能数据，降本与元素作用仅为定性假设，并列出 Fe 偏析、TiFe 共析相、CALPHAD 与实验等待验证事项，未把假设当作已证结论。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "候选采用 Ti-5Al-2.5Fe 这一 V 完全被 Fe 取代、无 Ta/Nb 的体系，仅使用允许元素 [Ti, Al, V, Fe]，满足 Ti 基体、禁止 Ta/Nb、wt.% 与总和 100 的要求（92.5+5+2.5=100）。",
+      "source": "sources.composition",
+      "evidence_quote": "Ti:92.5,Al:5,Fe:2.5"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献检索状态为 no_evidence，未引用任何具体文献记录来支撑 Al 的 α 稳定/固溶强化、Fe 的 β 稳定与 TiFe 共析倾向等结论；仅有的来源是结构化成分检查与组内工作簿的 OOD/新颖性标记，均不构成对材料学结论的文献支持，故无法确认。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "本次文献检索状态为 no_evidence（已检索但未找到与低成本 Ti-Al-V-Fe 系成分设计相关的文献证据），因此上述元素作用（Al 的 α 稳定与固溶强化倾向、Fe 的 β 稳定与共析 TiFe 倾向、Fe 替代 V 的可加工性影响）全部为初步设计假设，尚无对应文献、计算或实验依据支撑",
+      "source": "sources.gate/1/source",
+      "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "pass",
+      "reason": "候选的关键推断与给定前提自洽：成分 Ti 90 + Al 6 + V 3 + Fe 1 = 100 wt.%，仅含允许元素 Ti/Al/V/Fe，不含 Ta/Nb，Ti 为基体；候选明确声明无价格与性能数据，降本比较与相组织判断仅为定性假设，并列出成本核算、CALPHAD、组织表征与力学试验等待验证事项，未把假设当作已证结论。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "成分仅含允许元素 [Ti, Al, V, Fe]，不含 Ta/Nb，wt.% 总和为 100（90+6+1+3=100），符合约束。",
+      "source": "sources.composition",
+      "evidence_quote": "Ti:90,Al:6,Fe:1,V:3"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献检索状态为 no_evidence，未引用任何具体文献记录来支撑 Al/V/Fe 作用、Fe 部分替代 V 对相组成与可加工性的影响等结论；仅有的来源是结构化成分检查与组内工作簿的 OOD/新颖性标记，均不构成对材料学结论的文献支持，故无法确认。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "本次文献检索状态为 no_evidence（已检索但未找到相关文献证据），因此 Al/V/Fe 的具体作用、Fe 替代 V 后对相组成与可加工性的影响均为初步设计假设，未经计算或实验证实。",
+      "source": "sources.gate/8/source",
+      "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+    }
+  ]
+}

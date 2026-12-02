@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "734a37f43a3edfcafd0dc6372ded9144182423bbfb529e1b025194ae907f13a9",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选仅给出定性降本意图，未做成本计算或性能预测，且明确将V降低与Fe加入对强度、塑性和相组成的影响列为待验证假设；关键推断缺乏依据，属假设，判待复核。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "该配方仅说明满足只使用Ti、Al、V、Fe且不含Ta、Nb的元素约束，未进行成本计算或性能预测；V降低与Fe加入对强度、塑性和相组成的影响均为待验证假设。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献状态为no_evidence，未检索到可直接引用的Ti-Al-V-Fe低成本设计证据；无实际引用记录支持其结论，判待复核。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "当前文献状态为no_evidence，未检索到可直接引用的Ti-Al-V-Fe低成本设计证据。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选的成本取向为定性设计思路，明确不声称已实现降本或达到任何力学指标，Fe提高带来的β稳定、偏析或脆性相风险均需验证；关键推断缺乏依据，判待复核。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "该方案不声称已实现降本或达到任何力学指标；Fe含量提高可能带来β稳定作用，也可能增加偏析或脆性相风险，需重点验证。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献状态为no_evidence，无相关文献记录可用于引用或支撑具体成分选择；无实际引用记录支持其结论，判待复核。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "当前文献状态为no_evidence，无相关文献记录可用于引用或支撑具体成分选择。",
+      "source": "",
+      "evidence_quote": ""
+    }
+  ]
+}

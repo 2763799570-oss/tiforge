@@ -1,0 +1,15 @@
+{
+  "baseline_archive": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155051-54e90f597538",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155056-f3e778ddc993",
+  "baseline_version": "v11",
+  "candidate_version": "v03-replay-pass",
+  "replay": true,
+  "replay_source": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\fixtures-8496bd96\\pass",
+  "verification_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155056-f3e778ddc993\\v03-verification.json",
+  "decision": "needs_review",
+  "stages": {},
+  "blockers": [
+    "判据、评分代码或基线配置发生变化，请重新采集基线。"
+  ],
+  "deployment_note": null
+}

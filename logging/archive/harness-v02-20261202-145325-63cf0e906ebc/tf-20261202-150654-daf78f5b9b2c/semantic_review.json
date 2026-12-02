@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "81030710489cd4a14b6697f6533b136870386f467b659adcc1cfaccd8461dc6a",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选自述低模量依据仅为初步设计假设，未做模量/强度计算或实验，也未给定模量阈值与工艺；β 稳定元素抑制 α 相、Zr 中性、O 控制等均为定性推断，缺乏可核对依据，故关键推断仅为假设。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "以上均为初步设计假设，本节点未做任何模量、强度计算或实验，不表示候选已达到任何定量模量指标。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选明确声明 PSPP 文献工作流失败、未收到任何可引用记录，未引用 record_id 或 DOI；任务要求的 Ti001 完整 PSPP 信息与 DOI 未取得，无法核对引用支持。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "文献状态为 error（PSPP 工作流未成功：failed），未收到任何可引用文献记录，故此候选不含文献依据，也未引用任何 record_id 或 DOI。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选明确将 Nb+Ta 总量利于保留亚稳 β、O 水平影响强度—模量权衡等列为未经验证假设，未做模量或相计算，也未给定量阈值与工艺；关键推断缺依据，仅属假设。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "上述均为未经验证的初步假设，本节点未预测或计算任何模量、强度数值。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选声明 PSPP 工作流失败、无可用文献记录，未引用任何 record_id 或 DOI；未取得 Ti001 完整 PSPP 信息与 DOI，无法核对引用支持。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "文献状态为 error（PSPP 工作流未成功：failed），无可用文献记录，故未引用任何 record_id、DOI 或文献实测值，候选与任何已知牌号的关系有待后续文献核对。",
+      "source": "",
+      "evidence_quote": ""
+    }
+  ]
+}

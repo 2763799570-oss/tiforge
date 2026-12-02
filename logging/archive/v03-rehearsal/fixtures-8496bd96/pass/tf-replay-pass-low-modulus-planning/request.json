@@ -1,0 +1,15 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v03-replay-pass",
+  "harness_version": "v01",
+  "case_id": "low-modulus-planning",
+  "session_id": "ed443fd2-f8cb-437f-8a85-998d68d817d5",
+  "request_id": "cc8bccf8-2ce9-42c3-872d-3cbadf89c521",
+  "requested_at": "2026-12-02T13:36:27.097767+08:00",
+  "inputs": {
+    "query": "请为骨科植入物材料研究设计 2 个低模量 β 钛合金候选，目标是降低弹性模量。使用低模量 β 钛合金场景，物理守门的 scenario_id 为 low-modulus-beta-preview。只允许 Ti、Nb、Zr、Ta、O，禁止 V、Al、Ni。Ti 为基体，成分以 wt.% 表示，每个候选成分总和为 100%。请查询 Ti001 的 PSPP 记录并保留 DOI，作为待复核文献参考。守门和审查后请逐候选给出下一步验证计划。本轮仅做文献核对和人工复核，CALPHAD 调用预算为 0 次，实物实验留待后续。"
+  },
+  "run_id": "tf-replay-pass-low-modulus-planning"
+}

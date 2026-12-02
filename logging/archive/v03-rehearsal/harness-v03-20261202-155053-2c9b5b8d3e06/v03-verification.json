@@ -1,0 +1,91 @@
+{
+  "baseline_archive": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155051-54e90f597538",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-2c9b5b8d3e06",
+  "baseline_version": "v11",
+  "candidate_version": "v03-replay-pass",
+  "replay": true,
+  "replay_source": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\fixtures-8496bd96\\pass",
+  "verification_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-2c9b5b8d3e06\\v03-verification.json",
+  "decision": "approved",
+  "stages": {
+    "target": {
+      "status": "pass",
+      "cases": [
+        "low-modulus-planning"
+      ],
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-2c9b5b8d3e06\\target\\harness-report.json"
+    },
+    "full": {
+      "status": "pass",
+      "cases": [
+        "nb-conflict"
+      ],
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-2c9b5b8d3e06\\full\\harness-report.json"
+    }
+  },
+  "blockers": [],
+  "deployment_note": null,
+  "configuration_diff": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-2c9b5b8d3e06\\configuration-diff.json",
+  "case_improvements": {
+    "low-modulus-planning": {
+      "outcome": "improved",
+      "baseline_status": "fail",
+      "candidate_status": "pass",
+      "resolved_failures": [
+        {
+          "code": "gate_alignment",
+          "node": "材料成分约束检查v2"
+        },
+        {
+          "code": "planning_gate_scenario",
+          "node": "材料成分约束检查v2"
+        },
+        {
+          "code": "planning_reply",
+          "node": "整理输出结果"
+        },
+        {
+          "code": "planning_reply",
+          "node": "结束"
+        }
+      ],
+      "unverified_failures": [],
+      "remaining_failures": [],
+      "new_failures": []
+    },
+    "nb-conflict": {
+      "outcome": "unchanged",
+      "baseline_status": "pass",
+      "candidate_status": "pass",
+      "resolved_failures": [],
+      "unverified_failures": [],
+      "remaining_failures": [],
+      "new_failures": []
+    }
+  },
+  "environment_changes": [
+    {
+      "case_id": "low-modulus-planning",
+      "field": "gate_scenario",
+      "before": "pspp-general-reference",
+      "after": "low-modulus-beta-preview"
+    },
+    {
+      "case_id": "low-modulus-planning",
+      "field": "gate_profile_version",
+      "before": "general_pspp_v3.0_20261119-composition-reference",
+      "after": "beta_phase_thermodb_v0.2_20261125-f02-reference"
+    }
+  ],
+  "gate_review_note": "Offline fixture: expected gate scenario and matching profile were reviewed.",
+  "version_decision": {
+    "action": "approved",
+    "reason": "Offline positive rehearsal.",
+    "baseline_version": "v11",
+    "candidate_version": "v03-replay-pass",
+    "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-2c9b5b8d3e06\\v03-verification.json",
+    "from_version": "v11",
+    "accepted_version": "v03-replay-pass",
+    "version_state": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155051-54e90f597538\\v03-version-state.json"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "workflow_version": "v11",
+  "target_cases": [
+    "low-modulus-planning"
+  ],
+  "replay": true,
+  "baseline_replay_source": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\fixtures-8496bd96\\baseline",
+  "configuration_source": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\exports\\v11\\workflow_TiForge_候选设计与筛选_20261130211549.jsonl",
+  "configuration_sha256": "1d0fe1ac4092752af684ceaf8c62e00279df55849b68dd6eaef497a2fb639301",
+  "suite_sha256": "e8796840c1028681b7b34adc8dd47a0c4f4037b99b85bd822bd468fba180141e",
+  "evaluator_sha256": {
+    "core/common.py": "b5b52f23632ae47678f16aecfe9bc4411b1d42edc34961410fdf98d096ea11f3",
+    "core/evaluate.py": "23b9ddc5b397e1bf63c43f5a565e736af4735a48dc98736161740169a7c30a96",
+    "core/reference_review.py": "a4b09c9874e52642dfb3f1d87984fbb1e32df39f1e61e6f9e6dec31a36d500d1",
+    "semantic.py": "68df9fc8658c0c1784fa6074aad5b1585f989a5dd920fd21584636a9f151f458",
+    "core/model_agent.py": "3d254ea911771bcad74cebecc7308339557954ac995a07a84d2fc5319f20066a",
+    "engine/v01.py": "58cb38a31630924ba917e630bdc3a8162a88958d917586d8069e811e97b61cbb",
+    "core/regress.py": "396eab0673026bca361b5cb1d6ab5dbc4b7c1dc49a21c566067b9b13357d3566",
+    "engine/v03.py": "6fdfb146745f92c7a2757803d96156b28971ad379f2dbc6c3ff83ac04700f766"
+  },
+  "baseline_report_sha256": "6c5ccc16696c6a519cf2cfe0ae0b9cf1ac4aa56b4815e48db275e8ca592f160a",
+  "deployment_note": null
+}

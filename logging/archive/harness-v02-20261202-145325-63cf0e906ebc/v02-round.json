@@ -1,0 +1,7 @@
+{
+  "workflow_version": "v13",
+  "target_cases": [
+    "general-reference-planning"
+  ],
+  "configuration_source": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v13\\workflow-v13.jsonl"
+}

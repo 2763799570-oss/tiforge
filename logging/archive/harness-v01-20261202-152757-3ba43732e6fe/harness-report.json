@@ -1,0 +1,206 @@
+{
+  "harness_version": "v01",
+  "workflow_version": "v13",
+  "suite_sha256": "a49777a2e806119dbf42205cbf6f3e1ed8684ff5ddf316330a45918a3adeb6ff",
+  "cases": {
+    "general-reference-planning": {
+      "status": "fail",
+      "findings": [
+        {
+          "code": "literature_lookup",
+          "node": "文献知识提取",
+          "detail": {
+            "status": "error",
+            "error_code": "PSPP_RUNTIME_ERROR"
+          },
+          "status": "fail"
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261202-152758-a7abd017e2c3",
+        "runtime_issues": [
+          {
+            "node_name": "文献知识提取",
+            "failure_type": "tool_reported_error",
+            "error_code": "PSPP_RUNTIME_ERROR"
+          }
+        ],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "文献知识提取",
+          "候选材料设计",
+          "选择物理守门场景",
+          "材料成分约束检查v2",
+          "候选方案审查",
+          "实验规划",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 4,
+          "研究需求解析": 33731,
+          "判断": 2,
+          "文献知识提取": 221216,
+          "候选材料设计": 27752,
+          "选择物理守门场景": 54,
+          "材料成分约束检查v2": 23107,
+          "候选方案审查": 64500,
+          "实验规划": 40593,
+          "整理输出结果": 52,
+          "结束": 3
+        },
+        "clarification_needed": false,
+        "literature": {
+          "query": "查询常规工业结构件用钛合金的文献数据",
+          "status": "error",
+          "call_id": "pspp-1adac39125004ce6ba65a13023dcfb7d",
+          "tool_version": "0.1.1",
+          "dataset_version": "general_pspp_v3.0_20261119",
+          "elapsed_ms": 0,
+          "record_ids": []
+        },
+        "compositions": {
+          "C01": "Ti:90,Al:6,V:4",
+          "C02": "Ti:89.5,Al:6,V:3,Fe:1.5"
+        },
+        "gate_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "all_passed": false,
+        "gate_version": "0.4.5",
+        "gate_scenario": "pspp-general-reference",
+        "gate_call_id": "physical-fb2d9f50014d43c9b152add45a93bc2d",
+        "gate_profile_version": "general_pspp_v3.0_20261119-composition-reference",
+        "gate_profile_sha256": "955026f44aa4e5259d35a49f0f59dee6df25781904dcc9d1de891bde85db46e8",
+        "gate_profile_purpose": "research",
+        "archived_gate_outcomes": [
+          [
+            "C01",
+            "gate_pending"
+          ],
+          [
+            "C02",
+            "gate_pending"
+          ]
+        ],
+        "review_status": "needs_human_review",
+        "gate_input_scenario": "pspp-general-reference",
+        "planning_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "physical_checks": [
+          {
+            "candidate_id": "C01",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          }
+        ]
+      }
+    }
+  },
+  "proposals": [
+    {
+      "finding": "literature_lookup",
+      "change": "核对需求解析 → 文献 MCP 的查询和调用策略。",
+      "evidence": [
+        {
+          "case_id": "general-reference-planning",
+          "run_id": "tf-20261202-152758-a7abd017e2c3"
+        }
+      ]
+    }
+  ],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261202-152757-3ba43732e6fe",
+  "case_definitions": {
+    "general-reference-planning": {
+      "case_id": "general-reference-planning",
+      "inputs": {
+        "query": "为常规工业结构件研究设计 2 个钛合金候选，物理守门使用常规场景 pspp-general-reference。只允许 Ti、Al、V、Fe，禁止 Ta 和 Nb。Ti 为基体，成分以 wt.% 表示，各候选的成分总和为 100%。目标是控制原料成本，当前没有价格或性能实测数据，请将相关结论标为待验证。请查询同类工业钛合金的文献数据。守门和审查后逐候选给出验证计划，本轮仅做文献核对和人工复核，CALPHAD 调用预算为 0 次，实物实验留待后续。"
+      },
+      "expected": {
+        "route": "design",
+        "semantic_review": false,
+        "candidate_count": 2,
+        "allowed_elements": [
+          "Ti",
+          "Al",
+          "V",
+          "Fe"
+        ],
+        "planning": {
+          "gate_scenario": "pspp-general-reference",
+          "calphad_calls": 0
+        }
+      }
+    }
+  }
+}

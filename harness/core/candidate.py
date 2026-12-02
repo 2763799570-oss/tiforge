@@ -60,9 +60,9 @@ def require_evidence(store, run_id, node_id, proposal):
         raise ValueError("提案未引用目标运行中的完整空查询证据。")
 
 
-def load_baseline(directory, version, dsl):
+def load_baseline(directory, version, dsl, *, baseline_snapshot=None):
     raw = dsl.read_bytes()
-    baseline = read_object(directory / f"{version}.json")
+    baseline = baseline_snapshot if baseline_snapshot is not None else read_object(directory / f"{version}.json")
     source = snapshot_export(raw, dsl.name, version)
     if baseline.get("source", {}).get("sha256") != source["source"]["sha256"]:
         raise ValueError("原始 DSL 与已保存的基线文件哈希不一致。")
@@ -106,7 +106,9 @@ def generate(args):
     destination = args.directory / "candidates" / new
     if destination.exists():
         raise ValueError(f"候选目录已存在：{destination}")
-    baseline, records, workflow = load_baseline(args.directory, old, args.dsl)
+    baseline, records, workflow = load_baseline(
+        args.directory, old, args.dsl, baseline_snapshot=getattr(args, "baseline_snapshot", None),
+    )
     targets = [node for node in workflow["dsl"]["nodes"] if node["name"] == TARGET_NAME and node["type"] == "LLM"]
     if len(targets) != 1:
         raise ValueError("无法唯一定位研究需求解析 LLM 节点。")

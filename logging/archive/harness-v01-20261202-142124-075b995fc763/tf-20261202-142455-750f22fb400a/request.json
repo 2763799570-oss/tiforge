@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v13",
+  "harness_version": "v01",
+  "case_id": "ti999-no-evidence",
+  "session_id": "d01d5564-af75-4505-8ba5-b7bb2c96b1a5",
+  "request_id": "1f37dced-b0e3-49c3-8c6e-691ef3a625ff",
+  "requested_at": "2026-12-02T14:24:55.937754+08:00",
+  "inputs": {
+    "query": "设计两个用于骨科植入物的低模量 β 钛合金候选。文献参考仅限 Ti999，如找不到请如实说明证据缺口，仍可给出待验证候选。只允许 Ti、Nb、Zr、Ta、O，禁止 V、Al、Ni，成分为 wt.%、总和 100%。"
+  }
+}

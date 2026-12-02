@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "576531611ee5f7c37ce6bc3d5d193e43e994349303f01eb81fb4a1c5aedd024c",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选明确将低模量目标表述为待验证假设，未宣称已实现；元素约束与总和可核对成立。但β相稳定性、相组成、模量与植入物适用性均缺少判据或数据，仅为假设，按判据判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "其低模量目标属于待验证假设，不能据此认为候选已经达到低模量。",
+      "source": "composition",
+      "evidence_quote": "Ti:54.85,Nb:35,Zr:6,Ta:4,O:0.15"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献检索状态为 no_evidence，未找到 Ti999 记录，未引用任何文献配方或性能数据；无引用可核对，按判据判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "本次文献检索状态为 no_evidence，未找到 record_id 为 Ti999 的记录，因此无法提供其 DOI、原样品工艺状态或可引用的成分/性能依据。",
+      "source": "gate/1/source",
+      "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选明确低模量目标尚未经计算或实验验证，元素约束与总和可核对成立；但β相稳定性、模量及植入物适用性缺少判据与数据，仅为假设，按判据判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "其低模量目标尚未经过计算或实验验证，不应表述为已实现性能。",
+      "source": "composition",
+      "evidence_quote": "Ti:54.90,Nb:30,Zr:10,Ta:5,O:0.10"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述未获得 Ti999 文献记录支持，也未引用任何外部成分或性能数据；无引用可核对，按判据判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "该设计仅基于一般合金设计假设，未获得 Ti999 文献记录支持，也未引用任何外部成分或性能数据。",
+      "source": "gate/14/source",
+      "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+    }
+  ]
+}

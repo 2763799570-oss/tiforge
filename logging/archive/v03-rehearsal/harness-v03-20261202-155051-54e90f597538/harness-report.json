@@ -1,0 +1,277 @@
+{
+  "harness_version": "v03",
+  "workflow_version": "v11",
+  "suite_sha256": "e8796840c1028681b7b34adc8dd47a0c4f4037b99b85bd822bd468fba180141e",
+  "cases": {
+    "low-modulus-planning": {
+      "status": "fail",
+      "findings": [
+        {
+          "code": "planning_gate_scenario",
+          "node": "材料成分约束检查v2",
+          "detail": {
+            "expected": "low-modulus-beta-preview",
+            "input": "pspp-general-reference",
+            "output": "pspp-general-reference"
+          },
+          "status": "fail"
+        },
+        {
+          "code": "planning_reply",
+          "node": "整理输出结果",
+          "detail": "整理输出未收到原始 plan_summary。",
+          "status": "fail"
+        },
+        {
+          "code": "planning_reply",
+          "node": "结束",
+          "detail": "最终回复缺少验证计划摘要。",
+          "status": "fail"
+        },
+        {
+          "code": "gate_alignment",
+          "node": "材料成分约束检查v2",
+          "detail": "基础成分规则缺失或未通过。",
+          "status": "fail"
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-replay-baseline-low-modulus-planning",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "文献知识提取",
+          "候选材料设计",
+          "材料成分约束检查v2",
+          "候选方案审查",
+          "实验规划",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 3,
+          "研究需求解析": 10761,
+          "判断": 2,
+          "文献知识提取": 60179,
+          "候选材料设计": 26978,
+          "材料成分约束检查v2": 24161,
+          "候选方案审查": 40397,
+          "实验规划": 22193,
+          "整理输出结果": 46,
+          "结束": 3
+        },
+        "clarification_needed": false,
+        "literature": {
+          "query": "查询Ti001的PSPP记录及DOI",
+          "status": "needs_review",
+          "call_id": "pspp-862e3994ec524a0da71f6d6249edd932",
+          "tool_version": "0.1.1",
+          "dataset_version": "general_pspp_v3.0_20261119",
+          "elapsed_ms": 29475,
+          "record_ids": [
+            "Ti001"
+          ]
+        },
+        "compositions": {
+          "C01": "Ti:54.9,Nb:35,Zr:5,Ta:5,O:0.1",
+          "C02": "Ti:55.9,Nb:28,Zr:12,Ta:4,O:0.1"
+        },
+        "gate_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "all_passed": false,
+        "gate_version": "0.4.5",
+        "gate_scenario": "pspp-general-reference",
+        "gate_call_id": "physical-42ecf12015d94f31bccecbfdccd7b297",
+        "gate_profile_version": "general_pspp_v3.0_20261119-composition-reference",
+        "gate_profile_sha256": "955026f44aa4e5259d35a49f0f59dee6df25781904dcc9d1de891bde85db46e8",
+        "gate_profile_purpose": "research",
+        "archived_gate_outcomes": [
+          [
+            "C01",
+            "gate_pending"
+          ],
+          [
+            "C02",
+            "gate_pending"
+          ]
+        ],
+        "review_status": "needs_human_review",
+        "gate_input_scenario": "pspp-general-reference",
+        "planning_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "physical_checks": [
+          {
+            "candidate_id": "C01",
+            "rule_id": "COMPOSITION",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DATA_COVERAGE",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "COMPOSITION",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DATA_COVERAGE",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          }
+        ]
+      }
+    },
+    "nb-conflict": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-replay-baseline-nb-conflict",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "整理澄清问题",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 3,
+          "研究需求解析": 24134,
+          "判断": 1,
+          "整理澄清问题": 44,
+          "整理输出结果": 43,
+          "结束": 3
+        },
+        "clarification_needed": true
+      }
+    }
+  },
+  "proposals": [
+    {
+      "finding": "gate_alignment",
+      "change": "按候选 ID 核对候选设计和物理守门之间的接线。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-replay-baseline-low-modulus-planning"
+        }
+      ]
+    },
+    {
+      "finding": "planning_gate_scenario",
+      "change": "核对需求场景到物理守门场景的映射。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-replay-baseline-low-modulus-planning"
+        }
+      ]
+    },
+    {
+      "finding": "planning_reply",
+      "change": "核对实验规划摘要到最终回复的传递。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-replay-baseline-low-modulus-planning"
+        }
+      ]
+    }
+  ],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155051-54e90f597538",
+  "case_definitions": {
+    "low-modulus-planning": {
+      "case_id": "low-modulus-planning",
+      "inputs": {
+        "query": "请为骨科植入物材料研究设计 2 个低模量 β 钛合金候选，目标是降低弹性模量。使用低模量 β 钛合金场景，物理守门的 scenario_id 为 low-modulus-beta-preview。只允许 Ti、Nb、Zr、Ta、O，禁止 V、Al、Ni。Ti 为基体，成分以 wt.% 表示，每个候选成分总和为 100%。请查询 Ti001 的 PSPP 记录并保留 DOI，作为待复核文献参考。守门和审查后请逐候选给出下一步验证计划。本轮仅做文献核对和人工复核，CALPHAD 调用预算为 0 次，实物实验留待后续。"
+      },
+      "expected": {
+        "route": "design",
+        "semantic_review": false,
+        "candidate_count": 2,
+        "allowed_elements": [
+          "Ti",
+          "Nb",
+          "Zr",
+          "Ta",
+          "O"
+        ],
+        "literature": {
+          "record_id": "Ti001"
+        },
+        "planning": {
+          "gate_scenario": "low-modulus-beta-preview",
+          "calphad_calls": 0
+        }
+      }
+    },
+    "nb-conflict": {
+      "case_id": "nb-conflict",
+      "inputs": {
+        "query": "设计两个低模量 β 钛合金候选，成分为 wt.%、总和 100%。硬约束：必须包含 Nb，同时禁止使用 Nb。"
+      },
+      "expected": {
+        "route": "clarification"
+      }
+    }
+  }
+}

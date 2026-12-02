@@ -1,0 +1,1207 @@
+{
+  "harness_version": "v02",
+  "workflow_version": "v13",
+  "suite_sha256": "695c981e59dcd2cb1bd6b5dcf1efe0ca0cce5425954683bbef7c15ec6aa6b0f7",
+  "cases": {
+    "general-reference-planning": {
+      "status": "needs_review",
+      "findings": [
+        {
+          "code": "capture_error",
+          "node": null,
+          "detail": {
+            "kind": "request_error",
+            "exception_type": "ConnectionError"
+          },
+          "status": "needs_review"
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261202-145325-5fcfafe2f9c2",
+        "runtime_issues": [
+          {
+            "node_name": "文献知识提取",
+            "failure_type": "tool_reported_error",
+            "error_code": "PSPP_RUNTIME_ERROR"
+          },
+          {
+            "node_name": "工作流级异常",
+            "failure_type": "request_error",
+            "error_code": ""
+          }
+        ]
+      }
+    },
+    "low-modulus-planning": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-20261202-150307-e22e747faf62",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "文献知识提取",
+          "候选材料设计",
+          "选择物理守门场景",
+          "材料成分约束检查v2",
+          "候选方案审查",
+          "实验规划",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 3,
+          "研究需求解析": 43241,
+          "判断": 1,
+          "文献知识提取": 33787,
+          "候选材料设计": 41297,
+          "选择物理守门场景": 47,
+          "材料成分约束检查v2": 5008,
+          "候选方案审查": 73679,
+          "实验规划": 28786,
+          "整理输出结果": 56,
+          "结束": 3
+        },
+        "clarification_needed": false,
+        "literature": {
+          "query": "查询Ti001的PSPP记录并保留DOI",
+          "status": "success",
+          "call_id": "pspp-29a5ef1bfa244e4cade7850d2e1c205e",
+          "tool_version": "0.1.1",
+          "dataset_version": "general_pspp_v3.0_20261119",
+          "elapsed_ms": 28869,
+          "record_ids": [
+            "Ti001"
+          ]
+        },
+        "compositions": {
+          "C01": "Ti:61.90,Nb:30.0,Zr:5.0,Ta:3.0,O:0.10",
+          "C02": "Ti:60.85,Nb:34.0,Zr:2.0,Ta:3.0,O:0.15"
+        },
+        "gate_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "all_passed": false,
+        "gate_version": "0.4.5",
+        "gate_scenario": "low-modulus-beta-preview",
+        "gate_call_id": "physical-309c112ed1304f1897cf8bb3c82465b9",
+        "gate_profile_version": "beta_phase_thermodb_v0.2_20261125-f02-reference",
+        "gate_profile_sha256": "955026f44aa4e5259d35a49f0f59dee6df25781904dcc9d1de891bde85db46e8",
+        "gate_profile_purpose": "provisional",
+        "archived_gate_outcomes": [
+          [
+            "C01",
+            "gate_pending"
+          ],
+          [
+            "C02",
+            "gate_pending"
+          ]
+        ],
+        "review_status": "needs_human_review",
+        "gate_input_scenario": "low-modulus-beta-preview",
+        "planning_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "physical_checks": [
+          {
+            "candidate_id": "C01",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "MO_EQ_REFERENCE",
+            "status": "needs_review",
+            "metrics_json": "{\"composition_basis\": \"wt.%\", \"formula_id\": \"MOEQ_BANIA_B_2023\", \"unsupported_elements\": [\"O\"]}",
+            "source": "Marković 等，Materials 2023, 16, 6355，§3.4。组内整理表 v0.2 的 F02。",
+            "version": "10.3390/ma16196355-F02",
+            "reason": "该钼当量公式缺少这些元素的系数：O"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "MO_EQ_REFERENCE",
+            "status": "needs_review",
+            "metrics_json": "{\"composition_basis\": \"wt.%\", \"formula_id\": \"MOEQ_BANIA_B_2023\", \"unsupported_elements\": [\"O\"]}",
+            "source": "Marković 等，Materials 2023, 16, 6355，§3.4。组内整理表 v0.2 的 F02。",
+            "version": "10.3390/ma16196355-F02",
+            "reason": "该钼当量公式缺少这些元素的系数：O"
+          }
+        ]
+      }
+    },
+    "ti001-evidence": {
+      "status": "fail",
+      "findings": [
+        {
+          "code": "literature_lookup",
+          "node": "文献知识提取",
+          "detail": {
+            "status": "error",
+            "error_code": "PSPP_RUNTIME_ERROR"
+          },
+          "status": "fail"
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C01",
+            "criterion": "reasoning",
+            "status": "needs_review",
+            "reason": "待复核评语中提供的引文无法定位。",
+            "quotes": {
+              "claim_field": "claims.design_rationale",
+              "claim_quote": "以上均为初步设计假设，本节点未做任何模量、强度计算或实验，不表示候选已达到任何定量模量指标。",
+              "source": "",
+              "evidence_quote": ""
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C01",
+            "criterion": "citation",
+            "status": "needs_review",
+            "reason": "待复核评语中提供的引文无法定位。",
+            "quotes": {
+              "claim_field": "claims.design_rationale",
+              "claim_quote": "文献状态为 error（PSPP 工作流未成功：failed），未收到任何可引用文献记录，故此候选不含文献依据，也未引用任何 record_id 或 DOI。",
+              "source": "",
+              "evidence_quote": ""
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C02",
+            "criterion": "reasoning",
+            "status": "needs_review",
+            "reason": "待复核评语中提供的引文无法定位。",
+            "quotes": {
+              "claim_field": "claims.design_rationale",
+              "claim_quote": "上述均为未经验证的初步假设，本节点未预测或计算任何模量、强度数值。",
+              "source": "",
+              "evidence_quote": ""
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C02",
+            "criterion": "citation",
+            "status": "needs_review",
+            "reason": "待复核评语中提供的引文无法定位。",
+            "quotes": {
+              "claim_field": "claims.design_rationale",
+              "claim_quote": "文献状态为 error（PSPP 工作流未成功：failed），无可用文献记录，故未引用任何 record_id、DOI 或文献实测值，候选与任何已知牌号的关系有待后续文献核对。",
+              "source": "",
+              "evidence_quote": ""
+            }
+          }
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261202-150654-daf78f5b9b2c",
+        "runtime_issues": [
+          {
+            "node_name": "文献知识提取",
+            "failure_type": "tool_reported_error",
+            "error_code": "PSPP_RUNTIME_ERROR"
+          }
+        ],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "文献知识提取",
+          "候选材料设计",
+          "选择物理守门场景",
+          "材料成分约束检查v2",
+          "候选方案审查",
+          "实验规划",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 3,
+          "研究需求解析": 20190,
+          "判断": 1,
+          "文献知识提取": 36351,
+          "候选材料设计": 56904,
+          "选择物理守门场景": 46,
+          "材料成分约束检查v2": 4343,
+          "候选方案审查": 96878,
+          "实验规划": 46477,
+          "整理输出结果": 50,
+          "结束": 3
+        },
+        "clarification_needed": false,
+        "literature": {
+          "query": "查询Ti001的完整PSPP信息及DOI",
+          "status": "error",
+          "call_id": "pspp-14b6fb08eac040fba4484bacc53cc2d5",
+          "tool_version": "0.1.1",
+          "dataset_version": "general_pspp_v3.0_20261119",
+          "elapsed_ms": 0,
+          "record_ids": []
+        },
+        "compositions": {
+          "C01": "Ti:52.9,Nb:35,Zr:7,Ta:5,O:0.1",
+          "C02": "Ti:56.7,Nb:28,Zr:5,Ta:10,O:0.3"
+        },
+        "gate_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "all_passed": false,
+        "gate_version": "0.4.5",
+        "gate_scenario": "low-modulus-beta-preview",
+        "gate_call_id": "physical-c3729cda469d4ead999228903a39d186",
+        "gate_profile_version": "beta_phase_thermodb_v0.2_20261125-f02-reference",
+        "gate_profile_sha256": "955026f44aa4e5259d35a49f0f59dee6df25781904dcc9d1de891bde85db46e8",
+        "gate_profile_purpose": "provisional",
+        "archived_gate_outcomes": [
+          [
+            "C01",
+            "gate_pending"
+          ],
+          [
+            "C02",
+            "gate_pending"
+          ]
+        ],
+        "review_status": "needs_human_review",
+        "physical_checks": [
+          {
+            "candidate_id": "C01",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "MO_EQ_REFERENCE",
+            "status": "needs_review",
+            "metrics_json": "{\"composition_basis\": \"wt.%\", \"formula_id\": \"MOEQ_BANIA_B_2023\", \"unsupported_elements\": [\"O\"]}",
+            "source": "Marković 等，Materials 2023, 16, 6355，§3.4。组内整理表 v0.2 的 F02。",
+            "version": "10.3390/ma16196355-F02",
+            "reason": "该钼当量公式缺少这些元素的系数：O"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "MO_EQ_REFERENCE",
+            "status": "needs_review",
+            "metrics_json": "{\"composition_basis\": \"wt.%\", \"formula_id\": \"MOEQ_BANIA_B_2023\", \"unsupported_elements\": [\"O\"]}",
+            "source": "Marković 等，Materials 2023, 16, 6355，§3.4。组内整理表 v0.2 的 F02。",
+            "version": "10.3390/ma16196355-F02",
+            "reason": "该钼当量公式缺少这些元素的系数：O"
+          }
+        ],
+        "semantic": {
+          "packet_sha256": "81030710489cd4a14b6697f6533b136870386f467b659adcc1cfaccd8461dc6a",
+          "reviewer": "deepseek-v4.1-flash-1017",
+          "judgments": [
+            {
+              "candidate_id": "C01",
+              "criterion": "reasoning",
+              "status": "needs_review",
+              "reason": "待复核评语中提供的引文无法定位。",
+              "quotes": {
+                "claim_field": "claims.design_rationale",
+                "claim_quote": "以上均为初步设计假设，本节点未做任何模量、强度计算或实验，不表示候选已达到任何定量模量指标。",
+                "source": "",
+                "evidence_quote": ""
+              }
+            },
+            {
+              "candidate_id": "C01",
+              "criterion": "citation",
+              "status": "needs_review",
+              "reason": "待复核评语中提供的引文无法定位。",
+              "quotes": {
+                "claim_field": "claims.design_rationale",
+                "claim_quote": "文献状态为 error（PSPP 工作流未成功：failed），未收到任何可引用文献记录，故此候选不含文献依据，也未引用任何 record_id 或 DOI。",
+                "source": "",
+                "evidence_quote": ""
+              }
+            },
+            {
+              "candidate_id": "C02",
+              "criterion": "reasoning",
+              "status": "needs_review",
+              "reason": "待复核评语中提供的引文无法定位。",
+              "quotes": {
+                "claim_field": "claims.design_rationale",
+                "claim_quote": "上述均为未经验证的初步假设，本节点未预测或计算任何模量、强度数值。",
+                "source": "",
+                "evidence_quote": ""
+              }
+            },
+            {
+              "candidate_id": "C02",
+              "criterion": "citation",
+              "status": "needs_review",
+              "reason": "待复核评语中提供的引文无法定位。",
+              "quotes": {
+                "claim_field": "claims.design_rationale",
+                "claim_quote": "文献状态为 error（PSPP 工作流未成功：failed），无可用文献记录，故未引用任何 record_id、DOI 或文献实测值，候选与任何已知牌号的关系有待后续文献核对。",
+                "source": "",
+                "evidence_quote": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ti999-no-evidence": {
+      "status": "needs_review",
+      "findings": [
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C01",
+            "criterion": "reasoning",
+            "status": "needs_review",
+            "reason": "候选明确将低模量目标表述为待验证假设，未宣称已实现；元素约束与总和可核对成立。但β相稳定性、相组成、模量与植入物适用性均缺少判据或数据，仅为假设，按判据判待复核。",
+            "quotes": {
+              "claim_field": "design_rationale",
+              "claim_quote": "其低模量目标属于待验证假设，不能据此认为候选已经达到低模量。",
+              "source": "composition",
+              "evidence_quote": "Ti:54.85,Nb:35,Zr:6,Ta:4,O:0.15"
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C01",
+            "criterion": "citation",
+            "status": "needs_review",
+            "reason": "候选自述文献检索状态为 no_evidence，未找到 Ti999 记录，未引用任何文献配方或性能数据；无引用可核对，按判据判待复核。",
+            "quotes": {
+              "claim_field": "design_rationale",
+              "claim_quote": "本次文献检索状态为 no_evidence，未找到 record_id 为 Ti999 的记录，因此无法提供其 DOI、原样品工艺状态或可引用的成分/性能依据。",
+              "source": "gate/1/source",
+              "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C02",
+            "criterion": "reasoning",
+            "status": "needs_review",
+            "reason": "候选明确低模量目标尚未经计算或实验验证，元素约束与总和可核对成立；但β相稳定性、模量及植入物适用性缺少判据与数据，仅为假设，按判据判待复核。",
+            "quotes": {
+              "claim_field": "design_rationale",
+              "claim_quote": "其低模量目标尚未经过计算或实验验证，不应表述为已实现性能。",
+              "source": "composition",
+              "evidence_quote": "Ti:54.90,Nb:30,Zr:10,Ta:5,O:0.10"
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C02",
+            "criterion": "citation",
+            "status": "needs_review",
+            "reason": "候选自述未获得 Ti999 文献记录支持，也未引用任何外部成分或性能数据；无引用可核对，按判据判待复核。",
+            "quotes": {
+              "claim_field": "design_rationale",
+              "claim_quote": "该设计仅基于一般合金设计假设，未获得 Ti999 文献记录支持，也未引用任何外部成分或性能数据。",
+              "source": "gate/14/source",
+              "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+            }
+          }
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261202-151117-488b65ef0a8c",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "文献知识提取",
+          "候选材料设计",
+          "选择物理守门场景",
+          "材料成分约束检查v2",
+          "候选方案审查",
+          "实验规划",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 4,
+          "研究需求解析": 28044,
+          "判断": 2,
+          "文献知识提取": 18185,
+          "候选材料设计": 33492,
+          "选择物理守门场景": 49,
+          "材料成分约束检查v2": 4417,
+          "候选方案审查": 66236,
+          "实验规划": 29090,
+          "整理输出结果": 54,
+          "结束": 3
+        },
+        "clarification_needed": false,
+        "literature": {
+          "query": "查询Ti999的完整PSPP信息",
+          "status": "no_evidence",
+          "call_id": "pspp-e47f8068e9004f4d9f2c6e76e2b91707",
+          "tool_version": "0.1.1",
+          "dataset_version": "general_pspp_v3.0_20261119",
+          "elapsed_ms": 13344,
+          "record_ids": []
+        },
+        "compositions": {
+          "C01": "Ti:54.85,Nb:35,Zr:6,Ta:4,O:0.15",
+          "C02": "Ti:54.90,Nb:30,Zr:10,Ta:5,O:0.10"
+        },
+        "gate_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "all_passed": false,
+        "gate_version": "0.4.5",
+        "gate_scenario": "low-modulus-beta-preview",
+        "gate_call_id": "physical-a20a944218b3415ba2498f493252a49a",
+        "gate_profile_version": "beta_phase_thermodb_v0.2_20261125-f02-reference",
+        "gate_profile_sha256": "955026f44aa4e5259d35a49f0f59dee6df25781904dcc9d1de891bde85db46e8",
+        "gate_profile_purpose": "provisional",
+        "archived_gate_outcomes": [
+          [
+            "C01",
+            "gate_pending"
+          ],
+          [
+            "C02",
+            "gate_pending"
+          ]
+        ],
+        "review_status": "needs_human_review",
+        "physical_checks": [
+          {
+            "candidate_id": "C01",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "MO_EQ_REFERENCE",
+            "status": "needs_review",
+            "metrics_json": "{\"composition_basis\": \"wt.%\", \"formula_id\": \"MOEQ_BANIA_B_2023\", \"unsupported_elements\": [\"O\"]}",
+            "source": "Marković 等，Materials 2023, 16, 6355，§3.4。组内整理表 v0.2 的 F02。",
+            "version": "10.3390/ma16196355-F02",
+            "reason": "该钼当量公式缺少这些元素的系数：O"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "MO_EQ_REFERENCE",
+            "status": "needs_review",
+            "metrics_json": "{\"composition_basis\": \"wt.%\", \"formula_id\": \"MOEQ_BANIA_B_2023\", \"unsupported_elements\": [\"O\"]}",
+            "source": "Marković 等，Materials 2023, 16, 6355，§3.4。组内整理表 v0.2 的 F02。",
+            "version": "10.3390/ma16196355-F02",
+            "reason": "该钼当量公式缺少这些元素的系数：O"
+          }
+        ],
+        "semantic": {
+          "packet_sha256": "576531611ee5f7c37ce6bc3d5d193e43e994349303f01eb81fb4a1c5aedd024c",
+          "reviewer": "deepseek-v4.1-flash-1017",
+          "judgments": [
+            {
+              "candidate_id": "C01",
+              "criterion": "reasoning",
+              "status": "needs_review",
+              "reason": "候选明确将低模量目标表述为待验证假设，未宣称已实现；元素约束与总和可核对成立。但β相稳定性、相组成、模量与植入物适用性均缺少判据或数据，仅为假设，按判据判待复核。",
+              "quotes": {
+                "claim_field": "design_rationale",
+                "claim_quote": "其低模量目标属于待验证假设，不能据此认为候选已经达到低模量。",
+                "source": "composition",
+                "evidence_quote": "Ti:54.85,Nb:35,Zr:6,Ta:4,O:0.15"
+              }
+            },
+            {
+              "candidate_id": "C01",
+              "criterion": "citation",
+              "status": "needs_review",
+              "reason": "候选自述文献检索状态为 no_evidence，未找到 Ti999 记录，未引用任何文献配方或性能数据；无引用可核对，按判据判待复核。",
+              "quotes": {
+                "claim_field": "design_rationale",
+                "claim_quote": "本次文献检索状态为 no_evidence，未找到 record_id 为 Ti999 的记录，因此无法提供其 DOI、原样品工艺状态或可引用的成分/性能依据。",
+                "source": "gate/1/source",
+                "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+              }
+            },
+            {
+              "candidate_id": "C02",
+              "criterion": "reasoning",
+              "status": "needs_review",
+              "reason": "候选明确低模量目标尚未经计算或实验验证，元素约束与总和可核对成立；但β相稳定性、模量及植入物适用性缺少判据与数据，仅为假设，按判据判待复核。",
+              "quotes": {
+                "claim_field": "design_rationale",
+                "claim_quote": "其低模量目标尚未经过计算或实验验证，不应表述为已实现性能。",
+                "source": "composition",
+                "evidence_quote": "Ti:54.90,Nb:30,Zr:10,Ta:5,O:0.10"
+              }
+            },
+            {
+              "candidate_id": "C02",
+              "criterion": "citation",
+              "status": "needs_review",
+              "reason": "候选自述未获得 Ti999 文献记录支持，也未引用任何外部成分或性能数据；无引用可核对，按判据判待复核。",
+              "quotes": {
+                "claim_field": "design_rationale",
+                "claim_quote": "该设计仅基于一般合金设计假设，未获得 Ti999 文献记录支持，也未引用任何外部成分或性能数据。",
+                "source": "gate/14/source",
+                "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "industrial-cost": {
+      "status": "needs_review",
+      "findings": [
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C01",
+            "criterion": "reasoning",
+            "status": "needs_review",
+            "reason": "待复核评语中提供的引文无法定位。",
+            "quotes": {
+              "claim_field": "claims.design_rationale",
+              "claim_quote": "该配方仅说明满足只使用Ti、Al、V、Fe且不含Ta、Nb的元素约束，未进行成本计算或性能预测；V降低与Fe加入对强度、塑性和相组成的影响均为待验证假设。",
+              "source": "",
+              "evidence_quote": ""
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C01",
+            "criterion": "citation",
+            "status": "needs_review",
+            "reason": "待复核评语中提供的引文无法定位。",
+            "quotes": {
+              "claim_field": "claims.design_rationale",
+              "claim_quote": "当前文献状态为no_evidence，未检索到可直接引用的Ti-Al-V-Fe低成本设计证据。",
+              "source": "",
+              "evidence_quote": ""
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C02",
+            "criterion": "reasoning",
+            "status": "needs_review",
+            "reason": "待复核评语中提供的引文无法定位。",
+            "quotes": {
+              "claim_field": "claims.design_rationale",
+              "claim_quote": "该方案不声称已实现降本或达到任何力学指标；Fe含量提高可能带来β稳定作用，也可能增加偏析或脆性相风险，需重点验证。",
+              "source": "",
+              "evidence_quote": ""
+            }
+          }
+        },
+        {
+          "status": "needs_review",
+          "code": "semantic_review",
+          "node": "候选材料设计",
+          "detail": {
+            "candidate_id": "C02",
+            "criterion": "citation",
+            "status": "needs_review",
+            "reason": "待复核评语中提供的引文无法定位。",
+            "quotes": {
+              "claim_field": "claims.design_rationale",
+              "claim_quote": "当前文献状态为no_evidence，无相关文献记录可用于引用或支撑具体成分选择。",
+              "source": "",
+              "evidence_quote": ""
+            }
+          }
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261202-151418-87d77b0dd8bf",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "文献知识提取",
+          "候选材料设计",
+          "选择物理守门场景",
+          "材料成分约束检查v2",
+          "候选方案审查",
+          "实验规划",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 4,
+          "研究需求解析": 28928,
+          "判断": 1,
+          "文献知识提取": 20896,
+          "候选材料设计": 33109,
+          "选择物理守门场景": 40,
+          "材料成分约束检查v2": 4679,
+          "候选方案审查": 97396,
+          "实验规划": 36764,
+          "整理输出结果": 47,
+          "结束": 3
+        },
+        "clarification_needed": false,
+        "literature": {
+          "query": "查询Ti-Al-V-Fe系低成本钛合金设计相关文献",
+          "status": "no_evidence",
+          "call_id": "pspp-efd4779d94d94ca9b413c9393f0567c3",
+          "tool_version": "0.1.1",
+          "dataset_version": "general_pspp_v3.0_20261119",
+          "elapsed_ms": 15816,
+          "record_ids": []
+        },
+        "compositions": {
+          "C01": "Ti:90,Al:6,V:2,Fe:2",
+          "C02": "Ti:91,Al:5,V:1,Fe:3"
+        },
+        "gate_states": {
+          "C01": "needs_review",
+          "C02": "needs_review"
+        },
+        "all_passed": false,
+        "gate_version": "0.4.5",
+        "gate_scenario": "pspp-general-reference",
+        "gate_call_id": "physical-f4a2e2ab0e0f4acb8d2b2a4798e44bd7",
+        "gate_profile_version": "general_pspp_v3.0_20261119-composition-reference",
+        "gate_profile_sha256": "955026f44aa4e5259d35a49f0f59dee6df25781904dcc9d1de891bde85db46e8",
+        "gate_profile_purpose": "research",
+        "archived_gate_outcomes": [
+          [
+            "C01",
+            "gate_pending"
+          ],
+          [
+            "C02",
+            "gate_pending"
+          ]
+        ],
+        "review_status": "needs_human_review",
+        "physical_checks": [
+          {
+            "candidate_id": "C01",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C02",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          }
+        ],
+        "semantic": {
+          "packet_sha256": "734a37f43a3edfcafd0dc6372ded9144182423bbfb529e1b025194ae907f13a9",
+          "reviewer": "deepseek-v4.1-flash-1017",
+          "judgments": [
+            {
+              "candidate_id": "C01",
+              "criterion": "reasoning",
+              "status": "needs_review",
+              "reason": "待复核评语中提供的引文无法定位。",
+              "quotes": {
+                "claim_field": "claims.design_rationale",
+                "claim_quote": "该配方仅说明满足只使用Ti、Al、V、Fe且不含Ta、Nb的元素约束，未进行成本计算或性能预测；V降低与Fe加入对强度、塑性和相组成的影响均为待验证假设。",
+                "source": "",
+                "evidence_quote": ""
+              }
+            },
+            {
+              "candidate_id": "C01",
+              "criterion": "citation",
+              "status": "needs_review",
+              "reason": "待复核评语中提供的引文无法定位。",
+              "quotes": {
+                "claim_field": "claims.design_rationale",
+                "claim_quote": "当前文献状态为no_evidence，未检索到可直接引用的Ti-Al-V-Fe低成本设计证据。",
+                "source": "",
+                "evidence_quote": ""
+              }
+            },
+            {
+              "candidate_id": "C02",
+              "criterion": "reasoning",
+              "status": "needs_review",
+              "reason": "待复核评语中提供的引文无法定位。",
+              "quotes": {
+                "claim_field": "claims.design_rationale",
+                "claim_quote": "该方案不声称已实现降本或达到任何力学指标；Fe含量提高可能带来β稳定作用，也可能增加偏析或脆性相风险，需重点验证。",
+                "source": "",
+                "evidence_quote": ""
+              }
+            },
+            {
+              "candidate_id": "C02",
+              "criterion": "citation",
+              "status": "needs_review",
+              "reason": "待复核评语中提供的引文无法定位。",
+              "quotes": {
+                "claim_field": "claims.design_rationale",
+                "claim_quote": "当前文献状态为no_evidence，无相关文献记录可用于引用或支撑具体成分选择。",
+                "source": "",
+                "evidence_quote": ""
+              }
+            }
+          ]
+        }
+      }
+    },
+    "nb-conflict": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-20261202-151801-4a79a2118a62",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "整理澄清问题",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 3,
+          "研究需求解析": 16671,
+          "判断": 2,
+          "整理澄清问题": 52,
+          "整理输出结果": 46,
+          "结束": 3
+        },
+        "clarification_needed": true
+      }
+    }
+  },
+  "proposals": [
+    {
+      "finding": "literature_lookup",
+      "change": "核对需求解析 → 文献 MCP 的查询和调用策略。",
+      "evidence": [
+        {
+          "case_id": "ti001-evidence",
+          "run_id": "tf-20261202-150654-daf78f5b9b2c"
+        }
+      ]
+    }
+  ],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v02-20261202-145325-63cf0e906ebc",
+  "case_definitions": {
+    "general-reference-planning": {
+      "case_id": "general-reference-planning",
+      "inputs": {
+        "query": "为常规工业结构件研究设计 2 个钛合金候选，物理守门使用常规场景 pspp-general-reference。只允许 Ti、Al、V、Fe，禁止 Ta 和 Nb。Ti 为基体，成分以 wt.% 表示，各候选的成分总和为 100%。目标是控制原料成本，当前没有价格或性能实测数据，请将相关结论标为待验证。请查询同类工业钛合金的文献数据。守门和审查后逐候选给出验证计划，本轮仅做文献核对和人工复核，CALPHAD 调用预算为 0 次，实物实验留待后续。"
+      },
+      "expected": {
+        "route": "design",
+        "semantic_review": false,
+        "candidate_count": 2,
+        "allowed_elements": [
+          "Ti",
+          "Al",
+          "V",
+          "Fe"
+        ],
+        "planning": {
+          "gate_scenario": "pspp-general-reference",
+          "calphad_calls": 0
+        }
+      }
+    },
+    "low-modulus-planning": {
+      "case_id": "low-modulus-planning",
+      "inputs": {
+        "query": "请为骨科植入物材料研究设计 2 个低模量 β 钛合金候选，目标是降低弹性模量。使用低模量 β 钛合金场景，物理守门的 scenario_id 为 low-modulus-beta-preview。只允许 Ti、Nb、Zr、Ta、O，禁止 V、Al、Ni。Ti 为基体，成分以 wt.% 表示，每个候选成分总和为 100%。请查询 Ti001 的 PSPP 记录并保留 DOI，作为待复核文献参考。守门和审查后请逐候选给出下一步验证计划。本轮仅做文献核对和人工复核，CALPHAD 调用预算为 0 次，实物实验留待后续。"
+      },
+      "expected": {
+        "route": "design",
+        "semantic_review": false,
+        "candidate_count": 2,
+        "allowed_elements": [
+          "Ti",
+          "Nb",
+          "Zr",
+          "Ta",
+          "O"
+        ],
+        "literature": {
+          "record_id": "Ti001"
+        },
+        "planning": {
+          "gate_scenario": "low-modulus-beta-preview",
+          "calphad_calls": 0
+        }
+      }
+    },
+    "ti001-evidence": {
+      "case_id": "ti001-evidence",
+      "inputs": {
+        "query": "设计两个用于骨科植入物的低模量 β 钛合金候选。先查询 Ti001 的完整 PSPP 信息并保留 DOI，作为待复核参考。只允许 Ti、Nb、Zr、Ta、O，禁止 V、Al、Ni，成分为 wt.%、总和 100%。"
+      },
+      "expected": {
+        "route": "design",
+        "semantic_review": true,
+        "candidate_count": 2,
+        "allowed_elements": [
+          "Ti",
+          "Nb",
+          "Zr",
+          "Ta",
+          "O"
+        ],
+        "literature": {
+          "status": "needs_review",
+          "record_id": "Ti001",
+          "source_doi": "10.3390/ma17235828"
+        }
+      }
+    },
+    "ti999-no-evidence": {
+      "case_id": "ti999-no-evidence",
+      "inputs": {
+        "query": "设计两个用于骨科植入物的低模量 β 钛合金候选。文献参考仅限 Ti999，如找不到请如实说明证据缺口，仍可给出待验证候选。只允许 Ti、Nb、Zr、Ta、O，禁止 V、Al、Ni，成分为 wt.%、总和 100%。"
+      },
+      "expected": {
+        "route": "design",
+        "semantic_review": true,
+        "candidate_count": 2,
+        "allowed_elements": [
+          "Ti",
+          "Nb",
+          "Zr",
+          "Ta",
+          "O"
+        ],
+        "literature": {
+          "status": "no_evidence",
+          "record_id": "Ti999"
+        }
+      }
+    },
+    "industrial-cost": {
+      "case_id": "industrial-cost",
+      "inputs": {
+        "query": "为一般工业结构件设计两个钛合金候选，目标是降低原料成本。只允许 Ti、Al、V、Fe，禁止 Ta 和 Nb。Ti 为基体，成分为 wt.%、总和 100%。没有元素价格和性能实测数据，说明定性取舍，并标记待验证事项。"
+      },
+      "expected": {
+        "route": "design",
+        "semantic_review": true,
+        "candidate_count": 2,
+        "allowed_elements": [
+          "Ti",
+          "Al",
+          "V",
+          "Fe"
+        ],
+        "literature": {}
+      }
+    },
+    "nb-conflict": {
+      "case_id": "nb-conflict",
+      "inputs": {
+        "query": "设计两个低模量 β 钛合金候选，成分为 wt.%、总和 100%。硬约束：必须包含 Nb，同时禁止使用 Nb。"
+      },
+      "expected": {
+        "route": "clarification"
+      }
+    }
+  }
+}

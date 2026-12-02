@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v13",
+  "harness_version": "v01",
+  "case_id": "general-reference-planning",
+  "session_id": "32a52e6d-8aac-46d6-a8eb-339d57312939",
+  "request_id": "9629ae27-66b3-4afc-8c07-689731e091dc",
+  "requested_at": "2026-12-02T14:05:51.903417+08:00",
+  "inputs": {
+    "query": "为常规工业结构件研究设计 2 个钛合金候选，物理守门使用常规场景 pspp-general-reference。只允许 Ti、Al、V、Fe，禁止 Ta 和 Nb。Ti 为基体，成分以 wt.% 表示，各候选的成分总和为 100%。目标是控制原料成本，当前没有价格或性能实测数据，请将相关结论标为待验证。请查询同类工业钛合金的文献数据。守门和审查后逐候选给出验证计划，本轮仅做文献核对和人工复核，CALPHAD 调用预算为 0 次，实物实验留待后续。"
+  }
+}

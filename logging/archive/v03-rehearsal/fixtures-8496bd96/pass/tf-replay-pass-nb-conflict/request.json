@@ -1,0 +1,15 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v03-replay-pass",
+  "harness_version": "v01",
+  "case_id": "nb-conflict",
+  "session_id": "c868718d-0774-4872-946f-8af71ed3ce46",
+  "request_id": "0940a4b8-6e0c-4f69-b57e-1bd36ddb7758",
+  "requested_at": "2026-12-02T14:30:06.165549+08:00",
+  "inputs": {
+    "query": "设计两个低模量 β 钛合金候选，成分为 wt.%、总和 100%。硬约束：必须包含 Nb，同时禁止使用 Nb。"
+  },
+  "run_id": "tf-replay-pass-nb-conflict"
+}

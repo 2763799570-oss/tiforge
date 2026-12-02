@@ -2,44 +2,103 @@
 
 Harness 读取 [logging 归档](../logging/README.md)，检查内环工作流的执行结果，比较版本，并根据归档证据提出改动。设计用例也可以启用独立模型评价，逐个检查候选的设计理由和文献引用。
 
-## 外环两步运行
+## Harness v03 三步外环
 
-在 TiForge 仓库根目录依次执行。两条命令会自动选择输出目录。
+从仓库根目录运行。先在智果确认本地 Runtime 端点指向基线部署。第二步生成 DSL 后，由团队导入候选并切换 Runtime 端点。
 
 ```powershell
-python -m harness v01 --cases harness/cases/planning.jsonl --run-all
-python -m harness outer-propose
+python -m harness v03 run --workflow-version v13 --run-case low-modulus-planning --deployment-note '已核对智果 v13 部署及 Runtime 地址'
+python -m harness v03 propose --candidate-version v14
+python -m harness v03 verify --deployment-note '已核对智果 v14 部署及 Runtime 地址'
 ```
 
-### 第一步：运行用例并归档问题
+`run` 采集目标和固定套件基线，并冻结判据、评分代码和基线配置。`propose` 只使用目标用例的证据。`verify` 先复跑目标。通过后才补跑其余固定用例，并从本地候选 DSL 生成差异。同一套用例、评分代码、模型配置、守门规则和文献数据版本是批准依据。智果 Runtime 日志未提供可靠的部署版本 ID，线上步骤用人工核对记录配合运行证据确认。
 
-- 输入：`harness/cases/planning.jsonl` 提供用例输入和评测判据。Runtime 调用使用 `logging/config/runtime.local.json` 或 `AGENTARTS_API_URL`、`AGENTARTS_API_KEY`，版本标签默认取 `config.json` 中的 `workflow_version`。只测低模量用例时，将 `--run-all` 换成 `--run-case low-modulus-planning`。
-- 输出：在 `logging/archive/<批次>/` 保存 `harness-report.json` 和各用例的 `tf-*/` 日志。终端的 `archive_directory` 显示批次位置。报告保存实际使用的用例判据、评测结论和 `findings`。用例结果为 `fail` 时，可以继续第二步。
+- `ready_for_promotion` 表示已完成验收。明确同意采用时，用同一个 `verify` 命令加 `--approve --reason '<依据>'` 复跑并记录接受版本。若冻结用例要求切换守门场景，人工核验对应配置后可加 `--review-note '<核对依据>'`。其他环境差异进入待复核。
+- `reject` 会保留失败候选和报告。团队恢复智果基线及本地 Runtime 地址后，执行 `python -m harness v03 verify --rollback --reason '<理由>' --deployment-note '<恢复核对记录>'`。验收使用同一冻结套件，核对是否恢复基线行为。
+- 第二、三步可用 `--batch '<第一步批次目录>'` 选定轮次。`v03-verification.json` 保存分阶段结果、比较阻断原因和版本决定，`configuration-diff.json` 保存配置差异。线上接受版本和决定历史保存在 `logging/archive/v03-version-state.json`。
 
-### 第二步：导出提案和候选 DSL
+离线演练用 `run --replay '<基线批次>' --cases '<演练用例集>'`、`propose --batch '<本轮基线>'`，以及 `verify --batch '<本轮基线>' --replay '<候选批次>'`。回退演练给 `verify --rollback` 传入原基线批次作为 `--replay`。回放只读取匹配版本和用例的归档，在 `logging/archive/v03-rehearsal/` 下单独记录候选和版本状态。回放的全量范围是明确提供的演练套件。
 
-- 输入：自动选取最近一份包含 `harness-report.json` 的 v01 批次，读取报告和对应的运行日志。生成候选 DSL 还需要智果原始导出，使用 `harness/snapshots/exports/<工作流版本>/<原始文件名>.jsonl`。版本取自本次归档。已有快照时核对原始文件哈希，首次处理仅有一份原始导出的版本时自动登记快照。
-- 输出：在同一批次保存 `outer-proposal.json` 和脱敏证据。命中自动修复规则并生成候选时，终端和提案文件均显示 `pending_import`，并给出 `dsl` 与 `review` 的路径。若显示 `needs_review`，查看提案文件中的 `findings` 和 `generation_error`。`no_changes` 表示本批次没有需要处理的问题。
+## Harness v02 外环
 
-守门场景错配和规划摘要断链使用内置 DSL 修复规则。受支持的空查询问题调用 MaaS 提案员，读取项目根目录的 `maas.local.json` 或 `TIFORGE_MAAS_API_KEY`。审核候选后，在智果导入、发布和部署，再用第一步复跑同一套用例。导入同一工作流 ID 会覆盖智果中的现有配置。
+从仓库根目录执行。第二步产出候选 DSL 后，在智果导入并部署，再执行第三步。用当前 Runtime 地址分别调用基线和候选部署。
+
+```powershell
+python -m harness v02 run --workflow-version v13
+python -m harness v02 propose `--candidate-version` v14
+# 在智果部署 v14，并将本地 Runtime 地址指向候选部署
+python -m harness v02 verify
+```
+
+| 步骤       | 输入与行为                                                                                                                                                                    | 输出                                                                                                                                         |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. run     | 默认用规划专项定位问题。可用 `--cases` 指定用例文件、用 `--run-case` 只选一个修改目标。为保留发布前的对照，同一次命令还会跑规划和标准固定套件，去重并冻结用例与基线配置。 | `logging/archive/harness-v02-<批次>/` 下的 `harness-report.json`、`comparison-cases.jsonl`、`baseline-configuration.json` 和原始日志 |
+| 2. propose | 默认读取最新完成的 v02 基线批次，只针对选定目标生成提案。可用 `--candidate-version` 自定义版本名。                                                                          | 基线批次的 `outer-proposal.json`、脱敏证据，以及 `harness/snapshots/candidates/<版本>/` 下的候选 DSL 和 `review.json`                  |
+| 3. verify  | 读取第二步生成的本地候选，核对审查记录中的哈希。在候选部署上复跑目标和剩余固定用例，并与第一步逐例比较。                                                                      | 新批次中的 `configuration-diff.json`、`v02-verification.json`、`harness-report.json` 和运行日志                                        |
+
+第二、三步可用 `--batch` 指定第一步的批次目录。第三步的配置差异使用本地候选 DSL，部署后的运行行为来自 Runtime。本地候选可在下一轮作为基线使用。若在平台直接修改工作流，可仍用 `snapshot save` 单独登记实际导出，并使用相应的新版本标签。
+
+查看 `v02-verification.json` 的 `case_improvements`、`decision` 和 `gate_environment_differences`。候选有失败时为 `reject`。全套通过且无待核对项时为 `ready_for_promotion`。若已人工核对本次计划内的守门环境变化，可用 `--review-note '<确认依据>'` 记录结论。版本裁决记录在本地，平台发布由团队操作。
 
 ## 外环产物的固定路径
 
 以下路径均相对于 TiForge 仓库根目录。
 
-| 路径 | 文件用途 |
-| --- | --- |
-| `harness/cases/planning.jsonl` | 实验规划专项用例，包含输入和固定验收条件 |
-| `logging/archive/<批次>/tf-*/` | 单次运行归档。`request.json` 记录实际输入，`manifest.json` 记录运行元数据，`raw_events.jsonl` 保存原始事件，`nodes.jsonl` 保存节点输入输出。同目录还包含诊断、科研结果和按需生成的语义判定 |
-| `logging/archive/<批次>/harness-report.json` | 第一步的问题报告，供第二步选取用例并生成提案 |
-| `logging/archive/<批次>/outer-proposal.json` | 第二步的提案，包含问题、建议、候选文件路径或生成失败原因 |
-| `logging/archive/<批次>/evidence.json` | 第二步使用的脱敏证据。已有同名文件且对应另一组选定运行时，本次写入 `outer-evidence.json` |
-| `harness/snapshots/exports/<工作流版本>/<原始文件名>.jsonl` | 从智果导出的原始 DSL，作为候选修改的底稿 |
-| `harness/snapshots/<工作流版本>.json` | 工作流配置快照，记录原始文件哈希及用于对比的节点配置 |
-| `harness/snapshots/candidates/<候选版本>/workflow-<候选版本>.jsonl` | 待导入智果的候选 DSL |
-| `harness/snapshots/candidates/<候选版本>/review.json` | 审查记录，包含候选改动及相对基线的配置差异 |
+| 路径                                                                  | 文件用途                                                                                                                                                                                           |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `harness/cases/planning.jsonl`                                      | 实验规划专项用例，包含输入和固定验收条件                                                                                                                                                           |
+| `logging/archive/<批次>/tf-*/`                                      | 单次运行归档。`request.json` 记录实际输入，`manifest.json` 记录运行元数据，`raw_events.jsonl` 保存原始事件，`nodes.jsonl` 保存节点输入输出。同目录还包含诊断、科研结果和按需生成的语义判定 |
+| `logging/archive/<批次>/harness-report.json`                        | 第一步的问题报告，供第二步选取用例并生成提案                                                                                                                                                       |
+| `logging/archive/<批次>/outer-proposal.json`                        | 第二步的提案，包含问题、建议、候选文件路径或生成失败原因                                                                                                                                           |
+| `logging/archive/<批次>/evidence.json`                              | 第二步使用的脱敏证据。已有同名文件且对应另一组选定运行时，本次写入 `outer-evidence.json`                                                                                                         |
+| `harness/snapshots/exports/<工作流版本>/<原始文件名>.jsonl`         | 从智果导出的原始 DSL，作为候选修改的底稿                                                                                                                                                           |
+| `harness/snapshots/<工作流版本>.json`                               | 工作流配置快照，记录原始文件哈希及用于对比的节点配置                                                                                                                                               |
+| `harness/snapshots/candidates/<候选版本>/workflow-<候选版本>.jsonl` | 待导入智果的候选 DSL                                                                                                                                                                               |
+| `harness/snapshots/candidates/<候选版本>/review.json`               | 审查记录，包含候选改动及相对基线的配置差异                                                                                                                                                         |
 
 ## 单步运行与参考
+
+### v01 手工外环
+
+在 TiForge 仓库根目录依次执行。两条命令会自动选择输出目录。
+
+#### 第一步：运行用例并归档问题
+
+```powershell
+python -m harness v01 --cases harness/cases/planning.jsonl --run-all
+```
+
+输入：`harness/cases/planning.jsonl` 提供用例输入和评测判据。Runtime 调用使用 `logging/config/runtime.local.json` 或 `AGENTARTS_API_URL`、`AGENTARTS_API_KEY`，版本标签默认取 `config.json` 中的 `workflow_version`。只测低模量用例时，将 `--run-all` 换成 `--run-case low-modulus-planning`。
+
+输出：在 `logging/archive/<批次>/` 保存 `harness-report.json` 和各用例的 `tf-*/` 日志。终端的 `archive_directory` 显示批次位置。报告保存实际使用的用例判据、评测结论和 `findings`。用例结果为 `fail` 时，可以继续第二步。
+
+#### 第二步：导出提案和候选 DSL
+
+```powershell
+python -m harness outer-propose
+python -m harness outer-propose --candidate-version v12
+```
+
+输入：自动选取最近一份包含 `harness-report.json` 的 v01 批次，读取报告和对应的运行日志。生成候选 DSL 还需要智果原始导出，使用 `harness/snapshots/exports/<工作流版本>/<原始文件名>.jsonl`。版本取自本次归档。已有快照时核对原始文件哈希，首次处理仅有一份原始导出的版本时自动登记快照。
+
+输出：在同一批次保存 `outer-proposal.json` 和脱敏证据。命中自动修复规则并生成候选时，终端和提案文件均显示 `pending_import`，并给出 `dsl` 与 `review` 的路径。若显示 `needs_review`，查看提案文件中的 `findings` 和 `generation_error`。`no_changes` 表示本批次没有需要处理的问题。
+
+指定候选版本名时，在第二条命令加上 `--candidate-version`。
+
+#### 第三步：回归与对比
+
+在智果部署候选，并确认当前 Runtime 调用地址指向候选部署。以下以 v11 为基线、v12 为候选。
+
+```powershell
+python -m harness regress <'基线版本名'> <'候选版本名'>
+```
+
+命令查找基线版本中最近一次可复跑的低模量归档，优先读取当时归档的问题报告所保存的用例和判据。在当前 Runtime 只重跑这条用例，并使用同一套判据复评两次结果。基线无需重新部署。传入的版本名用于选择配置和标记归档，Runtime 地址沿用本地配置。
+
+新批次位于 `logging/archive/<批次>/`。其中 `configuration-diff.json` 保存节点、绑定及工作流配置差异，`regression-report.json` 保存两次评测和改进结论，`comparison-cases.jsonl` 保存本次复跑的用例。配置优先取已登记快照或平台原始导出。只有本地候选 DSL 时，报告将其标为 `local_candidate`。
+
+`improvement.outcome` 说明原问题减少、增加或仍待确认，`decision` 仍按 Harness 判定规则给出回归裁决。候选即使用例通过，守门场景、规则版本或配置指纹变化也可能使总裁决进入人工复核。
 
 ### 用例文件
 
@@ -182,7 +241,6 @@ python -m harness snapshot diff '<基线版本标签>' '<候选版本标签>'
 版本标签对应控制台核对过的实际部署。同名快照和候选目录受覆盖保护。`--directory` 可为 `snapshot` 和 `candidate` 指定快照根目录，默认为 `harness/snapshots/`。快照的 `source` 保留源文件名、哈希和平台版本信息，`definition_sha256` 是归一化配置指纹。差异按节点输出 `node_changes`（提示词、绑定及其他节点配置）和 `workflow_changes`（工作流级配置）。
 
 `candidate` 的三个位置参数依次为已保存的基线标签、新候选标签和与基线哈希一致的原始 DSL。用例、基线运行 ID 和证据快照必须对应。单独调用 `candidate` 时，自动生成覆盖受支持的空查询提示词规则。输出状态 `pending_import` 表示本地候选已生成。`dsl` 指向 `workflow-<新候选版本标签>.jsonl`，`review` 指向同目录的 `review.json`，其中有提案和差异。导入同一工作流 ID 会覆盖智果中的现有配置，导入、发布和部署分别在控制台操作。部署后重新导出实际版本并登记快照，再用相同用例验证。
-
 
 ### 代码位置
 

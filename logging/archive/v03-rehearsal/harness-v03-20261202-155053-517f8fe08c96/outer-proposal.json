@@ -1,0 +1,84 @@
+{
+  "status": "pending_import",
+  "workflow_version": "v11",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-517f8fe08c96",
+  "evidence": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-517f8fe08c96\\evidence.json",
+  "proposals": [
+    {
+      "finding": "gate_alignment",
+      "change": "按候选 ID 核对候选设计和物理守门之间的接线。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-replay-baseline-low-modulus-planning"
+        }
+      ]
+    },
+    {
+      "finding": "planning_gate_scenario",
+      "change": "核对需求场景到物理守门场景的映射。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-replay-baseline-low-modulus-planning"
+        }
+      ]
+    },
+    {
+      "finding": "planning_reply",
+      "change": "核对实验规划摘要到最终回复的传递。",
+      "evidence": [
+        {
+          "case_id": "low-modulus-planning",
+          "run_id": "tf-replay-baseline-low-modulus-planning"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-replay-baseline-low-modulus-planning",
+      "code": "planning_gate_scenario",
+      "node": "材料成分约束检查v2",
+      "detail": {
+        "expected": "low-modulus-beta-preview",
+        "input": "pspp-general-reference",
+        "output": "pspp-general-reference"
+      },
+      "status": "fail"
+    },
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-replay-baseline-low-modulus-planning",
+      "code": "planning_reply",
+      "node": "整理输出结果",
+      "detail": "整理输出未收到原始 plan_summary。",
+      "status": "fail"
+    },
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-replay-baseline-low-modulus-planning",
+      "code": "planning_reply",
+      "node": "结束",
+      "detail": "最终回复缺少验证计划摘要。",
+      "status": "fail"
+    },
+    {
+      "case_id": "low-modulus-planning",
+      "run_id": "tf-replay-baseline-low-modulus-planning",
+      "code": "gate_alignment",
+      "node": "材料成分约束检查v2",
+      "detail": "基础成分规则缺失或未通过。",
+      "status": "fail"
+    }
+  ],
+  "candidate": "v03-replay-reject",
+  "dsl": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-517f8fe08c96\\candidates\\v03-replay-reject\\workflow-v03-replay-reject.jsonl",
+  "review": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-517f8fe08c96\\candidates\\v03-replay-reject\\review.json",
+  "covered_findings": [
+    "planning_gate_scenario",
+    "planning_reply"
+  ],
+  "unapplied_findings": {}
+}

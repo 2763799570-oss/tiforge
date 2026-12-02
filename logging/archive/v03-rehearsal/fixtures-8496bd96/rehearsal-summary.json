@@ -1,0 +1,13 @@
+{
+  "approved_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155053-2c9b5b8d3e06\\v03-verification.json",
+  "rejected_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155054-ad00a80184bb\\v03-verification.json",
+  "rollback_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155055-4ca09ca68d97\\v03-verification.json",
+  "lock_check_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\harness-v03-20261202-155056-f3e778ddc993\\v03-verification.json",
+  "suite": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v03-rehearsal\\fixtures-8496bd96\\suite.jsonl",
+  "source_archives": {
+    "baseline": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261130-204340-9e0fa6061b3e\\tf-20261130-204341-05ed62f36f0d",
+    "candidate": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261202-133626-2596a8846bb5\\tf-20261202-133627-fdd2f8d58dbb",
+    "supplement": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261202-142124-075b995fc763\\tf-20261202-143006-64a209e86068"
+  },
+  "fixtures": "Replay labels are synthetic. Negative fixture blanks the archived clarification response."
+}

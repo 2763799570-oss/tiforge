@@ -35,6 +35,10 @@ PROPOSALS = {
 
 def audit(cases, directory, *, auto_judge=False):
     batch, version = load_batch(directory, cases)
+    return audit_runs(cases, batch, version, auto_judge=auto_judge)
+
+
+def audit_runs(cases, batch, version, *, auto_judge=False):
     results = {}
     proposals = {}
     for case_id, (run, manifest) in batch.items():
@@ -71,7 +75,9 @@ def compare(baseline, candidate, target_case, target_finding):
     after = candidate["cases"].get(target_case)
     if before is None or after is None:
         raise ValueError("目标用例不在开发用例集中。")
-    if not any(item["code"] == target_finding and item["status"] == "fail" for item in before["findings"]):
+    if target_finding is not None and not any(
+        item["code"] == target_finding and item["status"] == "fail" for item in before["findings"]
+    ):
         raise ValueError("基线没有复现指定的目标问题。")
     gate_differences = []
     for case_id, baseline_case in baseline["cases"].items():
@@ -114,6 +120,26 @@ def configure(parser):
     parser.set_defaults(run=run)
 
 
+def new_archive(root, *, harness_version="v01"):
+    batch_name = f"harness-{harness_version}-{datetime.now():%Y%m%d-%H%M%S}-{uuid4().hex[:12]}"
+    archive = root / batch_name
+    archive.mkdir(parents=True)
+    return archive
+
+
+def capture(archive, case_file, case_id, workflow_version, *, harness_version="v01"):
+    runner = Path(__file__).resolve().parents[2] / "logging" / "run_and_archive.py"
+    command = [
+        sys.executable, "-u", "-B", str(runner), "--cases", str(case_file),
+        "--harness-version", harness_version, "--archive-dir", str(archive),
+    ]
+    if case_id is not None:
+        command.extend(["--case-id", case_id])
+    if workflow_version is not None:
+        command.extend(["--workflow-version", workflow_version])
+    return subprocess.run(command, stdout=sys.stderr).returncode
+
+
 def run(args, parser):
     comparison_args = (args.candidate, args.target_case, args.target_finding)
     run_live = args.run_all or args.run_case is not None
@@ -132,22 +158,11 @@ def run(args, parser):
                 raise ValueError(f"用例文件中找不到 {args.run_case!r}。")
             cases = {args.run_case: cases[args.run_case]}
         if run_live:
-            runner = Path(__file__).resolve().parents[2] / "logging" / "run_and_archive.py"
-            batch_name = f"harness-v01-{datetime.now():%Y%m%d-%H%M%S}-{uuid4().hex[:12]}"
-            archive = runner.parent / "archive" / batch_name
-            archive.mkdir(parents=True)
-            command = [
-                sys.executable, "-u", "-B", str(runner), "--cases", str(args.cases),
-                "--harness-version", "v01", "--archive-dir", str(archive),
-            ]
-            if args.run_case is not None:
-                command.extend(["--case-id", args.run_case])
-            if args.workflow_version is not None:
-                command.extend(["--workflow-version", args.workflow_version])
-            outcome = subprocess.run(command, stdout=sys.stderr)
+            archive = new_archive(Path(__file__).resolve().parents[2] / "logging" / "archive")
+            exit_code = capture(archive, args.cases, args.run_case, args.workflow_version)
             # Logging returns 1 for a diagnosed anomaly. Its archive can still be evaluated.
-            if outcome.returncode not in (0, 1):
-                return outcome.returncode
+            if exit_code not in (0, 1):
+                return exit_code
         report = audit(cases, archive, auto_judge=not args.offline)
         if run_live:
             report["archive_directory"] = str(archive)

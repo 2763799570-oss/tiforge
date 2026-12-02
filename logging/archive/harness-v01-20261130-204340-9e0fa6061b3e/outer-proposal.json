@@ -73,11 +73,12 @@
       "status": "fail"
     }
   ],
-  "candidate": "v11-outer-7c1437a5",
-  "dsl": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v11-outer-7c1437a5\\workflow-v11-outer-7c1437a5.jsonl",
-  "review": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v11-outer-7c1437a5\\review.json",
+  "candidate": "v13",
+  "dsl": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v13\\workflow-v13.jsonl",
+  "review": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v13\\review.json",
   "covered_findings": [
     "planning_gate_scenario",
     "planning_reply"
-  ]
+  ],
+  "unapplied_findings": {}
 }

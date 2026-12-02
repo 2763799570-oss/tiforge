@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "4bd8893510c845ee5cf41c07fe145451644db4760f902e6f6b025e9b12eb7636",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "设计理由中的元素角色（Nb/Ta为β稳定化、Zr固溶强化、O间隙强化）属通用合金学前提，未见本场景判据；候选明确将低模量、β相保留和性能列为待验证假设，且缺少定量模量阈值、β相判据与热力学数据库，关键推断未成立，仅属假设。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "本候选成分设计为 Ti-30Nb-5Zr-5Ta-0.1O（wt.%），以较高 Nb+Ta 含量促进 β 相保留，Zr 和 O 含量适度。实际模量、相组成和力学性能需后续计算与实验验证。",
+      "source": "sources.gate/2/reason",
+      "evidence_quote": "缺少本场景已确认的 β 相判据、系数或适用范围"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选引用Ti001记录，但该记录data_status为初步候选、review_required为True，且原文成分以at.%给出（Ti-36.5Nb-4.5Zr-3Ta-0.16O）并另列wt.%换算，候选仅将其作为体系线索而非性能依据，支持力度无法确定，需独立复核。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "参考文献记录 Ti001（DOI: 10.3390/ma17235828，原样品工艺状态：铸态）报道了 Ti-Nb-Zr-Ta-O 系 β 钛合金，但该记录数据状态为初步候选且需复核，仅作为体系选择线索，不表示本候选已获得低模量。",
+      "source": "sources.literature/0/data_status",
+      "evidence_quote": "初步候选"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "提高Nb至35 wt.%以增强β稳定性的取向属设计假设，候选自述模量与相组成需验证；缺少定量模量阈值、β相判据、热力学数据库，且O在钼当量公式中无系数，关键推断均未成立。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "提高 Nb 含量至 35 wt.% 以增强 β 相稳定性，降低 Zr 和 Ta 含量以探索不同成分窗口。微量 O 用于强化。",
+      "source": "sources.gate/15/reason",
+      "evidence_quote": "该钼当量公式缺少这些元素的系数：O"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选引用Ti001记录，但该记录为初步候选且review_required为True，成分基准为wt.%＋at.%双列，候选明确声明不能作为本候选性能依据，仅作体系线索，支持力度无法确定，需独立复核。",
+      "claim_field": "claims.design_rationale",
+      "claim_quote": "参考文献记录 Ti001（DOI: 10.3390/ma17235828，铸态）的 Ti-Nb-Zr-Ta-O 体系线索，但该记录待复核，不能作为本候选性能依据。",
+      "source": "sources.literature/0/review_required",
+      "evidence_quote": "True"
+    }
+  ]
+}

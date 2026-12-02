@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "da58981af4c34921334bf981901f4808c27a6ce5467d5ad5a09f8034c1c7e8a9",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选以Nb为主β稳定元素、Ta为辅、Zr少量固溶、O 0.1 wt.%极低量的成分设计，元素均为允许元素且合计100 wt.%，无V/Al/Ni，成分约束成立；但低模量目标无定量值，β相保留与低模量趋势仅为假设，O与Zr作用未验证，工艺条件缺失，关键推断无法全部核实，故判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "Nb、Ta 为同晶型β稳定元素，含量较高时有利于室温保留β相，而β相（相对α相）通常具有较低弹性模量的趋势，因此以 Nb 为主稳定元素、Ta 为辅助β稳定元素构成基体。",
+      "source": "composition",
+      "evidence_quote": "Ti:54.9,Nb:35,Ta:5,Zr:5,O:0.1"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献检索返回no_evidence，未找到record_id为Ti999的记录，无可引用DOI与原样品工艺状态，全部设计依据为待验证假设，无实际引用的文献记录支持其结论，故判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "证据状态：本次文献检索返回 no_evidence，未找到 record_id 为 Ti999 的记录，缺少可引用的 DOI 与原样品工艺状态，因此本候选全部设计依据均为待验证假设，不引用任何文献数据",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选以降低Nb总量、提高Ta与Zr比例、O提高至0.2 wt.%作为差异化变量，元素均为允许元素且合计100 wt.%，无V/Al/Ni，成分约束成立；但Ta/Zr比例与O含量对相变路径、模量的影响均为未验证假设，无定量低模量目标与工艺条件，且与C01优劣无证据，关键推断无法全部核实，故判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "以降低 Nb 总量、提高 Ta 与 Zr 比例的方式改变β稳定元素配伍，用于后续比较不同稳定元素组合对模量与相稳定性的影响。",
+      "source": "composition",
+      "evidence_quote": "Ti:51.8,Nb:30,Ta:10,Zr:8,O:0.2"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献检索返回no_evidence，未找到record_id为Ti999的记录，无可引用DOI与原样品工艺状态，全部设计依据为假设，无实际引用的文献记录支持其结论，故判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "证据状态：文献检索返回 no_evidence，未找到 record_id 为 Ti999 的记录，无可引用 DOI 与原样品工艺状态，故本候选设计依据全部为假设",
+      "source": "",
+      "evidence_quote": ""
+    }
+  ]
+}
