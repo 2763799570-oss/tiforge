@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v13",
+  "harness_version": "v04",
+  "case_id": "ti001-evidence",
+  "session_id": "0a8c5d58-505c-4ec4-89b2-0f8bae837b32",
+  "request_id": "4e4d5c16-4c02-4d80-9647-5c6ef2e0b1ca",
+  "requested_at": "2026-12-03T18:04:49.834130+08:00",
+  "inputs": {
+    "query": "设计两个用于骨科植入物的低模量 β 钛合金候选。先查询 Ti001 的完整 PSPP 信息并保留 DOI，作为待复核参考。只允许 Ti、Nb、Zr、Ta、O，禁止 V、Al、Ni，成分为 wt.%、总和 100%。"
+  }
+}

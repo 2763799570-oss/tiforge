@@ -1,7 +1,6 @@
 {
   "project_name": "TiForge",
   "harness_version": "v01",
-  "workflow_version": "v13",
-  "task_system": "titanium_alloy",
+  "workflow_version": "v14",
   "log_schema_version": "v06"
 }

@@ -1,2 +1,10 @@
 __pycache__/
 /maas.local.json
+
+/harness/cases/holdout.local.jsonl
+
+# Keep independent cases and their raw runs separate from tracked development evidence.
+/logging/archive/**/holdout-cases.jsonl
+/logging/archive/**/holdout-baseline/
+/logging/archive/**/holdout/
+/logging/archive/**/holdout-comparison.json

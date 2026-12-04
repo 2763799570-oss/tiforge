@@ -168,7 +168,16 @@ def verified_planning_findings(failures, cases, runs):
     supported = set()
     for finding in failures:
         key, code = finding["case_id"], finding["code"]
-        expected = cases[key]["expected"].get("planning")
+        expected = cases[key]["expected"]
+        if (key == "REQ-01" and code == "requirements_routing" and finding["status"] == "fail"
+                and expected.get("route") == "requirements" and expected["fields"]["clarification_needed"] is False
+                and set(finding["detail"]) == {"clarification_needed"}):
+            run, _ = runs[key]
+            fields = node_fields(list(read_rows(run / "nodes.jsonl")), candidate.TARGET_NAME)
+            if (fields.get("task_type") == "unspecified" and fields.get("clarification_needed") is True
+                    and fields.get("scenario_id") == "lightweight_structure"):
+                supported.add(code)
+        expected = expected.get("planning")
         if finding["status"] != "fail" or not expected or code not in PLANNING_FINDINGS:
             continue
         run, manifest = runs[key]

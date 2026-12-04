@@ -142,6 +142,24 @@ def bind_summary(dsl, planning, formatter):
         })
 
 
+def permit_exploratory_design(requirements):
+    prompt = requirements["configs"]["system_prompt"]
+    replacements = {
+        "6. 用户只要求设计钛合金，却没有提出任何具体设计目标时，设置为 unspecified，并要求用户澄清。":
+            "6. 未给出性能目标时，task_type 仍为 unspecified。若应用、候选数量与成分单位明确，"
+            "用户要求候选及设计理由或验证计划，且无硬约束冲突，则继续初步设计。"
+            "将假设和待确认的性能目标写入 assumptions，不虚构性能阈值。",
+        "6. 设计任务无法识别，无法确定需要执行哪类钛合金设计。":
+            "6. 缺少必要信息且无法在明确假设下给出初步候选时，需要澄清。"
+            "已具备上述初步设计条件时，task_type=unspecified 本身不阻断；真实硬约束冲突仍须澄清。",
+    }
+    if any(prompt.count(anchor) != 1 for anchor in replacements):
+        raise ValueError("需求解析提示词与已核对的两处澄清规则不一致。")
+    for before, after in replacements.items():
+        prompt = prompt.replace(before, after)
+    requirements["configs"]["system_prompt"] = prompt
+
+
 def generate(args, issues):
     baseline, records, workflow = load_baseline(
         args.directory, args.baseline, args.dsl, baseline_snapshot=getattr(args, "baseline_snapshot", None),
@@ -152,20 +170,28 @@ def generate(args, issues):
         before = workflow["dsl"]
         dsl = deepcopy(before)
         try:
-            formatter = unique(dsl["nodes"], "name", FORMAT_REPLY)
-            if formatter["type"] != "Code":
-                raise ValueError("整理输出结果必须是 Code 节点。")
-            if issue == "planning_gate_scenario":
+            if issue == "requirements_routing":
                 requirements = unique(dsl["nodes"], "name", TARGET_NAME)
-                gate = unique(dsl["nodes"], "name", GATE_V2)
-                route_scenario(dsl, requirements, gate, formatter)
-                nodes = [TARGET_NAME, ROUTER_NAME, GATE_V2]
-                action = "按 task_type 路由守门场景，并排除已经识别的守门场景说明。"
+                if requirements["type"] != "LLM":
+                    raise ValueError("研究需求解析必须是 LLM 节点。")
+                permit_exploratory_design(requirements)
+                nodes = [TARGET_NAME]
+                action = "允许约束明确的初步候选设计继续，保留硬约束冲突澄清。"
             else:
-                planning = unique(dsl["nodes"], "name", PLANNING)
-                bind_summary(dsl, planning, formatter)
-                nodes = [FORMAT_REPLY]
-                action = "绑定实验规划 plan_summary 并追加至设计分支 reply。"
+                formatter = unique(dsl["nodes"], "name", FORMAT_REPLY)
+                if formatter["type"] != "Code":
+                    raise ValueError("整理输出结果必须是 Code 节点。")
+                if issue == "planning_gate_scenario":
+                    requirements = unique(dsl["nodes"], "name", TARGET_NAME)
+                    gate = unique(dsl["nodes"], "name", GATE_V2)
+                    route_scenario(dsl, requirements, gate, formatter)
+                    nodes = [TARGET_NAME, ROUTER_NAME, GATE_V2]
+                    action = "按 task_type 路由守门场景，并排除已经识别的守门场景说明。"
+                else:
+                    planning = unique(dsl["nodes"], "name", PLANNING)
+                    bind_summary(dsl, planning, formatter)
+                    nodes = [FORMAT_REPLY]
+                    action = "绑定实验规划 plan_summary 并追加至设计分支 reply。"
         except (KeyError, SyntaxError, TypeError, ValueError) as exc:
             unapplied[issue] = str(exc)
             continue

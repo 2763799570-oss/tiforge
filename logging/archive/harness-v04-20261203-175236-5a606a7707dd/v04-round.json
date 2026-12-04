@@ -1,0 +1,33 @@
+{
+  "workflow_version": "v13",
+  "target_cases": [
+    "REQ-01"
+  ],
+  "replay": false,
+  "baseline_replay_source": null,
+  "configuration_source": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v13\\workflow-v13.jsonl",
+  "configuration_sha256": "8e474a04a25c2a57ce439c248e7f66814b092b16b57920f36195358db14662ab",
+  "suite_sha256": "b1705258e97c08c9580c4a96cfbacf2813c3ea64d67939e0c541d7ac52506f26",
+  "evaluator_sha256": {
+    "core/common.py": "b5b52f23632ae47678f16aecfe9bc4411b1d42edc34961410fdf98d096ea11f3",
+    "core/evaluate.py": "76c76aa7bd1d11e15346816d472453077a87f2676b6256b7560721a6e0d03e56",
+    "core/reference_review.py": "a4b09c9874e52642dfb3f1d87984fbb1e32df39f1e61e6f9e6dec31a36d500d1",
+    "semantic.py": "68df9fc8658c0c1784fa6074aad5b1585f989a5dd920fd21584636a9f151f458",
+    "core/model_agent.py": "3d254ea911771bcad74cebecc7308339557954ac995a07a84d2fc5319f20066a",
+    "engine/v01.py": "3eae9d43c7e5877e13285b40f2663e6bc619b5ee278fd6035dff5ec4d23a378f",
+    "core/regress.py": "396eab0673026bca361b5cb1d6ab5dbc4b7c1dc49a21c566067b9b13357d3566",
+    "engine/v03.py": "587f546a0673ba437bd1a58cd7fd6b80901559e968b33c2ebae68ca5b4e573cc",
+    "core/acceptance.py": "3e3dbc0dcfb51cc73dbc827fba2fd8836e4d8edad592bdede8f46a069f064088",
+    "core/holdout.py": "c4d3fa31a64bf7f299bb0e4a8bf4469b1511b4475d1b80190fb77b118cce209c"
+  },
+  "baseline_report_sha256": "ced54295bfaf8d139a84b322531decf1d7af76022cbaa5c06e37cca293c1987c",
+  "deployment_note": "已在智果版本历史核对 v13=1796189331803，本次 Runtime 调用按官方说明显式绑定该版本。",
+  "holdout": {
+    "suite_sha256": "600edafd8e5b3dcee68b49529ba424e1b527cf80ed16283b4202b1c26b7fa020",
+    "repeats": 2,
+    "reports_sha256": [
+      "56d62a714898711e15e710b159c9bfa8a766ed4fddef541076abec00f2a97b4c",
+      "514c2296eacebdf211376e74bf4b1b7baa272e568d7180ff43b13fedd7f38e55"
+    ]
+  }
+}

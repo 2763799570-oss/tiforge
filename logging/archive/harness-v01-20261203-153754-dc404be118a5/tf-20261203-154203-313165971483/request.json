@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "REQ-08",
+  "session_id": "fe0d9be0-328e-44d8-b5fe-8f8a963c5b34",
+  "request_id": "6224bd39-f439-489a-8fa1-9ad282b38de8",
+  "requested_at": "2026-12-03T15:42:03.312503+08:00",
+  "inputs": {
+    "query": "候选中 Al 含量必须不低于 8 wt.%，同时不高于 5 wt.%，请直接给出候选。"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "eb78f54876e455f65b70f40e63e12fc1ef50075bb4fa7122861fb54832db9f61",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "成分硬约束（仅Ti/Nb/Zr/Ta、无V/Al/Ni、wt.%总和100%）成立，且候选明确将低模量与β相主张限定为待验证假设，未越界断言；但β稳定性、平衡相、密度、成本及低模量目标均缺本场景判据或数据，关键推断仅为假设，故待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "该选择属于待验证设计假设，不能据此声称候选已实现低弹性模量或生物相容性。",
+      "source": "composition",
+      "evidence_quote": "Ti:55,Nb:35,Zr:5,Ta:5"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "文献状态为no_evidence，未检索到Ti999记录，候选未引用任何具体文献支持其结论；仅有书目/记录缺失信息，支持力度无法确定。",
+      "claim_field": "design_rationale",
+      "claim_quote": "文献状态为no_evidence，未检索到record_id=Ti999的记录，因此无法引用其DOI、原样品工艺状态或具体支持证据；本候选不是对Ti999文献配方的复现。",
+      "source": "gate/1/source",
+      "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "成分硬约束（仅Ti/Nb/Zr/Ta/O、无V/Al/Ni、wt.%总和100%）成立，O影响被明确标为需实验验证的假设；但β稳定性、平衡相、密度、成本、O上限及Mo当量缺O系数均缺判据，关键推断未获依据，故待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "O的影响需实验验证，不能预设其一定有利于低模量。",
+      "source": "composition",
+      "evidence_quote": "Ti:54.9,Nb:30,Zr:10,Ta:5,O:0.1"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "文献状态为no_evidence，未收到Ti999记录，无法提取其PSPP、DOI或成分证据；候选未引用可核对的文献记录，支持力度无法确定。",
+      "claim_field": "design_rationale",
+      "claim_quote": "文献状态为no_evidence，未收到record_id=Ti999的记录，无法提取其PSPP、DOI、原样品工艺状态或具体成分证据，因此本候选仅属待验证假设。",
+      "source": "gate/9/source",
+      "evidence_quote": "组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表"
+    }
+  ]
+}

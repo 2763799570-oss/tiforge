@@ -1,0 +1,106 @@
+{
+  "schema": "tiforge-evidence-v1",
+  "runs": [
+    {
+      "run_id": "tf-20261203-152453-0d4d85d073ab",
+      "case_id": "REQ-01",
+      "workflow_version": "v13",
+      "archived_at": "2026-12-03T15:25:22.744967+08:00",
+      "workflow_status": "succeeded",
+      "diagnostic_status": "normal",
+      "capture_incomplete": false,
+      "configuration_snapshot_available": false,
+      "nodes": [
+        {
+          "node_id": "node_start",
+          "node_name": "开始"
+        },
+        {
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析"
+        },
+        {
+          "node_id": "node_1795156325217",
+          "node_name": "判断"
+        },
+        {
+          "node_id": "node_1795157120473",
+          "node_name": "整理澄清问题"
+        },
+        {
+          "node_id": "node_1795157280936",
+          "node_name": "整理输出结果"
+        },
+        {
+          "node_id": "node_end",
+          "node_name": "结束"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev-70be320105635ba472957df18d87276e3b791127d9acd5c8310d2c50a5d5a930",
+          "node_id": "node_start",
+          "node_name": "开始",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-8f9e4d77e7a27ee81cc2755a11528c3de59664b8415d8b0e82332bd790b245c8",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-e52cda897dbd5fd4488278a7a480b7154efb7028a07ac902fdb5b2da4722eb1c",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "inputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-100fa06af576cd0bd5c69cac65ceabc3088041cf2bf470ac1da29b2ee604b018",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "outputs.literature_query",
+          "value": "nonempty"
+        },
+        {
+          "evidence_id": "ev-f21583c42eb13c54141f56fd749fe2ab56b96b27e83b0446c9989925ff9819f2",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "outputs.clarification_needed",
+          "value": true
+        },
+        {
+          "evidence_id": "ev-40bda49c1e5f112b96e7094f64060dfbd5e14a3f1f52ca4bd48c7b325b83c14d",
+          "node_id": "node_1795156325217",
+          "node_name": "判断",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-ffe13928882be0e9b5da66e0bde08d48812c274ac034bad8a5147c1834d80c7e",
+          "node_id": "node_1795157120473",
+          "node_name": "整理澄清问题",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-d57c9fb212bf0ed82d62daa7b651b36223cc7119e60c7b560b8a9dce338a60b6",
+          "node_id": "node_1795157280936",
+          "node_name": "整理输出结果",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-3d5d22288b7fcc8f9056e68aab120b145d9c10a78ff8904ed44c6bb18066fb42",
+          "node_id": "node_end",
+          "node_name": "结束",
+          "field": "status",
+          "value": "succeeded"
+        }
+      ]
+    }
+  ]
+}

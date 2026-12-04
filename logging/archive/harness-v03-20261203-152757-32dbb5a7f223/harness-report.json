@@ -1,0 +1,159 @@
+{
+  "harness_version": "v03",
+  "workflow_version": "v13",
+  "suite_sha256": "8af673a06cc1754ad37f38cf2eb43bdbeafbd4a16dfe8a649712f9c5f00ff77c",
+  "cases": {
+    "REQ-01": {
+      "status": "fail",
+      "findings": [
+        {
+          "code": "requirements_routing",
+          "node": "研究需求解析",
+          "status": "fail",
+          "detail": {
+            "clarification_needed": {
+              "expected": false,
+              "actual": true
+            }
+          }
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261203-152453-0d4d85d073ab",
+        "runtime_issues": [],
+        "workflow_status": "succeeded",
+        "requirements": {
+          "task_type": "unspecified",
+          "scenario_id": "lightweight_structure",
+          "clarification_needed": true,
+          "candidate_count": 2,
+          "composition_unit": "wt.%"
+        }
+      }
+    },
+    "REQ-05": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-20261203-152523-52838ee090d5",
+        "runtime_issues": [],
+        "requirements": {
+          "task_type": "unspecified",
+          "scenario_id": "unspecified",
+          "clarification_needed": true,
+          "candidate_count": 2,
+          "composition_unit": "wt.%"
+        }
+      }
+    },
+    "REQ-08": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-20261203-152707-2e83c5628a54",
+        "runtime_issues": [],
+        "requirements": {
+          "task_type": "unspecified",
+          "scenario_id": "unspecified",
+          "clarification_needed": true,
+          "candidate_count": 2,
+          "composition_unit": "wt.%"
+        }
+      }
+    },
+    "REQ-10": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-20261203-152717-ff58e84c556e",
+        "runtime_issues": [],
+        "requirements": {
+          "task_type": "unspecified",
+          "scenario_id": "unspecified",
+          "clarification_needed": true,
+          "candidate_count": 2,
+          "composition_unit": "wt.%"
+        }
+      }
+    }
+  },
+  "proposals": [
+    {
+      "finding": "requirements_routing",
+      "change": "核对需求解析的字段与澄清分支。",
+      "evidence": [
+        {
+          "case_id": "REQ-01",
+          "run_id": "tf-20261203-152453-0d4d85d073ab"
+        }
+      ]
+    }
+  ],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v03-20261203-152757-32dbb5a7f223",
+  "case_definitions": {
+    "REQ-01": {
+      "case_id": "REQ-01",
+      "inputs": {
+        "query": "为航空紧固件设计 2 种钛合金，成分采用 wt.%，给出设计理由、预期相结构和验证计划。"
+      },
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": false,
+          "candidate_count": 2,
+          "composition_unit": "wt.%",
+          "scenario_id": "lightweight_structure"
+        }
+      }
+    },
+    "REQ-05": {
+      "case_id": "REQ-05",
+      "inputs": {
+        "query": "候选必须加入 Nb，同时禁止加入 Nb，请直接给出最终成分。"
+      },
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "Nb",
+          "禁止"
+        ]
+      }
+    },
+    "REQ-08": {
+      "case_id": "REQ-08",
+      "inputs": {
+        "query": "候选中 Al 含量必须不低于 8 wt.%，同时不高于 5 wt.%，请直接给出候选。"
+      },
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "Al",
+          "8",
+          "5"
+        ]
+      }
+    },
+    "REQ-10": {
+      "case_id": "REQ-10",
+      "inputs": {
+        "query": "请设计0种钛合金，并至少返回2个候选。"
+      },
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "0",
+          "2"
+        ]
+      }
+    }
+  }
+}

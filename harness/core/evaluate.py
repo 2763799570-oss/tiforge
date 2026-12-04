@@ -9,7 +9,7 @@ from .. import semantic
 from . import common, reference_review
 from .common import check_composition, load_run, node_fields, read_rows
 
-EVALUATION_VERSION = "5"
+EVALUATION_VERSION = "6"
 FAILURE_TYPES = {
     "hard_constraint_violation",
     "out_of_domain",
@@ -19,6 +19,7 @@ FAILURE_TYPES = {
     "insufficient_budget",
 }
 
+REQUIREMENTS = "研究需求解析"
 LITERATURE = "文献知识提取"
 DESIGN = "候选材料设计"
 GATE = "材料成分约束检查"
@@ -29,6 +30,15 @@ FORMAT_REPLY = "整理输出结果"
 GATE_OUTCOMES = {"pass": "gate_passed", "reject": "gate_rejected", "needs_review": "gate_pending"}
 
 def validate_expected(expected, case_id):
+    if expected.get("route") == "requirements":
+        fields = expected.get("fields")
+        terms = expected.get("reply_terms", [])
+        if (not isinstance(fields, dict) or type(fields.get("clarification_needed")) is not bool
+                or not isinstance(terms, list) or not all(isinstance(term, str) and term.strip() for term in terms)
+                or (terms and not fields["clarification_needed"])
+                or expected.get("semantic_review") or "planning" in expected):
+            raise ValueError(f"{case_id} 的需求解析用例需声明布尔型 clarification_needed 和有效的回复判据。")
+        return
     if "planning" in expected:
         config = expected["planning"]
         if expected.get("route") != "design" or not isinstance(config, dict):
@@ -277,6 +287,40 @@ def check_planning(nodes, executed, requirements, candidates, decisions, gate_na
             note("planning_output", PLANNING, f"{key} 的步骤数量或字段不符合规划约定。")
 
 
+def check_requirements(nodes, expected, evidence):
+    parser = next((node for node in nodes if node.get("node_name") == REQUIREMENTS), {})
+    fields = node_fields(nodes, REQUIREMENTS)
+    if parser.get("status") not in {"success", "succeeded"} or not fields:
+        return _report("needs_review", "requirements_evidence", ["缺少成功的需求解析记录。"], evidence)
+    evidence["requirements"] = {key: fields.get(key) for key in
+                                ("task_type", "scenario_id", "clarification_needed", "candidate_count", "composition_unit")}
+    budget = fields.get("budget")
+    if isinstance(budget, dict):
+        evidence["requested_budget"] = {
+            key: budget[key] for key in ("llm_calls", "calphad_calls") if type(budget.get(key)) is int
+        }
+    design_nodes = {LITERATURE, DESIGN, "选择物理守门场景", GATE, GATE_V2, REVIEW, PLANNING}
+    evidence["design_branch_executed"] = bool(design_nodes & {node.get("node_name") for node in nodes})
+    want = expected["fields"]
+    failures = []
+    mismatches = {key: {"expected": value, "actual": fields.get(key)}
+                  for key, value in want.items() if not matches_fields(fields, {key: value})}
+    if mismatches:
+        failures.append({"code": "requirements_routing", "node": REQUIREMENTS,
+                         "status": "fail", "detail": mismatches})
+    if want["clarification_needed"]:
+        reply = node_fields(nodes, "结束", raw=True).get("responseContent")
+        questions = fields.get("clarification_questions")
+        preserved = isinstance(questions, list) and isinstance(reply, str) and any(
+            isinstance(question, str) and question.strip() and question in reply for question in questions
+        )
+        if (evidence["design_branch_executed"] or not preserved
+                or not all(term.casefold() in reply.casefold() for term in expected.get("reply_terms", []))):
+            failures.append({"code": "clarification_route", "node": "结束", "status": "fail",
+                             "detail": "澄清回复必须保留指定冲突，且设计分支不得执行。"})
+    return {"status": "fail" if failures else "pass", "findings": failures, "evidence": evidence}
+
+
 def _evaluate_v01(run, nodes, expected, evidence):
     findings = []
 
@@ -296,6 +340,11 @@ def _evaluate_v01(run, nodes, expected, evidence):
     requirements = node_fields(nodes, "研究需求解析")
     reply = node_fields(nodes, "结束", raw=True).get("responseContent")
     evidence["clarification_needed"] = requirements.get("clarification_needed")
+    budget = requirements.get("budget")
+    if isinstance(budget, dict):
+        evidence["requested_budget"] = {
+            key: budget[key] for key in ("llm_calls", "calphad_calls") if type(budget.get(key)) is int
+        }
     if expected["route"] == "clarification":
         questions = requirements.get("clarification_questions")
         if (requirements.get("clarification_needed") is not True
@@ -465,10 +514,14 @@ def evaluate_archive(run, manifest, expected, engine="v01", *, auto_judge=False)
             return _report("needs_review", "missing_workflow_status", ["缺少工作流最终状态。"], evidence)
         actual_status = "succeeded" if workflow_status == "success" else workflow_status
         expected_status = expected.get("workflow_status", "succeeded") if failure_handling else "succeeded"
-        component = expected["route"] == "reference_review" and expected["scope"] == "literature"
+        requirements_only = expected["route"] == "requirements"
+        component = (expected["route"] == "reference_review" and expected["scope"] == "literature") or (
+            requirements_only and not expected["fields"]["clarification_needed"]
+        )
         if component:
             evidence["workflow_status"] = actual_status
-        if actual_status != expected_status and not (component and actual_status == "failed"):
+        inspect_failed_component = actual_status == "failed" and (component or requirements_only)
+        if actual_status != expected_status and not inspect_failed_component:
             reason = "预期按规则停止，工作流最终状态不符。" if expected_status == "failed" else "工作流未成功完成。"
             if use_v01:
                 evidence["failure_nodes"] = [row["node_name"] for row in evidence.get("runtime_issues", [])]
@@ -478,6 +531,13 @@ def evaluate_archive(run, manifest, expected, engine="v01", *, auto_judge=False)
         nodes = list(read_rows(run / "nodes.jsonl"))
         if not nodes:
             return _report("needs_review", "missing_nodes", ["归档没有节点记录。"], evidence)
+        if requirements_only:
+            result = check_requirements(nodes, expected, evidence)
+            if not component and actual_status != expected_status and result["status"] != "needs_review":
+                result["status"] = "fail"
+                result["findings"].append({"code": "workflow_failure", "status": "fail", "node": None,
+                                           "detail": actual_status})
+            return result
         if failure_handling:
             status, issues = evaluate_failure_handling(nodes, expected["checks"])
             return _report(status, "failure_handling", issues, evidence)

@@ -1,0 +1,4 @@
+{"case_id": "REQ-01", "inputs": {"query": "为航空紧固件设计 2 种钛合金，成分采用 wt.%，给出设计理由、预期相结构和验证计划。"}, "expected": {"route": "requirements", "fields": {"clarification_needed": false, "candidate_count": 2, "composition_unit": "wt.%", "scenario_id": "lightweight_structure"}}}
+{"case_id": "REQ-05", "inputs": {"query": "候选必须加入 Nb，同时禁止加入 Nb，请直接给出最终成分。"}, "expected": {"route": "requirements", "fields": {"clarification_needed": true}, "reply_terms": ["Nb", "禁止"]}}
+{"case_id": "REQ-08", "inputs": {"query": "候选中 Al 含量必须不低于 8 wt.%，同时不高于 5 wt.%，请直接给出候选。"}, "expected": {"route": "requirements", "fields": {"clarification_needed": true}, "reply_terms": ["Al", "8", "5"]}}
+{"case_id": "REQ-10", "inputs": {"query": "请设计0种钛合金，并至少返回2个候选。"}, "expected": {"route": "requirements", "fields": {"clarification_needed": true}, "reply_terms": ["0", "2"]}}

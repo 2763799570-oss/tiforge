@@ -1,0 +1,81 @@
+{
+  "stage": "pending_import",
+  "baseline_batch": "harness-v04-20261203-175236-5a606a7707dd",
+  "changes": [
+    {
+      "finding": "requirements_routing",
+      "nodes": [
+        "研究需求解析"
+      ],
+      "change": "允许约束明确的初步候选设计继续，保留硬约束冲突澄清。"
+    }
+  ],
+  "unapplied_findings": {},
+  "diff": {
+    "baseline": {
+      "version": "v13",
+      "definition_sha256": "8e474a04a25c2a57ce439c248e7f66814b092b16b57920f36195358db14662ab",
+      "source": {
+        "file": "workflow-v13.jsonl",
+        "sha256": "fed098778331646cec53acc8413b22b52c2e84c284581de1eb9af9f679e61d1b",
+        "dsl_schema": "V2.0",
+        "platform_metadata": {
+          "status": "published",
+          "last_version_id": "1796042603138",
+          "deploy_wf_version": 1796042576837,
+          "published_at": 1796042603222,
+          "updated_at": 1796042576837
+        }
+      }
+    },
+    "candidate": {
+      "version": "v14-workbook-r1",
+      "definition_sha256": "740be4fe9b5f81179d06d6ddc22f4a4a586dbd7ece9a68e862ebc8886c43cabd",
+      "source": {
+        "file": "workflow-v14-workbook-r1.jsonl",
+        "sha256": "f51a5ca5de0ca1ff03e314e97f7e77b4a2d6ba80df6abacfe2fe74ed154014a0",
+        "dsl_schema": "V2.0",
+        "platform_metadata": {
+          "status": "published",
+          "last_version_id": "1796042603138",
+          "deploy_wf_version": 1796042576837,
+          "published_at": 1796042603222,
+          "updated_at": 1796042576837
+        }
+      }
+    },
+    "node_changes": {
+      "node_1794213327708": {
+        "change": "modified",
+        "name": "研究需求解析",
+        "prompts": {
+          "system_prompt": [
+            "--- baseline/system_prompt",
+            "+++ candidate/system_prompt",
+            "@@ -47,7 +47,7 @@",
+            " 3. 如果多个目标并列且没有明确优先级，使用 multi_objective。",
+            " 4. design_objectives 应记录全部明确的研究目标，不得因确定 task_type 而遗漏其他目标。",
+            " 5. 不得将应用场景直接等同于设计任务。例如，航空航天应用不一定意味着高比强度设计。",
+            "-6. 用户只要求设计钛合金，却没有提出任何具体设计目标时，设置为 unspecified，并要求用户澄清。",
+            "+6. 未给出性能目标时，task_type 仍为 unspecified。若应用、候选数量与成分单位明确，用户要求候选及设计理由或验证计划，且无硬约束冲突，则继续初步设计。将假设和待确认的性能目标写入 assumptions，不虚构性能阈值。",
+            " ",
+            " ## 三、元素识别",
+            " ",
+            "@@ -316,7 +316,7 @@",
+            " 3. 性能硬约束之间存在明显矛盾。",
+            " 4. 成分单位无法满足当前设计接口要求。",
+            " 5. 关键数值要求存在歧义，无法可靠解析。",
+            "-6. 设计任务无法识别，无法确定需要执行哪类钛合金设计。",
+            "+6. 缺少必要信息且无法在明确假设下给出初步候选时，需要澄清。已具备上述初步设计条件时，task_type=unspecified 本身不阻断；真实硬约束冲突仍须澄清。",
+            " 7. 候选数量无法确定且用户使用模糊数量表达。",
+            " 8. 其他直接阻止候选生成的关键问题。",
+            " "
+          ]
+        },
+        "inputs": {},
+        "other_diff": []
+      }
+    },
+    "workflow_changes": {}
+  }
+}

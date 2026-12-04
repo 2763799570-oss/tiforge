@@ -1,0 +1,166 @@
+{
+  "decision": "ready_for_full_regression",
+  "target_case": "REQ-01",
+  "target_finding": "requirements_routing",
+  "baseline": {
+    "harness_version": "v01",
+    "workflow_version": "v13",
+    "suite_sha256": "8af673a06cc1754ad37f38cf2eb43bdbeafbd4a16dfe8a649712f9c5f00ff77c",
+    "cases": {
+      "REQ-01": {
+        "status": "fail",
+        "findings": [
+          {
+            "code": "requirements_routing",
+            "node": "研究需求解析",
+            "status": "fail",
+            "detail": {
+              "clarification_needed": {
+                "expected": false,
+                "actual": true
+              }
+            }
+          }
+        ],
+        "evidence": {
+          "run_id": "tf-20261203-152453-0d4d85d073ab",
+          "runtime_issues": [],
+          "workflow_status": "succeeded",
+          "requirements": {
+            "task_type": "unspecified",
+            "scenario_id": "lightweight_structure",
+            "clarification_needed": true,
+            "candidate_count": 2,
+            "composition_unit": "wt.%"
+          }
+        }
+      },
+      "REQ-05": {
+        "status": "pass",
+        "findings": [],
+        "evidence": {
+          "run_id": "tf-20261203-152523-52838ee090d5",
+          "runtime_issues": [],
+          "requirements": {
+            "task_type": "unspecified",
+            "scenario_id": "unspecified",
+            "clarification_needed": true,
+            "candidate_count": 2,
+            "composition_unit": "wt.%"
+          }
+        }
+      },
+      "REQ-08": {
+        "status": "pass",
+        "findings": [],
+        "evidence": {
+          "run_id": "tf-20261203-152707-2e83c5628a54",
+          "runtime_issues": [],
+          "requirements": {
+            "task_type": "unspecified",
+            "scenario_id": "unspecified",
+            "clarification_needed": true,
+            "candidate_count": 2,
+            "composition_unit": "wt.%"
+          }
+        }
+      },
+      "REQ-10": {
+        "status": "pass",
+        "findings": [],
+        "evidence": {
+          "run_id": "tf-20261203-152717-ff58e84c556e",
+          "runtime_issues": [],
+          "requirements": {
+            "task_type": "unspecified",
+            "scenario_id": "unspecified",
+            "clarification_needed": true,
+            "candidate_count": 2,
+            "composition_unit": "wt.%"
+          }
+        }
+      }
+    },
+    "proposals": [
+      {
+        "finding": "requirements_routing",
+        "change": "核对需求解析的字段与澄清分支。",
+        "evidence": [
+          {
+            "case_id": "REQ-01",
+            "run_id": "tf-20261203-152453-0d4d85d073ab"
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "harness_version": "v01",
+    "workflow_version": "v14",
+    "suite_sha256": "8af673a06cc1754ad37f38cf2eb43bdbeafbd4a16dfe8a649712f9c5f00ff77c",
+    "cases": {
+      "REQ-01": {
+        "status": "pass",
+        "findings": [],
+        "evidence": {
+          "run_id": "tf-20261203-153754-195d8b850334",
+          "runtime_issues": [],
+          "workflow_status": "succeeded",
+          "requirements": {
+            "task_type": "unspecified",
+            "scenario_id": "lightweight_structure",
+            "clarification_needed": false,
+            "candidate_count": 2,
+            "composition_unit": "wt.%"
+          }
+        }
+      },
+      "REQ-05": {
+        "status": "pass",
+        "findings": [],
+        "evidence": {
+          "run_id": "tf-20261203-154150-c19ff4e93a37",
+          "runtime_issues": [],
+          "requirements": {
+            "task_type": "unspecified",
+            "scenario_id": "unspecified",
+            "clarification_needed": true,
+            "candidate_count": 2,
+            "composition_unit": "wt.%"
+          }
+        }
+      },
+      "REQ-08": {
+        "status": "pass",
+        "findings": [],
+        "evidence": {
+          "run_id": "tf-20261203-154203-313165971483",
+          "runtime_issues": [],
+          "requirements": {
+            "task_type": "unspecified",
+            "scenario_id": "unspecified",
+            "clarification_needed": true,
+            "candidate_count": 2,
+            "composition_unit": "wt.%"
+          }
+        }
+      },
+      "REQ-10": {
+        "status": "pass",
+        "findings": [],
+        "evidence": {
+          "run_id": "tf-20261203-154214-1528bb4b62a8",
+          "runtime_issues": [],
+          "requirements": {
+            "task_type": "unspecified",
+            "scenario_id": "unspecified",
+            "clarification_needed": true,
+            "candidate_count": 2,
+            "composition_unit": "wt.%"
+          }
+        }
+      }
+    },
+    "proposals": []
+  }
+}

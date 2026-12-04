@@ -29,6 +29,7 @@ PROPOSALS = {
     "planning_handoff": "核对候选设计、守门和审查到实验规划的字段绑定。",
     "planning_output": "检查实验规划的逐候选输出及状态映射。",
     "planning_reply": "核对实验规划摘要到最终回复的传递。",
+    "requirements_routing": "核对需求解析的字段与澄清分支。",
     "clarification_route": "核对澄清判断到最终回复的输出路径。",
 }
 

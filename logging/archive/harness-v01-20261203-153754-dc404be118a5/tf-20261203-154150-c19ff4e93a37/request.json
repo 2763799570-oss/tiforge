@@ -1,0 +1,14 @@
+{
+  "project_name": "TiForge",
+  "task_system": "titanium_alloy",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "REQ-05",
+  "session_id": "1b600fbc-16bd-4104-a550-507663c87e92",
+  "request_id": "81837297-aae5-4b36-97ef-63d4d7d79885",
+  "requested_at": "2026-12-03T15:41:50.328057+08:00",
+  "inputs": {
+    "query": "候选必须加入 Nb，同时禁止加入 Nb，请直接给出最终成分。"
+  }
+}

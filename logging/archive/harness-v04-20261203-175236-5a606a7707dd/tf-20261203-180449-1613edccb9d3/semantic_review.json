@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "3de8012a9fef056a9977c03b070eecdce4dab876713c454e9adcd07b7ad3a1a5",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选仅将低模量β相作为设计意图，明确未计算或实测弹性模量；β相稳定性、相平衡、密度、成本、新颖性等守门均为needs_review或flagged；Ti001为初步候选、review_required=true，仅作待复核线索。关键推断缺乏定量依据，不能确认低模量或β相达标，故待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "该组合仅表达低模量β相设计意图，未计算或实测本候选的弹性模量。",
+      "source": "literature/0/record_id",
+      "evidence_quote": "Ti001"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选引用Ti001（DOI:10.3390/ma17235828）作为Ti-Nb-Zr-Ta-O β合金体系与低模量线索，但该记录data_status为初步候选、review_required=true，文献状态needs_review；原文铸态样品性能不能外推到本候选，引用仅书目与体系线索，支持力度无法确定。",
+      "claim_field": "design_rationale",
+      "claim_quote": "参考文献记录Ti001（DOI:10.3390/ma17235828，原样品工艺状态：铸态），其Ti-Nb-Zr-Ta-O β合金体系与低模量相关测试线索支持本候选选择Ti-Nb-Zr-Ta-O体系、以β相为组织设计参考，并支持避免V、Al、Ni。",
+      "source": "literature/0/record_id",
+      "evidence_quote": "Ti001"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选将降低Nb、提高Zr和Ta作为成分设计假设，明确未计算或实测弹性模量；Zr/Ta变化对β相稳定性和低模量的影响未验证，相关守门均为needs_review或flagged，关键推断缺乏定量依据，故待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "该组合仅作为成分设计假设，未计算或实测本候选的弹性模量。",
+      "source": "literature/0/record_id",
+      "evidence_quote": "Ti001"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选引用Ti001（DOI:10.3390/ma17235828）支持Ti-Nb-Zr-Ta-O体系选择，但该记录为初步候选、review_required=true，且候选明确不外推其成分与性能；此外NOVELTY最近参考为Ti016（DOI:10.3390/met12020248），与候选引用记录不同，引用支持力度无法确定。",
+      "claim_field": "design_rationale",
+      "claim_quote": "参考文献记录Ti001（DOI:10.3390/ma17235828，原样品工艺状态：铸态）支持选用Ti-Nb-Zr-Ta-O β合金体系并避免V、Al、Ni；该记录data_status为初步候选、review_required=true，文献状态needs_review，仅作待复核线索。",
+      "source": "literature/0/record_id",
+      "evidence_quote": "Ti001"
+    }
+  ]
+}

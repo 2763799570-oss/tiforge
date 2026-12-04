@@ -3,7 +3,7 @@
 import argparse
 
 from .core import candidate, outer, propose, regress, snapshot
-from .engine import v00, v01, v02, v03
+from .engine import v00, v01, v02, v03, v04
 
 
 def main():
@@ -18,6 +18,7 @@ def main():
     regress.configure(versions.add_parser("regress", help="复跑低模量用例并保存版本差异与改进报告"))
     v02.configure(versions.add_parser("v02", help="三步执行 Harness 外环"))
     v03.configure(versions.add_parser("v03", help="分级回归、批准及回退的三步外环"))
+    v04.configure(versions.add_parser("v04", help="合并基线与候选生成的两步外环"))
     args = parser.parse_args()
     return args.run(args, parser)
 

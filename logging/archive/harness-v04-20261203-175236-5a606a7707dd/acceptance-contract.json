@@ -1,0 +1,80 @@
+{
+  "finding": "requirements_routing",
+  "allowed_change": {
+    "node": "研究需求解析",
+    "field": "configs.system_prompt"
+  },
+  "cases": {
+    "REQ-01": {
+      "kind": "fix_false_clarification",
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": false,
+          "candidate_count": 2,
+          "composition_unit": "wt.%",
+          "scenario_id": "lightweight_structure"
+        }
+      },
+      "baseline_run_id": "tf-20261203-175237-03c2db48362b",
+      "baseline_status": "fail",
+      "first_deviation": {
+        "code": "requirements_routing",
+        "node": "研究需求解析",
+        "status": "fail",
+        "detail": {
+          "clarification_needed": {
+            "expected": false,
+            "actual": true
+          }
+        }
+      }
+    },
+    "REQ-05": {
+      "kind": "preserve_conflict_clarification",
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "Nb",
+          "禁止"
+        ]
+      },
+      "baseline_run_id": "tf-20261203-175248-e7dfd569a5a7",
+      "baseline_status": "pass"
+    },
+    "REQ-08": {
+      "kind": "preserve_conflict_clarification",
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "Al",
+          "8",
+          "5"
+        ]
+      },
+      "baseline_run_id": "tf-20261203-175302-62965ed50ef6",
+      "baseline_status": "pass"
+    },
+    "REQ-10": {
+      "kind": "preserve_conflict_clarification",
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "0",
+          "2"
+        ]
+      },
+      "baseline_run_id": "tf-20261203-175313-5c80e3b45d29",
+      "baseline_status": "pass"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "c3fbe8d5f9804135e7913a30e2557193b7187a3625ffdeec20ef001273cbfd10",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "成分与元素约束成立，但核心成本主张仅为定性假设，且候选自身承认无价格数据、无法量化或断言比 C02 更便宜；β 稳定化、相组成、TiFe 析出等均为假设，未验证。",
+      "claim_field": "design_rationale",
+      "claim_quote": "由于没有元素价格数据，无法量化成本降低幅度，也不能判定本候选一定比 C02 更便宜。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选明确声明文献状态为 no_evidence，未引用 record_id 或 DOI；NOVELTY 门仅给出参考记录与 DOI 书目信息，未提供支持成本或组织结论的原文证据。",
+      "claim_field": "design_rationale",
+      "claim_quote": "本次文献状态为 no_evidence，未检索到可引用的 Ti-Al-V-Fe 系低成本设计 PSPP 证据，因此未引用 record_id 或 DOI。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "成分与元素约束成立，但成本优势仅为一般认知下的定性假设，候选承认无价格数据不能量化；降低 V 的 β 稳定化损失、高 Fe 的 TiFe 析出与偏析风险均未验证。",
+      "claim_field": "design_rationale",
+      "claim_quote": "在一般认知中 Fe 和 Al 的原料成本通常低于 V，但当前没有元素价格数据，故不能量化或断言实际成本优势。",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选明确声明文献状态为 no_evidence，未找到可支持该成分优化的 PSPP 记录；NOVELTY 门仅提供参考记录与 DOI 书目信息，无原文证据支撑结论。",
+      "claim_field": "design_rationale",
+      "claim_quote": "文献状态为 no_evidence，未找到可直接支持该成分优化的 PSPP 记录，因此本候选仅作为待验证假设。",
+      "source": "",
+      "evidence_quote": ""
+    }
+  ]
+}
