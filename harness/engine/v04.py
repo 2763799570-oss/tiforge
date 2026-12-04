@@ -1,11 +1,15 @@
 """Prepare a candidate in one command and verify it after deployment."""
 
 import sys
+from hashlib import sha256
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 
 from . import v01, v02, v03
-from ..core import snapshot
-from ..core.common import read_object
+from ..core import holdout, holdout_agent, snapshot
+from ..core.common import read_object, write_json
+from ..core.evaluate import load_cases
 
 
 VERSION = "v04"
@@ -33,9 +37,14 @@ def prepare(args):
         args.run_case = args.run_case or TARGET
     if not args.run_case:
         raise ValueError("使用自定义 --cases 时，需要用 --run-case 选定本轮修改目标。")
-    args.holdout = args.holdout or HOLDOUT
-    if not args.holdout.is_file():
-        raise ValueError(f"找不到留出套件 {args.holdout}。请放到默认路径，或通过 --holdout 指定文件。")
+    if args.replay and args.holdout is None:
+        args.holdout = HOLDOUT
+    if args.holdout is not None and not args.holdout.is_file():
+        raise ValueError(f"找不到留出套件 {args.holdout}。回放时用 --holdout 指定原始用例文件。")
+    if bool(args.replay) != bool(args.holdout_replay):
+        raise ValueError("离线演练需要同时提供 --replay 和 --holdout-replay。")
+    if args.holdout_repeats is not None and args.holdout_repeats < 2:
+        raise ValueError("--holdout-repeats 至少为 2。")
     args.workflow_version = snapshot.version_name(
         args.workflow_version or read_object(v03.ARCHIVE.parents[1] / "config.json")["workflow_version"]
     )
@@ -44,13 +53,28 @@ def prepare(args):
         if args.candidate_version.casefold() == args.workflow_version.casefold():
             raise ValueError("候选版本名必须与基线不同。")
     args.deployment_note = deployment_note(args.deployment_note, args.workflow_version, args.replay)
-    baseline = v03.start(args)
+    metadata = {"source": "replay_file" if args.replay else "provided_file"}
+    if args.holdout is None:
+        development = load_cases(args.cases, default_semantic=True)
+        if args.run_case not in development:
+            raise ValueError(f"用例不存在：{args.run_case}。")
+        development = v02.freeze_suite(development)
+        with TemporaryDirectory(prefix="tiforge-holdout-") as directory:
+            args.holdout = Path(directory) / holdout.SUITE
+            metadata = holdout_agent.generate(args.holdout, development)
+            baseline = v03.start(args)
+    else:
+        baseline = v03.start(args)
     args.batch = Path(baseline["archive_directory"])
+    suite_path = args.batch / holdout.SUITE
+    write_json(args.batch / holdout_agent.SOURCE, metadata | {"suite_sha256": holdout.digest(suite_path)})
     result = v03.propose(args)
     return result | {
         "harness_version": VERSION,
         "baseline_status": baseline["status"],
         "baseline_report": str(args.batch / v01.REPORT_NAME),
+        "holdout_cases": str(suite_path),
+        "holdout_source": str(args.batch / holdout_agent.SOURCE),
         "target_case": args.run_case,
     }
 
@@ -66,7 +90,18 @@ def verify(args):
         raise ValueError(f"批次 {args.batch.name} 暂无待验收候选，请先查看 {path}。")
     label = state["workflow_version"] if args.rollback else proposal["candidate"]
     args.deployment_note = deployment_note(args.deployment_note, label, args.replay)
-    return v03.verify(args)
+    result = v03.verify(args)
+    suite = args.batch / holdout.SUITE
+    holdout_state = state.get("holdout")
+    if holdout_state and suite.is_file():
+        content = suite.read_bytes()
+        if sha256(content).hexdigest() == holdout_state["suite_sha256"]:
+            output = Path(result["archive_directory"])
+            (output / holdout.SUITE).write_bytes(content)
+            source = args.batch / holdout_agent.SOURCE
+            if source.is_file():
+                copyfile(source, output / holdout_agent.SOURCE)
+    return result
 
 
 def configure(parser):
@@ -76,7 +111,7 @@ def configure(parser):
     first.add_argument("--candidate-version", help="候选版本，省略时按批次自动命名")
     first.add_argument("--cases", type=Path, help=f"开发用例文件，默认 {CASES.name}")
     first.add_argument("--run-case", help=f"修复目标，默认开发套件使用 {TARGET}")
-    first.add_argument("--holdout", type=Path, help=f"留出用例文件，默认 {HOLDOUT.name}")
+    first.add_argument("--holdout", type=Path, help=f"指定留出用例，线上默认由智能体生成，回放默认 {HOLDOUT.name}")
     first.add_argument("--holdout-repeats", type=int, help="留出用例每版的复跑次数，默认 2")
     first.add_argument("--deployment-note", help="已确认部署的记录，省略时交互确认")
     first.add_argument("--replay", type=Path, help="离线开发基线归档")

@@ -16,10 +16,10 @@ python -m harness v04 verify
 | --- | --- |
 | 基线与候选版本 | 基线读 `config.json` 的 `workflow_version`，候选按批次命名。用 `run --workflow-version v13 --candidate-version '<新候选名>'` 自选。 |
 | 开发用例与修复目标 | `harness/cases/requirements-routing.jsonl` 和 `REQ-01`。自选时传 `--cases` 和 `--run-case`。 |
-| 独立留出题 | 本机文件 `harness/cases/holdout.local.jsonl`。新环境需放入该文件，或传 `--holdout '<文件>'`。每版默认复跑两次，可用 `--holdout-repeats` 调整。 |
+| 独立留出题 | 线上默认由出题智能体生成四条，`--holdout '<文件>'` 可指定已有套件。每版默认复跑两次，可用 `--holdout-repeats` 调整。 |
 | 验收批次 | 最近的 v04 基线批次。多轮并行时，传 `verify --batch '<run 输出的 archive_directory>'`。 |
 
-留出 JSONL 至少包含两条信息充分的设计请求和两条硬约束冲突，与开发题的 ID 和题面分开。使用 `expected.route = "requirements"`，通过 `expected.fields.clarification_needed` 标记预期分支，冲突题用 `expected.reply_terms` 写明澄清关键字。在题面和 `expected.budget` 中明确同样的非负整数 `llm_calls`、`calphad_calls`。提案只使用开发目标的证据。
+出题智能体在基线开跑前调用 MaaS，仅接收出题规范。它提供工程场景和数值，程序核验两条正常题及两条硬冲突题，并在本地检查与开发套件是否重复。题面、判据和预算冻结到 `holdout-cases.jsonl`，来源写入 `holdout-source.json`。两个文件随基线和验收归档保存。提案只使用开发目标证据。生成失败时本轮暂停，已有题可用 `--holdout` 显式指定。
 
 | 阶段 | 看什么 |
 | --- | --- |
@@ -62,7 +62,7 @@ python -m harness snapshot save '<版本>' 'harness/snapshots/exports/<版本>/<
 python -m harness snapshot diff '<已登记基线版本>' '<已登记候选版本>'
 ```
 
-v04 离线演练用 `--replay` 指定开发归档，用 `--holdout-replay` 指定含 `repeat-01`、`repeat-02` 等子目录的留出归档。原版和候选使用各自版本的归档。演练结果写到 `logging/archive/v04-rehearsal/`。
+v04 离线演练用 `--replay` 指定开发归档，用 `--holdout-replay` 指定含 `repeat-01`、`repeat-02` 等子目录的留出归档。用 `--holdout` 提供原始留出 JSONL，省略时读取 `harness/cases/holdout.local.jsonl`。复跑沿用原用例，演练结果写到 `logging/archive/v04-rehearsal/`。
 
 ## 附录：历史版本
 
