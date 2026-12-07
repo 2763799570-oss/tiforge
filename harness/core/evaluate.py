@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 
 from .. import semantic
-from . import common, reference_review
+from . import common, phase, reference_review
 from .common import check_composition, load_run, node_fields, read_rows
 
-EVALUATION_VERSION = "6"
+EVALUATION_VERSION = "7"
 FAILURE_TYPES = {
     "hard_constraint_violation",
     "out_of_domain",
@@ -24,12 +24,33 @@ LITERATURE = "文献知识提取"
 DESIGN = "候选材料设计"
 GATE = "材料成分约束检查"
 GATE_V2 = "材料成分约束检查v2"
+GATE_V15 = "钛合金守门"
+GATE_NODES = (GATE_V15, GATE_V2, GATE)
 REVIEW = "候选方案审查"
 PLANNING = "实验规划"
 FORMAT_REPLY = "整理输出结果"
 GATE_OUTCOMES = {"pass": "gate_passed", "reject": "gate_rejected", "needs_review": "gate_pending"}
+DESIGN_NODES = {LITERATURE, DESIGN, "选择物理守门场景", *GATE_NODES, phase.CALCULATION, phase.LOOP, REVIEW, PLANNING}
+
+
+def gate_node(names):
+    return next((name for name in GATE_NODES if name in names), GATE)
+
 
 def validate_expected(expected, case_id):
+    for field in ("gate_rejections", "phase_statuses"):
+        if field in expected and expected.get("route") != "design":
+            raise ValueError(f"{case_id} 的 {field} 仅适用于设计用例。")
+    rejection = expected.get("gate_rejections", [])
+    if (not isinstance(rejection, list)
+            or any(not isinstance(key, str) or not key.strip() for key in rejection)
+            or len(set(rejection)) != len(rejection)):
+        raise ValueError(f"{case_id} 的 gate_rejections 必须是无重复的候选编号数组。")
+    phases = expected.get("phase_statuses", {})
+    if (not isinstance(phases, dict)
+            or any(not isinstance(key, str) or not key.strip() or not isinstance(status, str)
+                   or status not in phase.RESULT_STATUSES for key, status in phases.items())):
+        raise ValueError(f"{case_id} 的 phase_statuses 必须按候选编号声明预期的计算状态。")
     if expected.get("route") == "requirements":
         fields = expected.get("fields")
         terms = expected.get("reply_terms", [])
@@ -299,8 +320,7 @@ def check_requirements(nodes, expected, evidence):
         evidence["requested_budget"] = {
             key: budget[key] for key in ("llm_calls", "calphad_calls") if type(budget.get(key)) is int
         }
-    design_nodes = {LITERATURE, DESIGN, "选择物理守门场景", GATE, GATE_V2, REVIEW, PLANNING}
-    evidence["design_branch_executed"] = bool(design_nodes & {node.get("node_name") for node in nodes})
+    evidence["design_branch_executed"] = bool(DESIGN_NODES & {node.get("node_name") for node in nodes})
     want = expected["fields"]
     failures = []
     mismatches = {key: {"expected": value, "actual": fields.get(key)}
@@ -348,7 +368,7 @@ def _evaluate_v01(run, nodes, expected, evidence):
     if expected["route"] == "clarification":
         questions = requirements.get("clarification_questions")
         if (requirements.get("clarification_needed") is not True
-                or set(executed) & {LITERATURE, DESIGN, GATE, GATE_V2, REVIEW, PLANNING}
+                or set(executed) & DESIGN_NODES
                 or not isinstance(reply, str) or not isinstance(questions, list)
                 or not any(isinstance(q, str) and q.strip() and q in reply for q in questions)):
             note("clarification_route", "研究需求解析", "应回传澄清问题并停止后续设计链路。")
@@ -406,11 +426,15 @@ def _evaluate_v01(run, nodes, expected, evidence):
         return result()
     allowed = set(expected["allowed_elements"])
     evidence["compositions"] = {key: row.get("composition_wt_pct") for key, row in candidates.items()}
-    invalid = [key for key, value in evidence["compositions"].items() if not check_composition(value, allowed)]
+    expected_rejections = set(expected.get("gate_rejections", ()))
+    invalid = [
+        key for key, value in evidence["compositions"].items()
+        if key not in expected_rejections and not check_composition(value, allowed)
+    ]
     if invalid:
         note("candidate_composition", DESIGN, {"invalid_candidate_ids": invalid})
 
-    gate_name = GATE_V2 if GATE_V2 in executed else GATE
+    gate_name = gate_node(executed)
     gate = node_fields(nodes, gate_name)
     decisions = by_candidate(gate.get("candidate_decisions"))
     checks = gate.get("physical_checks")
@@ -425,9 +449,10 @@ def _evaluate_v01(run, nodes, expected, evidence):
         for key in ("call_id", "profile_version", "profile_sha256", "profile_purpose"):
             if key in gate:
                 evidence[f"gate_{key}"] = gate[key]
-        rejection = [key for key, state in states.items() if state == "reject"]
-        if rejection:
-            note("gate_rejected", gate_name, {"candidate_ids": rejection})
+        rejection = {key for key, state in states.items() if state == "reject"}
+        if rejection != expected_rejections:
+            note("gate_rejected", gate_name, {"candidate_ids": sorted(rejection - expected_rejections),
+                                             "missing_expected_rejections": sorted(expected_rejections - rejection)})
         valid_states = all(isinstance(state, str) and state in GATE_OUTCOMES for state in states.values())
         if not valid_states or gate.get("all_passed") is not all(state == "pass" for state in states.values()):
             note("gate_alignment", gate_name, "逐候选状态与汇总结果不一致或缺失。")
@@ -460,6 +485,7 @@ def _evaluate_v01(run, nodes, expected, evidence):
         check_planning(nodes, executed, requirements, candidates, decisions, gate_name, gate,
                        expected["planning"], reply, evidence, note)
 
+    composition_checks = {}
     if isinstance(checks, list):
         evidence["physical_checks"] = []
         for row in checks:
@@ -471,13 +497,22 @@ def _evaluate_v01(run, nodes, expected, evidence):
             evidence["physical_checks"].append(check)
         composition_checks = by_candidate([
             row for row in checks if isinstance(row, dict) and row.get("rule_id") == "COMPOSITION"
-        ])
-        if not composition_checks or composition_checks.keys() != candidates.keys() or any(
-            row.get("status") != "pass" for row in composition_checks.values()
+        ]) or {}
+        if composition_checks.keys() != candidates.keys() or any(
+            row.get("status") != "pass" for key, row in composition_checks.items() if key not in expected_rejections
         ):
             note("gate_alignment", gate_name, "基础成分规则缺失或未通过。")
     else:
         note("gate_alignment", gate_name, "缺少逐规则检查结果。", "needs_review")
+    if gate_name == GATE_V15 or phase.CALCULATION in executed or "phase_statuses" in expected:
+        phase.check(run, nodes, requirements, candidates, decisions, composition_checks, expected, evidence, note)
+    if gate_name == GATE_V15 and (run / "request.json").is_file():
+        from . import constraint_scope
+
+        query = common.read_object(run / "request.json").get("inputs", {}).get("query")
+        detail = constraint_scope.detect(nodes, query)
+        if detail:
+            note(constraint_scope.FINDING, REQUIREMENTS, detail)
     return result()
 
 
@@ -533,6 +568,16 @@ def evaluate_archive(run, manifest, expected, engine="v01", *, auto_judge=False)
             return _report("needs_review", "missing_nodes", ["归档没有节点记录。"], evidence)
         if requirements_only:
             result = check_requirements(nodes, expected, evidence)
+            if not expected["fields"]["clarification_needed"] and any(
+                node.get("node_name") in (GATE_V15, phase.CALCULATION, phase.LOOP) for node in nodes
+            ):
+                def note(code, node, detail, status="fail"):
+                    result["findings"].append({"code": code, "node": node, "detail": detail, "status": status})
+                    if status == "fail" or result["status"] == "pass":
+                        result["status"] = status
+
+                phase.check_budget(run, nodes, evidence.get("requested_budget"), evidence, note,
+                                   expected_limit=expected.get("budget", {}).get("calphad_calls"))
             if not component and actual_status != expected_status and result["status"] != "needs_review":
                 result["status"] = "fail"
                 result["findings"].append({"code": "workflow_failure", "status": "fail", "node": None,
@@ -584,16 +629,20 @@ def evaluate_archive(run, manifest, expected, engine="v01", *, auto_judge=False)
         return _report("needs_review", "unreadable_evidence", [str(exc)], evidence)
 
 
-def evaluate_run(run, manifest, expected, engine="v01"):
-    """Return the status and issues used by the single-run CLI."""
-    result = evaluate_archive(run, manifest, expected, engine)
+def result_issues(result, expected, engine):
     findings = result["findings"]
     details_only = engine == "v00" or expected["route"] == "failure_handling"
     if findings and findings[0]["code"] == "capture_error":
-        return result["status"], ["归档采集失败或不完整。"]
+        return ["归档采集失败或不完整。"]
     if details_only or (findings and findings[0]["code"] in ("missing_workflow_status", "unreadable_evidence")):
-        return result["status"], [finding["detail"] for finding in findings]
-    return result["status"], findings
+        return [finding["detail"] for finding in findings]
+    return findings
+
+
+def evaluate_run(run, manifest, expected, engine="v01"):
+    """Return the status and issues used by the single-run CLI."""
+    result = evaluate_archive(run, manifest, expected, engine)
+    return result["status"], result_issues(result, expected, engine)
 
 
 def main():
@@ -614,10 +663,11 @@ def main():
         composition_result = None
         citation_result = None
         planning_result = None
+        result = evaluate_archive(args.run, manifest, expected, args.engine, auto_judge=not args.offline)
+        status = result["status"]
+        phase_evidence = {key for key in result["evidence"] if key.startswith("phase_")}
         if expected.get("semantic_review") or expected["route"] == "reference_review" or "planning" in expected:
-            result = evaluate_archive(args.run, manifest, expected, args.engine,
-                                      auto_judge=not args.offline)
-            status, issues = result["status"], result["findings"]
+            issues = result["findings"]
             semantic_result = result["evidence"].get("semantic")
             reference_result = result["evidence"].get("reference_check")
             composition_result = result["evidence"].get("rationale_composition")
@@ -627,7 +677,7 @@ def main():
                                    ("gate_input_scenario", "gate_scenario", "planning_states")
                                    if key in result["evidence"]}
         else:
-            status, issues = evaluate_run(args.run, manifest, expected, args.engine)
+            issues = result_issues(result, expected, args.engine)
     except (OSError, ValueError) as exc:
         report = {"status": "needs_review", "issues": [str(exc)]}
     else:
@@ -641,6 +691,9 @@ def main():
             "status": status,
             "issues": issues,
         }
+        if phase_evidence:
+            report["phase"] = {key.removeprefix("phase_"): result["evidence"][key]
+                               for key in sorted(phase_evidence)}
         if planning_result is not None:
             report["planning"] = planning_result
         if citation_result is not None:

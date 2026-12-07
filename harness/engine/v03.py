@@ -16,7 +16,9 @@ BASE = v02.BASELINE_SNAPSHOT
 SNAPSHOTS = snapshot.DIRECTORY
 SCORING = ("core/common.py", "core/evaluate.py", "core/reference_review.py", "semantic.py",
            "core/model_agent.py", "engine/v01.py", "core/regress.py", "engine/v03.py",
-           "core/acceptance.py", "core/holdout.py")
+           "core/acceptance.py", "core/holdout.py", "core/phase.py", "core/constraint_scope.py")
+ARCHIVING = ("normalize_runtime_events.py", "generate_scientific_outcomes.py", "tool_results.py",
+             "diagnose_runs.py")
 PUBLIC_FAILURES = {"capture_error", "missing_workflow_status", "missing_nodes"}
 
 
@@ -26,7 +28,9 @@ def fingerprint(cases):
 
 def evaluator_lock():
     root = Path(__file__).resolve().parents[1]
-    return {name: sha256((root / name).read_bytes()).hexdigest() for name in SCORING}
+    checks = {name: root / name for name in SCORING}
+    checks.update({f"logging/scripts/{name}": root.parent / "logging" / "scripts" / name for name in ARCHIVING})
+    return {name: sha256(path.read_bytes()).hexdigest() for name, path in checks.items()}
 
 
 def llm_models(config):
@@ -208,6 +212,11 @@ def environment_checks(cases, before, after, note, *, allow_route_change=True):
                                  "reason": "budget_changed" if left is not None and right is not None
                                            else "missing_evidence",
                                  "before": left, "after": right})
+        old_phase, new_phase = old.get("phase_environment"), new.get("phase_environment")
+        if old_phase and new_phase and old_phase != new_phase:
+            change = {"case_id": key, "field": "phase_environment", "before": old_phase, "after": new_phase}
+            changes.append(change)
+            blockers.append(change | {"reason": "environment_changed"})
         expected = case["expected"].get("planning", {}).get("gate_scenario")
         route_change = allow_route_change and expected and old.get("gate_scenario") != expected == new.get("gate_scenario")
         for field in ("gate_scenario", "gate_version", "gate_profile_version", "gate_profile_sha256",

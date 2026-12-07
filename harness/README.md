@@ -53,6 +53,19 @@ python -m harness v01 --cases harness/cases/planning.jsonl --run-all --workflow-
 
 需要单跑时，用 `--run-case low-modulus-planning` 或 `--run-case general-reference-planning`。重点看守门场景、候选计划覆盖，以及 `plan_summary` 是否进入最终回复。
 
+### 相平衡计算回归
+
+新版「钛合金守门」及「计算评估」的结构检查随归档评测执行。每个候选按编号对照实际工具调用、循环聚合和审查输入。报告的 `phase_calls` 给出独立调用及循环序号，`phase_states` 和 `phase_environment` 记录计算状态与版本指纹。旧版归档缺少循环调用标识时，评测可从 `raw_events.jsonl` 补取。采集证据不足时，案件标记为待复核。
+
+专用用例可通过 `expected.phase_statuses` 声明逐候选的 `calculated`、`needs_review`、`error` 或 `skipped`，通过 `expected.gate_rejections` 声明应当被守门拒绝的编号。零预算按实际工具调用计数。对于当前 Ti–Nb 二元场景，未请求相平衡、守门拒绝、基础成分检查未通过及超出适用域的候选不得发起计算。
+
+```powershell
+python -m harness v01 --cases harness/cases/phase-equilibrium.jsonl --run-all --workflow-version '<已核对部署标签>'
+python -m harness.evaluate --cases harness/cases/phase-equilibrium.jsonl --run '<对应单次归档目录>' --offline
+```
+
+首次更换守门、计算工具或评分代码后，重新采集外环基线。旧版批次保留原验收指纹。
+
 ### 登记和比较 DSL
 
 先从智果导出原始 DSL，放到 `harness/snapshots/exports/<版本>/`，再执行：

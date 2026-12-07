@@ -110,6 +110,8 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY, *, candidate_versio
         if finding["status"] in {"fail", "needs_review"}
     ]
     for key in sorted({finding["case_id"] for finding in failures if finding["status"] == "fail"}):
+        if any(item["case_id"] == key and item["code"] == constraint_scope.FINDING for item in failures):
+            continue
         run, manifest = runs[key]
         if manifest.get("workflow_status") != "succeeded" or manifest.get("capture_error"):
             continue

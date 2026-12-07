@@ -4,11 +4,10 @@ from decimal import Decimal, InvalidOperation
 import re
 
 from .common import node_fields
-from .evaluate import DESIGN, REQUIREMENTS, by_candidate
+from .evaluate import DESIGN, GATE_V15 as GATE, REQUIREMENTS, by_candidate
 
 
 FINDING = "candidate_composition_constraint_scope"
-GATE = "钛合金守门"
 SOURCE_TARGET = re.compile(
     r"\s*(C\d+)\s*(?:为|[:：])?\s*([A-Z][a-z]?)\s*[:：]?\s*(\d+(?:\.\d+)?)",
     re.ASCII,

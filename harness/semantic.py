@@ -37,8 +37,9 @@ def leaves(value, path):
         yield path, str(value)
 
 
-def design_subjects(nodes):
-    from .core.evaluate import DESIGN, GATE, GATE_V2, LITERATURE, REVIEW, by_candidate
+def design_subjects(nodes, run=None):
+    from .core import phase
+    from .core.evaluate import DESIGN, LITERATURE, REVIEW, by_candidate, gate_node
 
     candidates = by_candidate(node_fields(nodes, DESIGN).get("candidate_list"))
     if not candidates:
@@ -51,8 +52,20 @@ def design_subjects(nodes):
     for index, row in enumerate(records):
         if isinstance(row, dict):
             facts.update(leaves(row, f"literature/{index}"))
-    gate_name = GATE_V2 if any(node.get("node_name") == GATE_V2 for node in nodes) else GATE
-    checks = node_fields(nodes, gate_name).get("physical_checks") or []
+    checks = node_fields(nodes, gate_node({node.get("node_name") for node in nodes})).get("physical_checks") or []
+    calculations = {}
+    calls, complete = phase.read_calls(run, nodes)
+    if complete:
+        for call in calls:
+            outputs = phase.fields(call.get("outputs"))
+            if outputs.get("status") != "calculated":
+                continue
+            try:
+                result = phase.phase_result(outputs)
+            except ValueError:
+                continue
+            if phase.fields(call.get("inputs")).get("candidate_id") == result["candidate_id"]:
+                calculations.setdefault(result["candidate_id"], []).append(result)
     cases = {}
     for cid, candidate in candidates.items():
         claims = {key: candidate[key] for key in ("design_rationale", "expected_phase", "validation_plan")
@@ -63,6 +76,8 @@ def design_subjects(nodes):
         for index, row in enumerate(checks):
             if isinstance(row, dict) and row.get("candidate_id") == cid:
                 evidence.update(leaves(row, f"gate/{index}"))
+        if len(calculations.get(cid, ())) == 1:
+            evidence.update(leaves(calculations[cid][0], "phase_equilibrium"))
         cases[cid] = {"claims": claims, "sources": evidence}
     return cases
 
@@ -73,7 +88,7 @@ def packet_for(run, nodes, expected):
     if reference:
         cases = {expected["scope"]: reference_review.review_subject(nodes, expected)}
     else:
-        cases = design_subjects(nodes)
+        cases = design_subjects(nodes, run)
     request_file = run / "request.json"
     request = read_object(request_file) if request_file.is_file() else {}
     packet = {"run_id": run.name, "case_id": request.get("case_id"), "inputs": request.get("inputs"),

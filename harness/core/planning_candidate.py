@@ -5,7 +5,7 @@ from copy import deepcopy
 
 from . import constraint_scope
 from .candidate import TARGET_NAME, load_baseline, prepare_candidate, publish_candidate
-from .evaluate import DESIGN, FORMAT_REPLY, GATE_V2, PLANNING
+from .evaluate import DESIGN, FORMAT_REPLY, PLANNING, gate_node
 
 
 SCENARIOS = {"low-modulus-beta-preview", "pspp-general-reference"}
@@ -190,9 +190,10 @@ def generate(args, issues):
                     raise ValueError("整理输出结果必须是 Code 节点。")
                 if issue == "planning_gate_scenario":
                     requirements = unique(dsl["nodes"], "name", TARGET_NAME)
-                    gate = unique(dsl["nodes"], "name", GATE_V2)
+                    gate_name = gate_node({node["name"] for node in dsl["nodes"]})
+                    gate = unique(dsl["nodes"], "name", gate_name)
                     route_scenario(dsl, requirements, gate, formatter)
-                    nodes = [TARGET_NAME, ROUTER_NAME, GATE_V2]
+                    nodes = [TARGET_NAME, ROUTER_NAME, gate_name]
                     action = "按 task_type 路由守门场景，并排除已经识别的守门场景说明。"
                 else:
                     planning = unique(dsl["nodes"], "name", PLANNING)

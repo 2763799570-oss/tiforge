@@ -197,6 +197,9 @@ def create_failure_record(run_id, node, archive_ref):
         ),
         "detected_at": datetime.now().isoformat()
     }
+    if node.get("loop_node_id"):
+        record["invoke_id"] = node.get("invoke_id")
+        record["loop_index"] = node.get("loop_index")
     if tool_result:
         record["tool_status"] = tool_status
         record["tool_call_id"] = tool_result.get("call_id")

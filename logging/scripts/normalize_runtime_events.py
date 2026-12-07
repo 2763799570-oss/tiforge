@@ -96,6 +96,48 @@ def get_node_key(data):
     return None
 
 
+def invocation_start(data):
+    value = data.get("start_time") or data.get("startTime")
+    if type(value) is int:
+        return value
+    if isinstance(value, str):
+        try:
+            return int(datetime.fromisoformat(value).timestamp() * 1000)
+        except (ValueError, OverflowError, OSError):
+            return None
+    return None
+
+
+def loop_invocations(events):
+    """Join lifecycle events to the debug messages that identify loop calls."""
+    invocations = {}
+    for event in events:
+        if event.get("event") != "workflow_node_message":
+            continue
+        data = get_data(event)
+        node_id = get_node_key(data)
+        loop_id, index = data.get("loopNodeId"), data.get("loopIndex")
+        if not node_id or not loop_id or type(index) is not int:
+            continue
+        key = (node_id, loop_id, index, data.get("invokeId"))
+        invocations.setdefault(node_id, {}).setdefault(invocation_start(data), set()).add(key)
+    return invocations
+
+
+def node_record_key(data, invocations):
+    node_id = get_node_key(data)
+    if node_id not in invocations:
+        return node_id
+    loop_id, index = data.get("loopNodeId"), data.get("loopIndex")
+    if loop_id and type(index) is int:
+        return (node_id, loop_id, index, data.get("invokeId"))
+    start = invocation_start(data)
+    matches = invocations[node_id].get(start, ())
+    if start is not None and len(matches) == 1:
+        return next(iter(matches))
+    return (node_id, start)
+
+
 def create_node_record(run_id, data):
     return {
         "run_id": run_id,
@@ -143,6 +185,7 @@ def create_node_record(run_id, data):
 def build_nodes(events, run_id):
 
     nodes = {}
+    invocations = loop_invocations(events)
 
     # =====================================================
     # 第一阶段：根据节点生命周期事件建立节点
@@ -161,22 +204,15 @@ def build_nodes(events, run_id):
 
         data = get_data(event)
 
-        node_id = (
-            data.get("node_id")
-            or data.get("componentId")
-        )
+        key = node_record_key(data, invocations)
 
-        if not node_id:
+        if not key:
             continue
 
-        if node_id not in nodes:
+        if key not in nodes:
+            nodes[key] = create_node_record(run_id, data)
 
-            nodes[node_id] = create_node_record(
-                run_id,
-                data
-            )
-
-        record = nodes[node_id]
+        record = nodes[key]
 
         record["event_count"] += 1
 
@@ -278,22 +314,15 @@ def build_nodes(events, run_id):
 
         data = get_data(event)
 
-        node_id = (
-            data.get("node_id")
-            or data.get("componentId")
-        )
+        key = node_record_key(data, invocations)
 
-        if not node_id:
+        if not key:
             continue
 
-        if node_id not in nodes:
+        if key not in nodes:
+            nodes[key] = create_node_record(run_id, data)
 
-            nodes[node_id] = create_node_record(
-                run_id,
-                data
-            )
-
-        record = nodes[node_id]
+        record = nodes[key]
 
         record["event_count"] += 1
 
@@ -357,6 +386,10 @@ def build_nodes(events, run_id):
             record["parent_invoke_id"] = data.get(
                 "parentInvokeId"
             )
+
+        if data.get("loopNodeId"):
+            record["loop_node_id"] = data["loopNodeId"]
+            record["loop_index"] = data.get("loopIndex")
 
     # =====================================================
     # 第三阶段：计算节点耗时
@@ -480,7 +513,9 @@ def normalize_events(events, run_id):
 
             "parent_invoke_id": data.get(
                 "parentInvokeId"
-            )
+            ),
+            "loop_node_id": data.get("loopNodeId"),
+            "loop_index": data.get("loopIndex"),
         })
 
     return normalized
