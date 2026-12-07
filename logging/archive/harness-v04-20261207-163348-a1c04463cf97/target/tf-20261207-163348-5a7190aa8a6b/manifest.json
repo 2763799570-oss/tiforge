@@ -1,0 +1,28 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v16",
+  "harness_version": "v04",
+  "case_id": "v15-binary-two-retry",
+  "session_id": "46f18629-354f-450d-b39e-3111d6c693fa",
+  "request_id": "c43ac428-3d33-4637-bc0a-e0cf402dfbe5",
+  "requested_at": "2026-12-07T16:33:48.456441+08:00",
+  "input_file": "request.json",
+  "run_id": "tf-20261207-163348-5a7190aa8a6b",
+  "archived_at": "2026-12-07T16:40:35.549537+08:00",
+  "source_file": "raw_events.jsonl",
+  "event_count": 35,
+  "node_count": 7,
+  "workflow_status": "failed",
+  "capture_error": {
+    "kind": "request_error",
+    "exception_type": "ConnectionError"
+  },
+  "raw_events_file": "raw_events.jsonl",
+  "normalized_run_file": "runs.jsonl",
+  "normalized_node_file": "nodes.jsonl",
+  "normalized_event_file": "events.jsonl",
+  "diagnostic_status": "failed",
+  "failure_count": 1,
+  "scientific_outcome_count": 3
+}

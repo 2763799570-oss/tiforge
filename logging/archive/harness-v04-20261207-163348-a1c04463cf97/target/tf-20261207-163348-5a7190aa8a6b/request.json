@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v16",
+  "harness_version": "v04",
+  "case_id": "v15-binary-two-retry",
+  "session_id": "46f18629-354f-450d-b39e-3111d6c693fa",
+  "request_id": "c43ac428-3d33-4637-bc0a-e0cf402dfbe5",
+  "requested_at": "2026-12-07T16:33:48.456441+08:00",
+  "inputs": {
+    "query": "请将这两条已指定且合计均为 100 wt.% 的 Ti-Nb 二元配方原样整理为两个候选，禁止改配方或新增元素：C01 为 Ti 63.5、Nb 36.5；C02 为 Ti 72、Nb 28。请对各候选执行独立 CALPHAD 相平衡计算，查询工具配置温度下的平衡相及摩尔占比，审查时按候选分别列出。允许 CALPHAD 调用最多 2 次，每候选最多 1 次。其他制备和实测留待后续。仅允许 Ti 和 Nb。"
+  }
+}

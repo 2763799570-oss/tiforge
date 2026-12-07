@@ -1,0 +1,99 @@
+{
+  "baseline": {
+    "version": "v15",
+    "definition_sha256": "e2e47a6dbc7b537e886fda47ac2176cd25369a7928e82c1d161dd05301f5f3cc",
+    "source": {
+      "dsl_schema": "V2.0",
+      "file": "workflow_TiForge_候选设计与筛选_20261206200942.jsonl",
+      "platform_metadata": {
+        "deploy_wf_version": 1796558372510,
+        "last_version_id": "1796558825419",
+        "published_at": 1796558825513,
+        "status": "published",
+        "updated_at": 1796558884828
+      },
+      "sha256": "a747bb2cf4bba918277605554a0cc2364d71d55b0a710b7d9668536092dddf1e"
+    }
+  },
+  "candidate": {
+    "version": "v16",
+    "definition_sha256": "11d708ec37e6a43fc075843ddc517c82b543008cc570b3e25186602daed400bc",
+    "source": {
+      "file": "workflow-v16.jsonl",
+      "sha256": "127c21b3e20ab96dee90034abef5ccf5258f5d5c34e09ebde55d08af5b787a34",
+      "dsl_schema": "V2.0",
+      "platform_metadata": {
+        "status": "published",
+        "last_version_id": "1796558825419",
+        "deploy_wf_version": 1796558372510,
+        "published_at": 1796558825513,
+        "updated_at": 1796558884828
+      }
+    }
+  },
+  "node_changes": {
+    "node_1794213327708": {
+      "change": "modified",
+      "name": "研究需求解析",
+      "prompts": {
+        "system_prompt": [
+          "--- baseline/system_prompt",
+          "+++ candidate/system_prompt",
+          "@@ -68,7 +68,8 @@",
+          " ",
+          " ## 四、成分约束识别",
+          " ",
+          "-识别用户提出的各元素含量限制，填写 element_constraints。",
+          "+element_constraints 只填写作用于所有候选的元素含量约束。先确定作用对象，再判断硬性或软性。按候选编号、名称或顺序给定的配方是待处理输入；明确只作用于某个候选的要求只属于该候选。两者均不得写入全局 element_constraints。没有共同含量约束时返回 []。",
+          "+例如，原样审查 C01 为 Ti 63.5、Nb 36.5 和 C02 为 Ti 72、Nb 28，各配方由候选设计节点从同一个原始 query 分别读取。额外指定“所有候选 Nb 至少 25 wt.%”时，只提取这条共同下限。已明确归属的配方和限制不写入 unparsed_requirements。",
+          " ",
+          " 每个约束对象必须包含以下字段：",
+          " ",
+          "@@ -94,7 +95,7 @@",
+          " 5. 不得擅自给模糊目标增加上下限或容差。",
+          " 6. 所有含量边界和目标值使用字符串，无对应值时填写空字符串。",
+          " 7. source_text 必须保留用户对应的原始表述。",
+          "-8. 同一元素存在多个约束时，分别记录并检查冲突。",
+          "+8. 同一元素存在多个约束时，按作用对象检查冲突。对每个候选，核对全局约束及该候选自己的约束；不同候选的数值差异不构成冲突。",
+          " 9. 对于没有明确数值上限，但明确表达方向性偏好的元素要求，也应保留在 element_constraints 中。",
+          " 10. “X 为基体”或“X 为余量”且没有明确含量数值时，将原要求记录在 assumptions 中，不为这句话新增 element_constraints 条目，也不推断含量上下限。独立给出的含量限制和方向性偏好照常提取。",
+          " ",
+          "@@ -311,7 +312,7 @@",
+          " ",
+          " ### 应设置 clarification_needed=true 的情况",
+          " ",
+          "-1. 用户明确提出的硬性成分约束相互矛盾。",
+          "+1. 用户提出且作用于同一候选的硬性成分约束相互矛盾。独立待审查配方数值不同不构成冲突；给定配方与验收规则不符是守门应报告的检查结果。",
+          " 2. 允许元素与禁止元素存在冲突。",
+          " 3. 性能硬约束之间存在明显矛盾。",
+          " 4. 成分单位无法满足当前设计接口要求。"
+        ]
+      },
+      "inputs": {},
+      "other_diff": []
+    },
+    "node_llm": {
+      "change": "modified",
+      "name": "候选材料设计",
+      "prompts": {
+        "system_prompt": [
+          "--- baseline/system_prompt",
+          "+++ candidate/system_prompt",
+          "@@ -67,6 +67,9 @@",
+          " ",
+          " ## 三、元素选择与成分设计",
+          " ",
+          "+element_constraints 是整轮共同约束；仅适用于某个候选的要求应从原始 query 按编号或顺序读取，只用于该候选。",
+          "+用户明确要求原样审查、核验或计算给定配方时，将各配方分别写入 candidate_list，保留原编号和成分数值，遵照接口单位和格式。不得合并、归一化、补余量或更换成分。当某个原始配方与检查规则不符时，仍将原值交给守门，只作为待审核输入。以下构造配方的规则用于生成新候选；真正需要澄清时仍遵从澄清字段。",
+          "+",
+          " 1. 优先使用 allowed_elements 中明确允许的元素。",
+          " 2. 严格遵守 forbidden_elements，不得在候选成分中使用禁止元素。",
+          " 3. 如果 allowed_elements 为空，必须检查是否存在有效的 task_configuration。"
+        ]
+      },
+      "inputs": {},
+      "other_diff": []
+    }
+  },
+  "workflow_changes": {}
+}

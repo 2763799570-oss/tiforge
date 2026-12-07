@@ -1,0 +1,40 @@
+{
+  "harness_version": "v04",
+  "baseline_archive": "D:\\工作\\chatgpt\\TiForge-v16-v04\\baseline",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261207-163348-a1c04463cf97",
+  "baseline_version": "v15",
+  "candidate_version": "v16",
+  "replay": false,
+  "replay_source": null,
+  "verification_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261207-163348-a1c04463cf97\\v04-verification.json",
+  "decision": "needs_review",
+  "stages": {
+    "target": {
+      "status": "needs_review",
+      "cases": [
+        "v15-binary-two-retry"
+      ],
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261207-163348-a1c04463cf97\\target\\harness-report.json"
+    }
+  },
+  "blockers": [],
+  "deployment_note": "已交互确认智果部署 v16 及本地 Runtime 地址。",
+  "configuration_diff": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261207-163348-a1c04463cf97\\configuration-diff.json",
+  "case_improvements": {
+    "v15-binary-two-retry": {
+      "outcome": "needs_review",
+      "baseline_status": "fail",
+      "candidate_status": "needs_review",
+      "resolved_failures": [],
+      "unverified_failures": [
+        {
+          "code": "failure_handling",
+          "node": null
+        }
+      ],
+      "remaining_failures": [],
+      "new_failures": []
+    }
+  },
+  "environment_changes": []
+}

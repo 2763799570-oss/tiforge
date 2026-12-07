@@ -3,6 +3,7 @@
 import ast
 from copy import deepcopy
 
+from . import constraint_scope
 from .candidate import TARGET_NAME, load_baseline, prepare_candidate, publish_candidate
 from .evaluate import DESIGN, FORMAT_REPLY, GATE_V2, PLANNING
 
@@ -177,6 +178,12 @@ def generate(args, issues):
                 permit_exploratory_design(requirements)
                 nodes = [TARGET_NAME]
                 action = "允许约束明确的初步候选设计继续，保留硬约束冲突澄清。"
+            elif issue == constraint_scope.FINDING:
+                requirements = unique(dsl["nodes"], "name", TARGET_NAME)
+                design = unique(dsl["nodes"], "name", DESIGN)
+                constraint_scope.repair(requirements, design)
+                nodes = [TARGET_NAME, DESIGN]
+                action = "保留逐候选原始配方，仅将共同成分约束传给守门。"
             else:
                 formatter = unique(dsl["nodes"], "name", FORMAT_REPLY)
                 if formatter["type"] != "Code":

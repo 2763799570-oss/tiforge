@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from . import candidate, planning_candidate
+from . import candidate, constraint_scope, planning_candidate
 from .common import load_batch, node_fields, read_object, read_rows, write_json
 from .evaluate import load_cases
 from .evidence import ARCHIVE, SCHEMA, export_run
@@ -109,6 +109,15 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY, *, candidate_versio
         for finding in report["cases"][key]["findings"]
         if finding["status"] in {"fail", "needs_review"}
     ]
+    for key in sorted({finding["case_id"] for finding in failures if finding["status"] == "fail"}):
+        run, manifest = runs[key]
+        if manifest.get("workflow_status") != "succeeded" or manifest.get("capture_error"):
+            continue
+        detail = constraint_scope.detect(list(read_rows(run / "nodes.jsonl")), cases[key]["inputs"].get("query"))
+        if detail:
+            failures.append({"case_id": key, "run_id": run.name, "code": constraint_scope.FINDING,
+                             "node": candidate.TARGET_NAME, "status": "fail", "detail": detail})
+
     output = batch / "outer-proposal.json"
     package = {
         "status": "needs_review" if failures else "no_changes",
@@ -119,6 +128,8 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY, *, candidate_versio
         "findings": failures,
     }
     planning = verified_planning_findings(failures, cases, runs)
+    if any(finding["code"] == constraint_scope.FINDING for finding in failures):
+        planning.add(constraint_scope.FINDING)
     query_run = next(
         (key for key, (run, _) in runs.items()
          if any(row["case_id"] == key and row["code"] == "literature_lookup" and row["status"] == "fail"
