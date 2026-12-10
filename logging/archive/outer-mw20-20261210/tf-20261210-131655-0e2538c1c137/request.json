@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "MW-08",
+  "session_id": "949f7aa7-206b-4051-bdee-44ab08b490b6",
+  "request_id": "ca00f1cd-0b31-47ca-9be1-c69faa6230d2",
+  "requested_at": "2026-12-10T13:16:55.385620+08:00",
+  "inputs": {
+    "query": "设计两个生物医用低模量 β 钛合金候选。允许 Ti、Nb、Zr、Ta、Sn、Mo，禁止 V、Al、Ni；Ta 允许但尽量减少；成分为 wt.%、总和 100%。 Nb 必须为 5 wt.%；前文作废，改为必须为 8 wt.%。"
+  }
+}
