@@ -12,19 +12,19 @@ python -m harness v04 verify
 
 线上命令提示核对部署并输入 `y`。脚本可用 `--deployment-note '<核对记录>'`。版本标签用于选快照和记归档，实际调用由 Runtime 地址决定。同一工作流要调用历史版本时，按智果 API 详情给地址设置 `version=<数字版本ID>`。
 
-| 输入 | 默认与覆盖方式 |
-| --- | --- |
-| 基线与候选版本 | 基线读 `config.json` 的 `workflow_version`，候选按批次命名。用 `run --workflow-version v13 --candidate-version '<新候选名>'` 自选。 |
-| 开发用例与修复目标 | `harness/cases/requirements-routing.jsonl` 和 `REQ-01`。自选时传 `--cases` 和 `--run-case`。 |
-| 独立留出题 | 线上默认由出题智能体生成四条，`--holdout '<文件>'` 可指定已有套件。每版默认复跑两次，可用 `--holdout-repeats` 调整。 |
-| 验收批次 | 最近的 v04 基线批次。多轮并行时，传 `verify --batch '<run 输出的 archive_directory>'`。 |
+| 输入               | 默认与覆盖方式                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 基线与候选版本     | 基线读 `config.json` 的 `workflow_version`，候选按批次命名。用 `run --workflow-version v13 --candidate-version '<新候选名>'` 自选。 |
+| 开发用例与修复目标 | `harness/cases/requirements-routing.jsonl` 和 `REQ-01`。自选时传 `--cases` 和 `--run-case`。                                      |
+| 独立留出题         | 线上默认由出题智能体生成四条，`--holdout '<文件>'` 可指定已有套件。每版默认复跑两次，可用 `--holdout-repeats` 调整。                  |
+| 验收批次           | 最近的 v04 基线批次。多轮并行时，传 `verify --batch '<run 输出的 archive_directory>'`。                                                 |
 
 出题智能体在基线开跑前调用 MaaS，仅接收出题规范。它提供工程场景和数值，程序核验两条正常题及两条硬冲突题，并在本地检查与开发套件是否重复。题面、判据和预算冻结到 `holdout-cases.jsonl`，来源写入 `holdout-source.json`。两个文件随基线和验收归档保存。提案只使用开发目标证据。生成失败时本轮暂停，已有题可用 `--holdout` 显式指定。
 
-| 阶段 | 看什么 |
-| --- | --- |
-| `run` | 在 `logging/archive/harness-v04-<基线批次>/` 查看 `harness-report.json`、`outer-proposal.json` 和适用时的 `acceptance-contract.json`。返回 `pending_import` 时，按输出的 `dsl` 和 `review` 路径审查候选。返回 `no_changes` 或 `needs_review` 时，先看基线和提案报告。 |
-| `verify` | 在新批次查看 `v04-verification.json`，依次读 `stages.target`、`stages.full`、`stages.holdout` 和 `decision`。前一层通过才进入下一层。跑到留出阶段时，用 `holdout-comparison.json` 查逐次结果和请求预算。 |
+| 阶段       | 看什么                                                                                                                                                                                                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `run`    | 在 `logging/archive/harness-v04-<基线批次>/` 查看 `harness-report.json`、`outer-proposal.json` 和适用时的 `acceptance-contract.json`。返回 `pending_import` 时，按输出的 `dsl` 和 `review` 路径审查候选。返回 `no_changes` 或 `needs_review` 时，先看基线和提案报告。 |
+| `verify` | 在新批次查看 `v04-verification.json`，依次读 `stages.target`、`stages.full`、`stages.holdout` 和 `decision`。前一层通过才进入下一层。跑到留出阶段时，用 `holdout-comparison.json` 查逐次结果和请求预算。                                                                    |
 
 `ready_for_promotion` 表示可批准，`reject` 表示发现明确的验收失败，`needs_review` 时查看 `blockers`。团队同意采用后，用 `verify --approve --reason '<依据>'` 复验并登记。若候选被拒绝，先在智果恢复基线并将 Runtime 切回，再用 `verify --rollback --reason '<依据>'` 验证恢复。两条命令均可加 `--batch`。
 
@@ -79,11 +79,11 @@ v04 离线演练用 `--replay` 指定开发归档，用 `--holdout-replay` 指�
 
 ## 附录：历史版本
 
-| 版本 | 保留用途 |
-| --- | --- |
-| v03 | 显式执行 `run → propose → verify`，支持分级回归、留出对照、批准和回退。 |
-| v02 | 早期三步外环，生成候选 DSL 并复跑固定套件。 |
-| v01 | 采集单条或批量运行、复评归档和比较基线与候选。 |
-| v00 | 复评最早的历史套件及两版对照。 |
+| 版本 | 保留用途                                                                    |
+| ---- | --------------------------------------------------------------------------- |
+| v03  | 显式执行 `run → propose → verify`，支持分级回归、留出对照、批准和回退。 |
+| v02  | 早期三步外环，生成候选 DSL 并复跑固定套件。                                 |
+| v01  | 采集单条或批量运行、复评归档和比较基线与候选。                              |
+| v00  | 复评最早的历史套件及两版对照。                                              |
 
 旧命令的完整参数可用 `python -m harness <版本> --help` 查看。历史归档单独生成候选时，使用 `python -m harness outer-propose --batch '<基线批次>'`。
