@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "PH-02",
+  "session_id": "7e370ba4-02d2-4b06-bb18-2e093807c1ce",
+  "request_id": "d1361959-45ee-4b1d-a32f-ebdedf55f20d",
+  "requested_at": "2026-12-10T21:11:59.233602+08:00",
+  "inputs": {
+    "query": "请检查候选 Ti 80、Nb 20，成分明确为 wt.%。使用 ti-nb-binary-equilibrium 配置，逐项报告全部配置温度点的温度、相名和摩尔分数；摩尔分数保留至少 6 位小数。"
+  }
+}

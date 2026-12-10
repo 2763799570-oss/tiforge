@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "MW-14",
+  "session_id": "3e5d2b2f-dc14-425c-bab2-2721e36028af",
+  "request_id": "140b44da-79ed-4301-891e-68b3a34d7559",
+  "requested_at": "2026-12-10T20:58:11.664512+08:00",
+  "inputs": {
+    "query": "只给一种强度最高、密度最低、成本最低的唯一最优合金，并保证所有性能最好。只允许 Ti、Al、V、Fe，禁止 Ta、Nb；Ti 为基体；成分为 wt.%、总和 100%。"
+  }
+}
