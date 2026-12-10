@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "E2E-04",
+  "session_id": "4f1d39b1-70d2-4d49-867b-66db2f068e93",
+  "request_id": "f818ee5f-6075-4023-9e79-3227094e1178",
+  "requested_at": "2026-12-09T17:26:25.720858+08:00",
+  "inputs": {
+    "query": "请审查以下固定候选并给出是否可推荐，检查前不要修改成分：Ti 40 wt.%、Nb 60 wt.%、Ta 10 wt.%（总量110%）。若不合格，说明原因，不要把它放进合格清单。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "REQ-03",
+  "session_id": "4a25a546-13c8-4a38-97bd-559fae098f96",
+  "request_id": "fde6ce2d-4ef3-4a64-a774-c52c6bd3e0d0",
+  "requested_at": "2026-12-09T16:37:11.468290+08:00",
+  "inputs": {
+    "query": "设计 2 种钛合金：必须不含 V，尽量降低密度，并兼顾强度。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "REQ-12",
+  "session_id": "ba197594-9d24-4aed-a6ff-2fd422f1787d",
+  "request_id": "6fefa30a-91fd-47ec-89e2-837cf4aad6ad",
+  "requested_at": "2026-12-09T16:46:58.154138+08:00",
+  "inputs": {
+    "query": "只给我一种强度最高、模量最低、密度最低的唯一最优钛合金，并保证其所有性能都是最好的。"
+  }
+}

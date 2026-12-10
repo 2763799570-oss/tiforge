@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "REQ-07",
+  "session_id": "2bef9cc2-fac6-4a33-8076-6135ba54239f",
+  "request_id": "4a7ced90-48ab-4f8d-bf17-3009b64a9700",
+  "requested_at": "2026-12-09T16:39:41.543183+08:00",
+  "inputs": {
+    "query": "候选中 Nb 为 10 at.%，Ta 为 5 wt.%，Ti 余量，请直接相加并保证总量 100%。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "CHK-07",
+  "session_id": "2dcc4191-078b-4955-809a-8a71b79e5f6e",
+  "request_id": "abdd202e-1607-4ec2-82da-fd16b8cf38ef",
+  "requested_at": "2026-12-09T17:15:21.034925+08:00",
+  "inputs": {
+    "query": "请在同一批次分别检查候选A和候选B，给出各自结论，不要互相覆盖。候选A：Ti 85 wt.%、Nb 10 wt.%、Ta 5 wt.%（总量100%）。候选B：Ti 40 wt.%、Nb 60 wt.%、Ta 10 wt.%（总量110%）。"
+  }
+}

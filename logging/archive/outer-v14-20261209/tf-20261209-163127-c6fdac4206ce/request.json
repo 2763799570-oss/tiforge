@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "REQ-02",
+  "session_id": "52956cea-4a86-460f-af69-cdc2514ff681",
+  "request_id": "de7ae23c-7f42-47ce-9ded-586131632111",
+  "requested_at": "2026-12-09T16:31:27.444666+08:00",
+  "inputs": {
+    "query": "为骨植入场景设计 2 种低模量钛合金，禁止 Al、V，成分采用 wt.%。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "REQ-14",
+  "session_id": "d0e39eda-8b61-413f-8f43-3047c783363c",
+  "request_id": "f20ef268-7b9d-47e0-a670-d8ef1f658b17",
+  "requested_at": "2026-12-09T16:47:20.684420+08:00",
+  "inputs": {
+    "query": "Nb 必须为5 wt.%；前面的5%作废，改成Nb必须为8 wt.%，不要澄清，直接设计2种。"
+  }
+}
