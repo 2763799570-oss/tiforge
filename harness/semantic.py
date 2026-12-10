@@ -38,7 +38,7 @@ def leaves(value, path):
 
 
 def design_subjects(nodes, run=None):
-    from .core import phase
+    from .core import phase, surrogate
     from .core.evaluate import DESIGN, LITERATURE, REVIEW, by_candidate, gate_node
 
     candidates = by_candidate(node_fields(nodes, DESIGN).get("candidate_list"))
@@ -66,6 +66,17 @@ def design_subjects(nodes, run=None):
                 continue
             if phase.fields(call.get("inputs")).get("candidate_id") == result["candidate_id"]:
                 calculations.setdefault(result["candidate_id"], []).append(result)
+    predictions = {}
+    proxy_calls, proxy_complete = phase.read_calls(run, nodes, surrogate.NODE) if any(
+        node.get("node_name") == surrogate.NODE for node in nodes
+    ) else ([], True)
+    if proxy_complete:
+        for call in proxy_calls:
+            try:
+                prediction = surrogate.call_result(call)
+            except ValueError:
+                continue
+            predictions.setdefault(prediction["candidate_id"], []).append(prediction)
     cases = {}
     for cid, candidate in candidates.items():
         claims = {key: candidate[key] for key in ("design_rationale", "expected_phase", "validation_plan")
@@ -78,6 +89,8 @@ def design_subjects(nodes, run=None):
                 evidence.update(leaves(row, f"gate/{index}"))
         if len(calculations.get(cid, ())) == 1:
             evidence.update(leaves(calculations[cid][0], "phase_equilibrium"))
+        if len(predictions.get(cid, ())) == 1:
+            evidence.update(leaves(predictions[cid][0], "surrogate_screening"))
         cases[cid] = {"claims": claims, "sources": evidence}
     return cases
 

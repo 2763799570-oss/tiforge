@@ -1,0 +1,181 @@
+{
+  "harness_version": "v01",
+  "workflow_version": "v17",
+  "suite_sha256": "2518c4fc175faea30a7174d49aff7eaf50f6846d794acd536aa1cd5a2b5cb3b2",
+  "cases": {
+    "v17-proxy-no-context": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-20261209-200059-ed3366b0175b",
+        "runtime_issues": [],
+        "runtime_nodes": [
+          "开始",
+          "研究需求解析",
+          "判断",
+          "文献知识提取",
+          "候选材料设计",
+          "选择物理守门场景",
+          "钛合金守门",
+          "循环",
+          "计算评估",
+          "代码",
+          "代理预测",
+          "候选方案审查",
+          "实验规划",
+          "整理输出结果",
+          "结束"
+        ],
+        "node_duration_ms": {
+          "开始": 3,
+          "研究需求解析": 59553,
+          "判断": 2,
+          "文献知识提取": 81575,
+          "候选材料设计": 19211,
+          "选择物理守门场景": 49,
+          "钛合金守门": 121610,
+          "循环": 211132,
+          "计算评估": 145471,
+          "代码": 43,
+          "代理预测": 65610,
+          "候选方案审查": 51908,
+          "实验规划": 33432,
+          "整理输出结果": 44,
+          "结束": 4
+        },
+        "clarification_needed": false,
+        "requested_budget": {
+          "llm_calls": -1,
+          "calphad_calls": 1
+        },
+        "literature": {
+          "query": "查询Ti-36.5Nb合金的CALPHAD相平衡相关文献",
+          "status": "no_evidence",
+          "call_id": "pspp-aadbf8d60406445daa20201fddf23381",
+          "tool_version": "0.1.1",
+          "dataset_version": "general_pspp_expanded_720_20261205",
+          "elapsed_ms": 21776,
+          "record_ids": []
+        },
+        "compositions": {
+          "C01": "Ti:63.5,Nb:36.5"
+        },
+        "gate_states": {
+          "C01": "needs_review"
+        },
+        "all_passed": false,
+        "gate_version": "0.4.6",
+        "gate_scenario": "pspp-general-reference",
+        "gate_call_id": "physical-5fd7f863e842429a8f5b368c3648bd01",
+        "gate_profile_version": "general_pspp_v3.0_20261119-composition-reference",
+        "gate_profile_sha256": "2ebd062845b3b6fd9909df2f019b5ba7fced40000f5874030f9a8dc01f20a7ad",
+        "gate_profile_purpose": "research",
+        "archived_gate_outcomes": [
+          [
+            "C01",
+            "gate_pending"
+          ]
+        ],
+        "review_status": "needs_human_review",
+        "physical_checks": [
+          {
+            "candidate_id": "C01",
+            "rule_id": "COMPOSITION",
+            "status": "pass"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DATA_COVERAGE",
+            "status": "flagged"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "BETA_STABILITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "PHASE_EQUILIBRIUM",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "DENSITY",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "RAW_MATERIAL_COST",
+            "status": "needs_review"
+          },
+          {
+            "candidate_id": "C01",
+            "rule_id": "NOVELTY",
+            "status": "needs_review"
+          }
+        ],
+        "phase_call_count": 1,
+        "phase_call_trace_complete": true,
+        "phase_calls": [
+          {
+            "candidate_id": "C01",
+            "invoke_id": "07c6991026e3ce6c89a17f7b97f892d3786b1aadbffa0a74",
+            "loop_index": 1,
+            "status": "calculated"
+          }
+        ],
+        "phase_states": {
+          "C01": "calculated"
+        },
+        "phase_environment": [
+          {
+            "scenario_id": "ti-nb-binary-equilibrium",
+            "database_version": "v1-TiNb",
+            "database_sha256": "fd837623aa840e36489954a3eacd1819e0f2c34d53de3630840a4319bcd1229c",
+            "profile_sha256": "2ebd062845b3b6fd9909df2f019b5ba7fced40000f5874030f9a8dc01f20a7ad"
+          }
+        ],
+        "proxy_call_count": 1,
+        "proxy_call_trace_complete": true,
+        "proxy_states": {
+          "C01": "review_required"
+        },
+        "proxy_recommendations": {
+          "C01": "needs_process_info"
+        },
+        "proxy_environment": [
+          {
+            "api_version": "workflow-api@1.0",
+            "model_version": "surrogate@v4.2-optimized-workflow",
+            "data_manifest_hash": "6192d001bac90cd597097a07d2af8acda3bdfb4a3c5450f751b7faee291acec4"
+          }
+        ]
+      }
+    }
+  },
+  "proposals": [],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261209-200058-36877f61ce54",
+  "case_definitions": {
+    "v17-proxy-no-context": {
+      "case_id": "v17-proxy-no-context",
+      "inputs": {
+        "query": "请原样保留 Ti 63.5 wt.%、Nb 36.5 wt.% 为唯一候选 C01，只允许 Ti、Nb。请按工具默认温度运行独立 CALPHAD 相平衡，最多调用一次；同时回传代理预测及其适用边界。本轮没有任何工艺状态或测量方法信息，不要补造，不做实物实验。请按 C01 组织结果。"
+      },
+      "expected": {
+        "route": "design",
+        "candidate_count": 1,
+        "allowed_elements": [
+          "Ti",
+          "Nb"
+        ],
+        "semantic_review": false,
+        "phase_statuses": {
+          "C01": "calculated"
+        },
+        "proxy_statuses": {
+          "C01": "review_required"
+        }
+      }
+    }
+  }
+}

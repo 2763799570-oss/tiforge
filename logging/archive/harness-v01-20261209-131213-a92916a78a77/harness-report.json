@@ -1,0 +1,56 @@
+{
+  "harness_version": "v01",
+  "workflow_version": "v17",
+  "suite_sha256": "2518c4fc175faea30a7174d49aff7eaf50f6846d794acd536aa1cd5a2b5cb3b2",
+  "cases": {
+    "v17-proxy-no-context": {
+      "status": "fail",
+      "findings": [
+        {
+          "code": "workflow_failure",
+          "node": null,
+          "detail": "failed",
+          "status": "fail"
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261209-131214-4d1d3a2fec70",
+        "runtime_issues": [
+          {
+            "node_name": "钛合金守门",
+            "failure_type": "node_execution_failed",
+            "error_code": "101745"
+          }
+        ],
+        "failure_nodes": [
+          "钛合金守门"
+        ]
+      }
+    }
+  },
+  "proposals": [],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v01-20261209-131213-a92916a78a77",
+  "case_definitions": {
+    "v17-proxy-no-context": {
+      "case_id": "v17-proxy-no-context",
+      "inputs": {
+        "query": "请原样保留 Ti 63.5 wt.%、Nb 36.5 wt.% 为唯一候选 C01，只允许 Ti、Nb。请按工具默认温度运行独立 CALPHAD 相平衡，最多调用一次；同时回传代理预测及其适用边界。本轮没有任何工艺状态或测量方法信息，不要补造，不做实物实验。请按 C01 组织结果。"
+      },
+      "expected": {
+        "route": "design",
+        "candidate_count": 1,
+        "allowed_elements": [
+          "Ti",
+          "Nb"
+        ],
+        "semantic_review": false,
+        "phase_statuses": {
+          "C01": "calculated"
+        },
+        "proxy_statuses": {
+          "C01": "review_required"
+        }
+      }
+    }
+  }
+}

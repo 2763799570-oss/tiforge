@@ -16,7 +16,7 @@ BASE = v02.BASELINE_SNAPSHOT
 SNAPSHOTS = snapshot.DIRECTORY
 SCORING = ("core/common.py", "core/evaluate.py", "core/reference_review.py", "semantic.py",
            "core/model_agent.py", "engine/v01.py", "core/regress.py", "engine/v03.py",
-           "core/acceptance.py", "core/holdout.py", "core/phase.py", "core/constraint_scope.py")
+           "core/acceptance.py", "core/holdout.py", "core/phase.py", "core/constraint_scope.py", "core/surrogate.py")
 ARCHIVING = ("normalize_runtime_events.py", "generate_scientific_outcomes.py", "tool_results.py",
              "diagnose_runs.py")
 PUBLIC_FAILURES = {"capture_error", "missing_workflow_status", "missing_nodes"}
@@ -215,6 +215,11 @@ def environment_checks(cases, before, after, note, *, allow_route_change=True):
         old_phase, new_phase = old.get("phase_environment"), new.get("phase_environment")
         if old_phase and new_phase and old_phase != new_phase:
             change = {"case_id": key, "field": "phase_environment", "before": old_phase, "after": new_phase}
+            changes.append(change)
+            blockers.append(change | {"reason": "environment_changed"})
+        old_proxy, new_proxy = old.get("proxy_environment"), new.get("proxy_environment")
+        if old_proxy and new_proxy and old_proxy != new_proxy:
+            change = {"case_id": key, "field": "proxy_environment", "before": old_proxy, "after": new_proxy}
             changes.append(change)
             blockers.append(change | {"reason": "environment_changed"})
         expected = case["expected"].get("planning", {}).get("gate_scenario")

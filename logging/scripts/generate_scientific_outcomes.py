@@ -162,6 +162,35 @@ def extract_phase_result(run_id, node, archive_ref):
     return outcome
 
 
+def extract_proxy_result(run_id, node, archive_ref):
+    outputs = get_user_fields(node)
+    inputs = get_user_fields({"outputs": node.get("inputs")})
+    payload = outputs.get("proxy_result")
+    try:
+        result = json.loads(payload) if isinstance(payload, str) else payload
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(result, dict):
+        return None
+    candidate_id, status = result.get("candidate_id"), result.get("decision_status")
+    outcome_type = {"ok": "proxy_screening", "review_required": "proxy_pending",
+                    "invalid_request": "proxy_invalid_request"}.get(status if isinstance(status, str) else None)
+    if (not outcome_type or not isinstance(candidate_id, str) or not candidate_id
+            or candidate_id != inputs.get("candidate_id") or candidate_id != outputs.get("candidate_id")
+            or status != outputs.get("decision_status")):
+        return None
+    outcome = create_outcome(run_id, candidate_id, outcome_type, "surrogate", status, "outputs.proxy_result",
+                             result.get("recommendation") or "", archive_ref, node.get("node_id"))
+    for field in ("api_version", "model_version", "data_manifest_hash", "prediction_available"):
+        outcome[field] = result.get(field)
+    for field in ("invoke_id", "loop_index"):
+        if node.get(field) is not None:
+            outcome[field] = node[field]
+    if outcome.get("invoke_id"):
+        outcome["evidence_ref"] += f"&invoke_id={outcome['invoke_id']}"
+    return outcome
+
+
 def process_archive(archive_path):
     """提取一次运行中的科研结果。"""
 
@@ -194,6 +223,10 @@ def process_archive(archive_path):
     for node in nodes:
         if node.get("node_name") == "计算评估":
             outcome = extract_phase_result(run_id, node, archive_ref)
+            if outcome:
+                outcomes.append(outcome)
+        elif node.get("node_name") == "代理预测":
+            outcome = extract_proxy_result(run_id, node, archive_ref)
             if outcome:
                 outcomes.append(outcome)
     literature = find_node(nodes, "文献知识提取")

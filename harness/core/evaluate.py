@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 
 from .. import semantic
-from . import common, phase, reference_review
+from . import common, phase, reference_review, surrogate
 from .common import check_composition, load_run, node_fields, read_rows
 
-EVALUATION_VERSION = "7"
+EVALUATION_VERSION = "8"
 FAILURE_TYPES = {
     "hard_constraint_violation",
     "out_of_domain",
@@ -30,7 +30,7 @@ REVIEW = "候选方案审查"
 PLANNING = "实验规划"
 FORMAT_REPLY = "整理输出结果"
 GATE_OUTCOMES = {"pass": "gate_passed", "reject": "gate_rejected", "needs_review": "gate_pending"}
-DESIGN_NODES = {LITERATURE, DESIGN, "选择物理守门场景", *GATE_NODES, phase.CALCULATION, phase.LOOP, REVIEW, PLANNING}
+DESIGN_NODES = {LITERATURE, DESIGN, "选择物理守门场景", *GATE_NODES, phase.CALCULATION, phase.LOOP, surrogate.NODE, REVIEW, PLANNING}
 
 
 def gate_node(names):
@@ -38,9 +38,13 @@ def gate_node(names):
 
 
 def validate_expected(expected, case_id):
-    for field in ("gate_rejections", "phase_statuses"):
+    for field in ("gate_rejections", "phase_statuses", "proxy_statuses"):
         if field in expected and expected.get("route") != "design":
             raise ValueError(f"{case_id} 的 {field} 仅适用于设计用例。")
+    proxies = expected.get("proxy_statuses", {})
+    if not isinstance(proxies, dict) or any(not key.strip() or not isinstance(status, str)
+                                            or status not in surrogate.STATES for key, status in proxies.items()):
+        raise ValueError(f"{case_id} 的 proxy_statuses 必须按候选编号声明代理状态。")
     rejection = expected.get("gate_rejections", [])
     if (not isinstance(rejection, list)
             or any(not isinstance(key, str) or not key.strip() for key in rejection)
@@ -506,6 +510,13 @@ def _evaluate_v01(run, nodes, expected, evidence):
         note("gate_alignment", gate_name, "缺少逐规则检查结果。", "needs_review")
     if gate_name == GATE_V15 or phase.CALCULATION in executed or "phase_statuses" in expected:
         phase.check(run, nodes, requirements, candidates, decisions, composition_checks, expected, evidence, note)
+    if surrogate.NODE in executed or "proxy_results" in node_inputs(executed, REVIEW) or expected.get("proxy_statuses"):
+        surrogate.check(run, nodes, candidates, evidence, note)
+        for key, status in expected.get("proxy_statuses", {}).items():
+            actual = evidence["proxy_states"].get(key)
+            if actual != status:
+                note("proxy_result", surrogate.NODE, {"candidate_id": key, "expected": status, "actual": actual},
+                     "fail" if evidence["proxy_call_trace_complete"] else "needs_review")
     if gate_name == GATE_V15 and (run / "request.json").is_file():
         from . import constraint_scope
 
@@ -694,6 +705,10 @@ def main():
         if phase_evidence:
             report["phase"] = {key.removeprefix("phase_"): result["evidence"][key]
                                for key in sorted(phase_evidence)}
+        proxy_evidence = {key.removeprefix("proxy_"): value for key, value in result["evidence"].items()
+                          if key.startswith("proxy_")}
+        if proxy_evidence:
+            report["proxy"] = proxy_evidence
         if planning_result is not None:
             report["planning"] = planning_result
         if citation_result is not None:

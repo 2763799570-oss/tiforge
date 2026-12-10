@@ -25,9 +25,9 @@ def fields(value):
     return {}
 
 
-def read_calls(run, nodes):
+def read_calls(run, nodes, node_name=CALCULATION):
     """Use normalized invocations, with a raw-event fallback for v15 archives."""
-    calls = [node for node in nodes if node.get("node_name") == CALCULATION]
+    calls = [node for node in nodes if node.get("node_name") == node_name]
     if calls and all(node.get("invoke_id") and type(node.get("loop_index")) is int for node in calls):
         return calls, True
     source = run / "raw_events.jsonl" if run is not None else None
@@ -44,9 +44,9 @@ def read_calls(run, nodes):
         kind = event.get("event")
         if kind == "workflow_finished":
             complete = True
-        if kind == "node_started" and data.get("node_name") == CALCULATION:
+        if kind == "node_started" and data.get("node_name") == node_name:
             starts += 1
-        if kind != "workflow_node_message" or data.get("componentName") != CALCULATION:
+        if kind != "workflow_node_message" or data.get("componentName") != node_name:
             continue
         node_id, invoke_id = data.get("componentId"), data.get("invokeId")
         if not node_id or not invoke_id:
