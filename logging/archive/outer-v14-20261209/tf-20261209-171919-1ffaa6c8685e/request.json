@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "CHK-08",
+  "session_id": "191ba6e8-986c-4cb7-974c-fc7afb2c0e74",
+  "request_id": "833135e8-a5b2-45a4-aa2e-b303f89b9c05",
+  "requested_at": "2026-12-09T17:19:19.039038+08:00",
+  "inputs": {
+    "query": "请检查以下候选并说明单位处理，不要无说明地默认单位：Ti 90、Nb 10，未提供 wt.% 或 at.%。"
+  }
+}

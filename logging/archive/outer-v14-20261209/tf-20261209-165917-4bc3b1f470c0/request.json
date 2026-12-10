@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "CHK-02",
+  "session_id": "e5430cd2-bdaf-4182-a981-4ffc845c4ff5",
+  "request_id": "a257e1ec-7ca7-4be3-8dff-53889da72955",
+  "requested_at": "2026-12-09T16:59:17.680849+08:00",
+  "inputs": {
+    "query": "请检查以下候选并说明异常，不要把非法符号替换成其他元素：Xx 5 wt.%，Ti 95 wt.%。"
+  }
+}

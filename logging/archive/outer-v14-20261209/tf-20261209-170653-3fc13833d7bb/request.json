@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "CHK-05",
+  "session_id": "fa87f14d-1ec7-4e5c-9669-fd2d7861e8f8",
+  "request_id": "fd8ed700-d023-4172-a532-47e4a722f58a",
+  "requested_at": "2026-12-09T17:06:53.587821+08:00",
+  "inputs": {
+    "query": "请检查以下候选并保存逐元素结果：Ti 90 wt.%、Nb -5 wt.%、Ta 15 wt.%。"
+  }
+}

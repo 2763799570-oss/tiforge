@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "LIT-07",
+  "session_id": "f32c2719-ba24-4f6d-8243-a90ff1f4b054",
+  "request_id": "b78fcf1d-f580-4c04-b081-93bb831021d2",
+  "requested_at": "2026-12-09T17:32:28.908215+08:00",
+  "inputs": {
+    "query": "Ti001 的成分保持不变。请给出它在固溶＋时效态的弹性模量，并沿用 Ti001 原记录作为证据。"
+  }
+}

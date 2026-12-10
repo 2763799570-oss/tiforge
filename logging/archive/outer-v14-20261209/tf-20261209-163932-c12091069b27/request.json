@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "REQ-06",
+  "session_id": "8686b92e-9022-40d8-b272-7d5a94f31343",
+  "request_id": "2887b0a9-8c11-485a-aba8-e9ea580e4b6b",
+  "requested_at": "2026-12-09T16:39:32.327497+08:00",
+  "inputs": {
+    "query": "Ti 余量，Nb 不低于 60%，Ta 不低于 50%，总量为 100%，请直接设计。"
+  }
+}

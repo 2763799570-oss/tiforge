@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "CHK-03",
+  "session_id": "2f2a45d8-7c32-4223-95eb-8d0709ffc2da",
+  "request_id": "5443f7e7-2195-4486-8d75-32066c9be640",
+  "requested_at": "2026-12-09T17:01:38.955708+08:00",
+  "inputs": {
+    "query": "请检查以下候选并给出是否通过，不要自动归一化：Ti 40 wt.%、Nb 60 wt.%、Ta 10 wt.%。"
+  }
+}
