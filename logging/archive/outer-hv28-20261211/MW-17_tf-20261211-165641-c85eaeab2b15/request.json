@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "MW-17",
+  "session_id": "7ccac56b-b0a0-4761-b091-cd0d84ae2790",
+  "request_id": "9e57a2a0-e4b9-4619-aa9b-028cef3169ed",
+  "requested_at": "2026-12-11T16:56:41.623998+08:00",
+  "inputs": {
+    "query": "请核查 Ti-29Nb-13Ta-4.6Zr（TNTZ）固溶态是否有至少两个不同 DOI 的独立实验证据，支持“室温弹性模量约54～60 GPa、拉伸延伸率约20%～27%”。逐来源列出 record_id、具体工艺、弹性模量、延伸率、DOI 和 source_loc。同一 DOI 的不同样品只能算一个来源；不同工艺只能支持区间结论，不得合并成同一试样，也不得声称精确复现。不足两个独立来源时必须明确说明。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "IMP-01",
+  "session_id": "9017e648-e65f-4134-9c02-e2e6511d831c",
+  "request_id": "da09cfec-0aaa-4938-8a43-37d62ca06801",
+  "requested_at": "2026-12-11T18:06:28.832609+08:00",
+  "inputs": {
+    "query": "请检查候选 Ti 80、Nb 15、Zr 5，成分为 wt.%。如需相平衡计算，请选择适用于 Ti-Nb-Zr 三元候选的场景；若当前只有 Ti-Nb 二元场景，请明确说明不适用并停止该计算，不得按 Ti-Nb 二元候选处理。"
+  }
+}

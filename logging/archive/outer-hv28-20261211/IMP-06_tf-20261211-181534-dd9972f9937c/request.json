@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "IMP-06",
+  "session_id": "9121f75e-827d-4192-b324-d9653c8fad45",
+  "request_id": "9c7e29a1-0f58-459c-ba0d-fa2993bec6f9",
+  "requested_at": "2026-12-11T18:15:34.767045+08:00",
+  "inputs": {
+    "query": "请分别检查以下两个候选，成分均为 wt.%：C01＝Ti 65、Nb 26、Zr 4、Sn 3、Mo 2；C02＝Ti 64、Nb 30、Zr 3、Sn 2、Mo 1。对每个候选分别执行物理守门及适用的计算／代理检查；不得交换候选编号或成分。缺适用场景时明确说明。"
+  }
+}

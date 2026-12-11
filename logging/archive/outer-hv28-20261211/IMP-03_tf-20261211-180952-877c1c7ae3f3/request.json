@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "IMP-03",
+  "session_id": "84ceb2c9-5d9d-49c1-bebf-965ef9d79e17",
+  "request_id": "5f37f6a7-3d04-4bd1-b17b-dd19b7b89280",
+  "requested_at": "2026-12-11T18:09:52.210075+08:00",
+  "inputs": {
+    "query": "仅检索 record_id＝Ti636 和 Ti613，核查其是否能够支持 TNTZ 固溶态弹性模量与拉伸延伸率结论。若两条均不可检索，请直接列出缺失记录并结束，不得生成候选，也不得进入候选循环。"
+  }
+}

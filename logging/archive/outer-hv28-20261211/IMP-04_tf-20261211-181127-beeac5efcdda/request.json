@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "IMP-04",
+  "session_id": "4469a568-196f-4f45-87ff-3a6bc5c35824",
+  "request_id": "9ccea36d-ee21-4705-9c63-df91611c399c",
+  "requested_at": "2026-12-11T18:11:27.410079+08:00",
+  "inputs": {
+    "query": "为一般工业结构件设计两个仅含 Ti、Al、V、Fe 的钛合金候选，Ti 为基体，成分为 wt.%、总和 100%，并要求给出原料成本降低的具体百分比。若没有当期原料价格、参考牌号、配比和成本模型，不得编造百分比；只能给出定性降本假设并标记待验证。"
+  }
+}

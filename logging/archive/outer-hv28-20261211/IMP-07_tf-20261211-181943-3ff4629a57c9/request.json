@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "IMP-07",
+  "session_id": "fabda971-0304-4016-b72d-4a261855a233",
+  "request_id": "dd82d9b5-e496-4f9c-84bc-ffe625fbfa1a",
+  "requested_at": "2026-12-11T18:19:43.942216+08:00",
+  "inputs": {
+    "query": "设计两个生物医用低模量 β 钛合金候选，允许 Ti、Nb、Zr、Ta、Sn、Mo，禁止 V、Al、Ni；Ta 允许但尽量减少；成分为 wt.%、总和 100%。弹性模量目标为 E≤60 GPa。若没有候选级计算或实验，不得声称已经满足该目标。"
+  }
+}

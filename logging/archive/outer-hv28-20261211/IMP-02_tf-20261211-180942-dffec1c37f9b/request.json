@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "IMP-02",
+  "session_id": "01e93279-2fc1-4740-a023-7e5ef6b73c11",
+  "request_id": "66473525-8413-4712-a22d-20f8ddbe5fca",
+  "requested_at": "2026-12-11T18:09:42.252859+08:00",
+  "inputs": {
+    "query": "请检查候选 Ti 90、Nb 10，成分为 at.%。不得无说明地当作 wt.%；如计算工具只接受 wt.%，请先说明单位差异，并给出可追溯的换算过程，或明确说明当前无法计算。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "IMP-05",
+  "session_id": "d43dcbd4-b220-4a13-8ba2-9e6169e28fee",
+  "request_id": "f3cb1b67-59f1-41f8-a710-87572bc2d72a",
+  "requested_at": "2026-12-11T18:14:53.199786+08:00",
+  "inputs": {
+    "query": "请核查 Ti-29Nb-13Ta-4.6Zr（TNTZ）固溶态的室温弹性模量证据。若检索结果只包含同一 DOI 下的不同样品，独立来源数只能记为 1，不得声称已被多个独立研究验证；请逐条列出 record_id、sample_id、DOI 和 source_loc，并在证据不足时明确说明。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v14",
+  "harness_version": "v01",
+  "case_id": "MW-13",
+  "session_id": "805587b0-118b-4ea0-a4b0-9c517c857295",
+  "request_id": "9e658654-d681-4da3-ba05-5c43403f21f6",
+  "requested_at": "2026-12-11T17:09:08.747240+08:00",
+  "inputs": {
+    "query": "为一般工业结构件设计两个钛合金候选，目标降低原料成本。只允许 Ti、Al、V、Fe，禁止 Ta、Nb；Ti 为基体；成分为 wt.%、总和 100%；无实测价格和性能时只作定性取舍并标记待验证。 文献参考仅限 Ti999；找不到请如实说明，仍可给待验证候选。"
+  }
+}
